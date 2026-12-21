@@ -15,6 +15,7 @@ def test_rule_order_matches_spec() -> None:
         "unicode_norm",
         "headers_footers",
         "table_merge",
+        "float_order",
         "hyphenation",
         "paragraph_merge",
         "headings",
@@ -34,7 +35,13 @@ def test_runs_rules_in_order_and_skips_disabled(monkeypatch: pytest.MonkeyPatch)
     calls: list[str] = []
     monkeypatch.setattr(pipeline, "RULES", [(r, _recorder(calls, r)) for r in RULE_IDS])
     run_pipeline(make_doc(para("x")), ConvertOptions(disabled_rules=["hyphenation", "headings"]))
-    assert calls == ["unicode_norm", "headers_footers", "table_merge", "paragraph_merge"]
+    assert calls == [
+        "unicode_norm",
+        "headers_footers",
+        "table_merge",
+        "float_order",
+        "paragraph_merge",
+    ]
 
 
 def test_unknown_rule_id_is_rejected() -> None:
