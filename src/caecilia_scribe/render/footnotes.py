@@ -22,6 +22,7 @@ _AFTER_MARKER = r"(?=[\s.,;:!?)\]\"'”’]|$)"
 
 @dataclass(frozen=True)
 class Footnote:
+    block_id: str
     label: str
     number: str | None
     text: str
@@ -43,7 +44,13 @@ def collect(blocks: list[Block]) -> list[Footnote]:
             suffix += 1
         used.add(label)
         notes.append(
-            Footnote(label=label, number=number, text=" ".join(text.split()), page=block.page)
+            Footnote(
+                block_id=block.id,
+                label=label,
+                number=number,
+                text=" ".join(text.split()),
+                page=block.page,
+            )
         )
     return notes
 
