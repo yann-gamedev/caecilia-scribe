@@ -15,6 +15,7 @@ from caecilia_scribe.errors import EncryptedPdfError, InvalidInputError, ParseEr
 from caecilia_scribe.models import Document
 from caecilia_scribe.parsers._assembly import SCAN_WARNING
 from caecilia_scribe.parsers.base import get_backend
+from tests.mdcheck import assert_round_trip
 from tests.pdf_bytes import blank_pdf, corrupt_pdf, encrypted_pdf
 
 pytestmark = pytest.mark.slow
@@ -169,3 +170,16 @@ def test_scanned_pdf_warns(tmp_path: Path) -> None:
     result = convert(path)
     assert result.document.page_count == 1
     assert SCAN_WARNING in result.warnings
+
+
+# --- rendered Markdown (phase 5) ------------------------------------------------------
+
+
+@pytest.mark.parametrize("name", sorted(EXPECTED_PAGES))
+def test_markdown_parses_back(name: str) -> None:
+    result = convert(FIXTURES / f"{name}.pdf", ConvertOptions(page_markers=True))
+    assert_round_trip(result.markdown, result.document, page_markers=True)
+    assert (
+        result.markdown
+        == convert(FIXTURES / f"{name}.pdf", ConvertOptions(page_markers=True)).markdown
+    )
