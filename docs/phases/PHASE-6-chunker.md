@@ -1,0 +1,32 @@
+# Fase 6 — Chunker, role, dan metadata
+
+**Tujuan:** dokumen dipotong per bagian, setiap chunk berlabel `role` dan bermetadata, keluaran JSON sesuai skema.
+**Rujukan:** SPEC §8.1, §8.2, §8.2a, §8.3 · AGENTS.md §3.2 (chunker ditulis sendiri)
+
+## Tugas
+
+- [ ] 6.1 `chunking/tokens.py`: penghitung token dengan tiktoken (`cl100k_base`). Fallback `ceil(len(text) / 4)` bila tiktoken gagal dimuat. Encoding di-cache.
+- [ ] 6.2 `chunking/roles.py`: kata kunci per role (SPEC §8.2a); fungsi `detect_role(heading_text)`; pencocokan tidak peka huruf besar/kecil dan boleh diawali nomor.
+- [ ] 6.3 Tulis role ke `block.meta["role"]` untuk semua blok (sub-bagian mewarisi role induk; sebelum heading pertama → `front_matter`).
+- [ ] 6.4 `chunking/chunker.py` langkah 1–2: stack heading → `section_path`, pembagian per bagian.
+- [ ] 6.5 Langkah 3: pemecahan greedy di batas blok; pemecahan per kalimat untuk paragraf yang terlalu panjang (regex + pengecualian singkatan: `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`); `table`/`formula`/`code` tidak pernah dipecah → `oversized: true` bila perlu.
+- [ ] 6.6 Langkah 4: setiap chunk diawali baris heading bagiannya, termasuk chunk lanjutan.
+- [ ] 6.7 Langkah 5: penggabungan chunk < `min_tokens` (hanya bila `section_path[:-1]` sama **dan** `role` sama).
+- [ ] 6.8 Langkah 6–8: chunk `_front`, hitung token dari teks final, `exclude_references`.
+- [ ] 6.9 Isi field metadata: `chunk_id` berurutan dari 0, `pages` unik dan terurut, `types`, `block_ids`.
+- [ ] 6.10 Sambungkan ke `convert()` dan `to_chunks_json()` sesuai SPEC §8.3.
+- [ ] 6.11 Test wajib:
+  - tabel tidak pernah terpotong
+  - `section_path` benar untuk heading bertingkat
+  - token ≤ `max_tokens` kecuali `oversized`
+  - `DAFTAR PUSTAKA` dan `5. Referensi` → `references`; sub-bagian mewarisi role
+  - chunk Kesimpulan tidak pernah digabung dengan chunk referensi
+  - `exclude_references` menghapus chunk referensi dari JSON, tapi Markdown tetap lengkap
+  - output deterministik
+  - JSON lolos validasi terhadap model `ChunksFile`
+
+## Selesai bila
+
+- [ ] Semua test wajib lulus
+- [ ] Contoh `chunks.json` dari satu PDF sintetis dilampirkan ke laporan untuk direview pemilik
+- [ ] Cakupan `chunking/` ≥ 80%

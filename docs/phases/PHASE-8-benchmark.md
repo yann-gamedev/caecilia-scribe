@@ -1,0 +1,23 @@
+# Fase 8 — Benchmark
+
+**Tujuan:** kualitas Scribe terukur dan bisa dibandingkan dengan Docling mentah serta AI lain.
+**Rujukan:** SPEC §10.3–§10.6 · PRD §9 (risiko ground truth)
+
+## Tugas
+
+- [ ] 8.1 `bench/metrics.py`: `text_sim`, `heading_f1`, `table_cell_acc`, `noise_rate`, `order_score` (SPEC §10.5). Setiap metrik punya unit test dengan contoh kecil yang skornya sudah diketahui.
+- [ ] 8.2 `bench/run.py --systems scribe,docling_raw`: jalankan sistem lokal untuk semua dokumen di manifest, lalu simpan hasil ke `bench/results/<sistem>/<id>.md`.
+- [ ] 8.3 Dukungan sistem eksternal: baca file yang sudah ada di `bench/results/gemini|chatgpt|claude/` tanpa menjalankan apa pun.
+- [ ] 8.4 `bench/report.py` → `bench/REPORT.md`: tabel skor sistem × metrik, rata-rata per `features`, 5 dokumen dengan skor terburuk.
+- [ ] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
+- [ ] 🧑 8.6 Konversi PDF nyata dengan Gemini, ChatGPT, dan Claude memakai **prompt yang sama** (tulis prompt-nya di `bench/PROMPT.md`), lalu simpan hasilnya di `bench/results/<sistem>/`.
+- [ ] 8.7 `bench/diff_helper.py`: tampilkan bagian yang berbeda di antara ketiga output AI, untuk membantu koreksi manual.
+- [ ] 🧑 8.8 Koreksi manual bagian yang berbeda ke PDF asli, lalu simpan sebagai `bench/gt/real-<id>.md`.
+- [ ] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
+- [ ] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
+
+## Selesai bila
+
+- [ ] Benchmark berjalan pada ≥ 10 dokumen sintetis + ≥ 10 dokumen nyata yang sudah dikoreksi
+- [ ] Rata-rata `text_sim`, `heading_f1`, dan `noise_rate` Scribe lebih baik dari `docling_raw`
+- [ ] Tidak ada PDF nyata atau ground truth nyata yang ter-commit (cek `git status` dan `.gitignore`)
