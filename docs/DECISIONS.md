@@ -249,3 +249,23 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - setiap blok IR muncul di salah satu chunk.
 - Hasil: kesepuluh PDF sintetis dikonversi dengan `chunks=True`. JSON-nya lolos validasi `ChunksFile`, dan konversi kedua menghasilkan byte yang identik.
 - Disetujui: pemilik (2026-12-21)
+
+## D-023 — Perilaku perintah `convert` di CLI (2026-12-21)
+- Konteks: tugas 7.2–7.4. SPEC §9.2 tidak menjawab hal-hal berikut.
+- Keputusan:
+  - **Folder output di mode folder:** dengan `--out`, struktur subfolder input dipertahankan (`masuk/x/dok.pdf` → `keluar/x/dok.md`). Dengan begitu, dua PDF bernama sama di subfolder berbeda tidak saling timpa. Tanpa `--out`, output ditulis di samping setiap PDF. Folder output dibuat bila belum ada.
+  - **"Lewati":** tanpa `--overwrite`, file yang sudah ada tidak pernah ditimpa.
+    - PDF dilewati (bahkan tidak diparse) bila semua output yang diminta sudah ada.
+    - Bila hanya sebagian yang ada (mis. `.md` ada, lalu `--chunks` baru diminta), PDF tetap dikonversi, tetapi hanya output yang belum ada yang ditulis.
+  - **Pencarian PDF:** ekstensi `.pdf` tidak peka huruf besar/kecil. File diproses dalam urutan path relatif, supaya urutannya sama di setiap OS.
+  - **`--strict`:** PDF yang menghasilkan peringatan dihitung gagal, dan tidak ada output yang ditulis untuknya.
+  - **Opsi diperiksa sebelum PDF mana pun diparse:** nilai `--max-tokens`/`--min-tokens`/`--max-pages` dan ID `--disable-rule`. Pesan kesalahannya berbahasa Indonesia (mis. "--min-tokens harus lebih kecil dari --max-tokens.").
+  - **Exit code** (dikerjakan sekarang karena dibutuhkan mode folder; test lengkapnya di tugas 7.5/7.8):
+    - `0`: semua berhasil atau dilewati.
+    - `1`: minimal satu PDF gagal di mode folder, atau satu PDF ditolak `--strict`.
+    - `2`: input atau opsi tidak valid, folder tanpa PDF, atau satu PDF yang tidak bisa dibaca (`ScribeError`: rusak, terenkripsi, terlalu panjang).
+    - `3`: kesalahan internal pada satu PDF. Di mode folder, kesalahan internal dihitung sebagai "gagal" dan file lain tetap diproses.
+  - **Pesan:** peringatan dan kegagalan ditulis ke stderr dengan awalan `Peringatan:` / `Gagal:`. Traceback kesalahan internal hanya ditampilkan dengan `--verbose`. `--verbose` juga menampilkan path lengkap output.
+  - **JSON chunk** ditulis dengan satu newline di akhir. Markdown dan JSON byte-identik dengan `ConvertResult.markdown` dan `to_chunks_json()`.
+- Temuan untuk tugas 7.6: progress bar Docling (`Loading weights …`) masih tampil di konsol tanpa `--verbose`.
+- Disetujui: menunggu

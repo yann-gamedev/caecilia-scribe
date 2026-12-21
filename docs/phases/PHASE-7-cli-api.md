@@ -7,9 +7,18 @@
 
 - [x] 7.1 Finalisasi `api.py`: `convert()` menjalankan semua tahap dan mengumpulkan warnings dari semua tahap. Ekspor publik di `__init__.py`: `convert`, `ConvertOptions`, `ConvertResult`, `__version__`.
   - Dikerjakan: ekspor publik sudah ada sejak Fase 1. Setiap tahap menulis peringatan ke `Document.warnings` sesuai urutan pipeline (parser → pascaproses → chunker), dan `result.warnings` adalah salinannya. Test baru memastikan peringatan dari ketiga tahap sampai ke hasil dan ke JSON chunk.
-- [ ] 7.2 `caecilia-scribe convert INPUT` untuk file tunggal: tulis `<nama>.md` (dan `<nama>.chunks.json` bila `--chunks`) ke `--out` atau ke folder input.
-- [ ] 7.3 Semua opsi SPEC §9.2: `--chunks`, `--max-tokens`, `--min-tokens`, `--exclude-references`, `--page-markers`, `--no-front-matter`, `--recursive`, `--overwrite`, `--disable-rule` (bisa diulang), `--max-pages`, `--strict`, `-v/--verbose`.
-- [ ] 7.4 Mode folder: proses semua `.pdf` (rekursif bila `--recursive`), lewati output yang sudah ada kecuali `--overwrite`, kegagalan satu file tidak menghentikan file lain, ringkasan akhir (berhasil / dilewati / gagal).
+- [x] 7.2 `caecilia-scribe convert INPUT` untuk file tunggal: tulis `<nama>.md` (dan `<nama>.chunks.json` bila `--chunks`) ke `--out` atau ke folder input.
+- [x] 7.3 Semua opsi SPEC §9.2: `--chunks`, `--max-tokens`, `--min-tokens`, `--exclude-references`, `--page-markers`, `--no-front-matter`, `--recursive`, `--overwrite`, `--disable-rule` (bisa diulang), `--max-pages`, `--strict`, `-v/--verbose`.
+- [x] 7.4 Mode folder: proses semua `.pdf` (rekursif bila `--recursive`), lewati output yang sudah ada kecuali `--overwrite`, kegagalan satu file tidak menghentikan file lain, ringkasan akhir (berhasil / dilewati / gagal).
+  - Dikerjakan (D-023), 7.2–7.4:
+    - dengan `--out`, mode folder mempertahankan struktur subfolder;
+    - tanpa `--overwrite`, output yang sudah ada tidak pernah ditimpa, dan hanya output yang belum ada yang ditulis;
+    - `--strict` tidak menulis output untuk PDF yang menghasilkan peringatan;
+    - opsi diperiksa sebelum parsing;
+    - exit code 0/1/2/3 sudah diterapkan.
+
+    Diuji dengan 22 test `CliRunner` dan dengan Docling sungguhan pada tiga fixture PDF; output CLI byte-identik dengan `convert()`.
+  - Temuan untuk 7.6: progress bar Docling `Loading weights …` masih tampil tanpa `--verbose`.
 - [ ] 7.5 Exit code sesuai SPEC: 0 / 1 / 2 / 3. `--strict` mengubah warning menjadi gagal.
 - [ ] 7.6 Pesan pengguna dalam bahasa Indonesia; detail teknis hanya muncul dengan `--verbose`.
 - [ ] 7.7 `caecilia-scribe info`: versi, backend, versi Docling, lokasi cache model Docling bila bisa diketahui.
