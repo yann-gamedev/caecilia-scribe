@@ -8,7 +8,9 @@
    appears on at least half of the pages and on at least 3 pages, or when they look like a
    page number ("3", "Halaman 3", "- 3 -", "3 | Jurnal ..."), or hold no letter or digit at
    all (leftovers such as the "·" Docling splits off a "- 3 -" footer, D-011).
-3. A warning is added when more than 30% of all blocks were removed.
+3. A warning is added when the zone heuristic of step 2 removed more than 30% of all blocks.
+   Blocks the parser already labelled as furniture do not count (D-012), so short documents
+   with real headers and footers do not raise a false alarm.
 """
 
 from __future__ import annotations
@@ -73,15 +75,13 @@ def apply(doc: Document, opts: ConvertOptions) -> Document:
     threshold = max(MIN_PAGES, math.ceil(MIN_PAGE_RATIO * doc.page_count))
     repeated = {key for key, pages in pages_by_key.items() if len(pages) >= threshold}
 
-    removed = {b.id for b in doc.blocks if b.type in FURNITURE_TYPES}
-    for block in zone_blocks:
-        if normalize_key(block.text) in repeated or _is_furniture_text(block.text):
-            removed.add(block.id)
-
-    doc.blocks = [b for b in doc.blocks if b.id not in removed]
-    if total and len(removed) / total > WARN_RATIO:
+    heuristic = {
+        b.id for b in zone_blocks if normalize_key(b.text) in repeated or _is_furniture_text(b.text)
+    }
+    doc.blocks = [b for b in doc.blocks if b.type not in FURNITURE_TYPES and b.id not in heuristic]
+    if total and len(heuristic) / total > WARN_RATIO:
         doc.warnings.append(
-            f"Aturan headers_footers membuang {len(removed)} dari {total} blok (lebih dari "
+            f"Aturan headers_footers membuang {len(heuristic)} dari {total} blok (lebih dari "
             "30%). Periksa apakah ada isi yang ikut terbuang."
         )
     return doc

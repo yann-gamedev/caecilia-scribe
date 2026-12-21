@@ -30,10 +30,11 @@ def test_fixture_body_text_in_top_zone_on_one_page_is_kept() -> None:
 
 
 def test_fixture_warns_when_more_than_30_percent_removed() -> None:
-    out = apply(load_ir("headers_footers"), OPTS)  # 23 of 48 blocks are furniture
+    # 23 of 48 blocks are furniture; 3 are labelled by the parser and do not count (D-012).
+    out = apply(load_ir("headers_footers"), OPTS)
     assert len(out.warnings) == 1
     assert "headers_footers" in out.warnings[0]
-    assert "23" in out.warnings[0] and "48" in out.warnings[0]
+    assert "20 dari 48" in out.warnings[0]
 
 
 def test_no_warning_when_few_blocks_removed() -> None:
@@ -116,3 +117,21 @@ def test_normalize_key() -> None:
 def test_punctuation_only_leftovers_in_zone_are_removed(text: str) -> None:
     doc = make_doc(para(text, bbox=BOTTOM), para("Isi.", bbox=MIDDLE), para(text, bbox=MIDDLE))
     assert texts(apply(doc, OPTS)) == ["Isi.", text]  # only the copy in the zone goes
+
+
+def test_labelled_furniture_does_not_count_towards_the_warning() -> None:
+    # syn-005 shape: a 2-page document where half the blocks are real headers/footers.
+    doc = make_doc(
+        *[
+            spec
+            for page in (1, 2)
+            for spec in (
+                {"type": "page_header", "text": "Laporan", "page": page, "bbox": TOP},
+                para(f"Isi halaman {page}.", page=page, bbox=MIDDLE),
+                {"type": "page_footer", "text": f"{page} -", "page": page, "bbox": BOTTOM},
+            )
+        ]
+    )
+    out = apply(doc, OPTS)
+    assert texts(out) == ["Isi halaman 1.", "Isi halaman 2."]
+    assert out.warnings == []
