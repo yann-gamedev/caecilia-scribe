@@ -268,4 +268,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Pesan:** peringatan dan kegagalan ditulis ke stderr dengan awalan `Peringatan:` / `Gagal:`. Traceback kesalahan internal hanya ditampilkan dengan `--verbose`. `--verbose` juga menampilkan path lengkap output.
   - **JSON chunk** ditulis dengan satu newline di akhir. Markdown dan JSON byte-identik dengan `ConvertResult.markdown` dan `to_chunks_json()`.
 - Temuan untuk tugas 7.6: progress bar Docling (`Loading weights …`) masih tampil di konsol tanpa `--verbose`.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
