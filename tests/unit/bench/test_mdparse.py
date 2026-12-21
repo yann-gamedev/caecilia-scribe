@@ -54,7 +54,7 @@ def test_plus_list_is_not_a_table() -> None:
 
 
 def test_plain_text_collapses_everything() -> None:
-    assert plain_text("---\nt: 1\n---\n# A\n\nb  c\n\n| d |\n") == "A b c d"
+    assert plain_text("---\nt: 1\n---\n# A\n\nb  c\n\n| d |\n|---|\n") == "A b c d"
 
 
 def test_pipe_table_with_escaped_pipe() -> None:
@@ -84,3 +84,18 @@ def test_grid_table_repeats_merged_cells() -> None:
 def test_grid_table_multiline_cell() -> None:
     lines = ["+-----+-----+", "| sel | b   |", "| dua |     |", "+-----+-----+"]
     assert parse_table(lines) == (("sel dua", "b"),)
+
+
+def test_line_starting_with_pipe_without_separator_is_text() -> None:
+    # real Gemini output: a formula legend, not a table (GFM needs a |---| row)
+    markdown = "S : Himpunan kasus\n\n|S| : Jumlah kasus dalam S\n|A| : Jumlah atribut\n"
+    blocks = parse_blocks(markdown)
+    assert [(b.kind, b.text) for b in blocks] == [
+        ("paragraph", "S : Himpunan kasus"),
+        ("paragraph", "|S| : Jumlah kasus dalam S |A| : Jumlah atribut"),
+    ]
+
+
+def test_pipe_table_needs_separator_as_second_line() -> None:
+    assert [b.kind for b in parse_blocks("| a | b |\n| 1 | 2 |\n")] == ["paragraph"]
+    assert [b.kind for b in parse_blocks("| a | b |\n|---|---|\n| 1 | 2 |\n")] == ["table"]

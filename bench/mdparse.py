@@ -8,10 +8,11 @@ blocks, so it reads Markdown line by line instead of using a full parser:
 
 - a YAML front matter block at the very top is split off (the ground truth carries one);
 - ATX headings (``#`` to ``######``) become ``heading`` blocks with their level;
-- consecutive lines starting with ``|`` (or grid borders such as ``+---+``) become a
-  ``table`` block. Pipe tables and Pandoc grid tables are both read into a full grid of
-  cell texts, with a merged cell's text repeated in every position it covers (the same
-  convention as Scribe's renderer);
+- consecutive lines starting with ``|`` become a ``table`` block when the second line is a
+  ``|---|`` separator (as in GFM), and so do lines from a grid border such as ``+---+``.
+  Pipe tables and Pandoc grid tables are both read into a full grid of cell texts, with a
+  merged cell's text repeated in every position it covers (the same convention as Scribe's
+  renderer);
 - fenced code (```` ``` ```` or ``~~~``) becomes a ``code`` block;
 - everything else, separated by blank lines, is a ``paragraph`` block.
 
@@ -141,7 +142,7 @@ def parse_blocks(markdown: str) -> list[Block]:
             )
             i += 1
             continue
-        if _TABLE_LINE.match(line):
+        if _starts_table(lines, i):
             flush()
             table_lines: list[str] = []
             while i < len(lines) and _TABLE_LINE.match(lines[i]):
@@ -158,6 +159,19 @@ def parse_blocks(markdown: str) -> list[Block]:
         i += 1
     flush()
     return blocks
+
+
+def _starts_table(lines: list[str], i: int) -> bool:
+    """A grid border, or a pipe row directly followed by a ``|---|`` separator row (GFM).
+
+    A lone line starting with ``|`` (such as ``|S| : jumlah kasus``) is ordinary text.
+    """
+    line = lines[i].strip()
+    if not _TABLE_LINE.match(lines[i]):
+        return False
+    if line.startswith("+"):
+        return True
+    return i + 1 < len(lines) and bool(_PIPE_SEPARATOR.match(lines[i + 1].strip()))
 
 
 def plain_text(markdown: str) -> str:
