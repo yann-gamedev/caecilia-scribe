@@ -52,7 +52,7 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Error:** PDF terenkripsi menghasilkan status FAILURE dengan pesan "the document is encrypted and requires a password" (`PdfPasswordError` dari docling-parse). PDF rusak menghasilkan FAILURE dengan pesan "unable to find trailer dictionary". Bila jumlah halaman melebihi `max_num_pages`, status FAILURE dan `input.page_count` tetap terisi.
   - **Pemenggalan:** `PageAssembleModel.sanitize_text` menghapus tanda hubung di akhir baris dan menyambung kata, sehingga kata ulang rusak (`buku-` + `buku` menjadi `bukubuku`). Soft hyphen dibiarkan sebagai `\xad ` (soft hyphen diikuti spasi). Perilaku ini tidak bisa diatur lewat opsi.
   - **Kinerja:** sekitar 2–30 detik per dokumen sintetis di CPU, setelah model diunduh pada pemakaian pertama.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
 
 ## D-008 — Keputusan implementasi `docling_backend` (2026-12-21)
 - Konteks: hal-hal yang tidak dijawab SPEC §5.2/§5.3, berdasarkan temuan D-007.
@@ -73,4 +73,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Judul tidak terdeteksi pada PDF sintetis, sehingga front matter `title` akan kosong.
   - Rentang angka yang terpotong (`45-\n58`) juga sampai ke aturan `hyphenation`.
   - SPEC §6.1 menghapus "blok yang kosong setelah dinormalisasi", padahal blok `table` dan `figure` memang ber-`text` kosong. Ini perlu diputuskan di Fase 4.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
