@@ -190,4 +190,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Heading tanpa level** (mis. bila aturan `headings` dimatikan) dihitung level 2, sama dengan level bagian dari aturan `headings`.
   - **Blok lain** (catatan kaki, caption, tabel, gambar) mendapat role bagian tempat blok itu berada.
   - **Kata kunci bersarang:** heading kata kunci di bawah bagian isi (mis. `Daftar Pustaka` di bawah `BAB V PENUTUP`) tetap mewarisi role induknya, `body`, sesuai bunyi SPEC. Di 10 PDF sintetis kasus ini tidak muncul: semua heading kata kunci berada di level teratas.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
