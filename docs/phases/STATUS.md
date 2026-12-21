@@ -9,7 +9,7 @@
 | 4 — Pascaproses | ✅ Selesai | Di-merge ke `main`; D-009–D-012 disetujui |
 | 5 — Renderer | ✅ Selesai | Di-merge ke `main`; D-013–D-015 disetujui |
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
-| 7 — CLI & API | ⏳ Aktif | |
+| 7 — CLI & API | 👀 Menunggu review pemilik | Semua tugas tercentang; D-025 menunggu persetujuan |
 | 8 — Benchmark | ⬜ Belum | |
 | 9 — Rilis v0.1 | ⬜ Belum | |
 | 10 — MCP server (v0.2) | ⬜ Belum | |

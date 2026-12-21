@@ -292,3 +292,17 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 
     Pengetahuan soal Docling ini ada di `parsers/docling_info.py`, yang tidak meng-import Docling. Dengan begitu `info` tetap cepat, dan aturan "hanya `parsers/` yang mengenal Docling" tetap terjaga. Sebuah test di proses terpisah memastikan `info` tidak meng-import Docling.
 - Disetujui: pemilik (2026-12-21)
+
+## D-025 — Output CLI di konsol Windows dengan encoding lama (2026-12-21)
+- Konteks: uji manual 7.9 di Windows 11 menemukan crash. Tanpa mode UTF-8, Python menulis output yang dialihkan atau di-pipe (`> log.txt`, skrip batch, CI) dengan code page ANSI (cp1252). Nama PDF berisi karakter di luar cp1252 (mis. `Jurnal Ilmiah – Edisi 2 (Ğüç 日本).pdf`) membuat `convert` gagal dengan `UnicodeEncodeError`: exit 3 di mode folder, atau traceback dari Typer, sebelum konversi dimulai. Uji sebelumnya lolos hanya karena shell agent mengisi `PYTHONIOENCODING=utf-8`.
+- Keputusan:
+  - Callback utama CLI memanggil `reconfigure(errors="replace")` pada stdout dan stderr. Karakter yang tidak bisa ditulis encoding konsol dicetak sebagai `?`.
+  - Encoding stream **tidak** diubah ke UTF-8. PowerShell 5.1 membaca output program dengan code page konsol, jadi output UTF-8 justru merusak karakter umum seperti `–`.
+  - Di konsol atau terminal yang mendukung Unicode (dan di macOS/Linux), tidak ada yang berubah. Nama file output di disk selalu benar, karena `pathlib` memakai API Unicode Windows.
+- Hasil uji manual (Windows 11, PowerShell, Docling sungguhan; folder dan file dengan spasi, `–`, `Ä`, `ç`, `Ğ`, `日本`):
+  - file tunggal dan mode folder `--recursive` berhasil (exit 0), baik dengan output ke layar maupun dialihkan ke file;
+  - `.md` dan `.chunks.json` tertulis dengan nama yang benar;
+  - di log yang dialihkan, `Ğ` dan `日本` menjadi `?`.
+
+  Test otomatis menjalankan CLI di proses terpisah dengan `PYTHONIOENCODING=cp1252`, sehingga skenario ini juga teruji di macOS/Linux.
+- Disetujui: menunggu

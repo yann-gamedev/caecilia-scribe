@@ -28,10 +28,12 @@
     - `--verbose` menampilkan semuanya beserta durasi per PDF;
     - `info` membaca versi dan lokasi model tanpa meng-import Docling.
   - Batasan: pesan bawaan Click/Typer (mis. nilai opsi yang salah tipe) tetap berbahasa Inggris.
-- [ ] 7.8 Test CLI dengan `typer.testing.CliRunner` dan fake backend: file tunggal, folder, overwrite, exit code, `--strict`.
-- [ ] 7.9 Uji manual di Windows: path dengan spasi dan karakter non-ASCII (mis. `Jurnal Ilmiah – Edisi 2.pdf`).
+- [x] 7.8 Test CLI dengan `typer.testing.CliRunner` dan fake backend: file tunggal, folder, overwrite, exit code, `--strict`.
+- [x] 7.9 Uji manual di Windows: path dengan spasi dan karakter non-ASCII (mis. `Jurnal Ilmiah – Edisi 2.pdf`).
+  - 7.8: `tests/unit/test_cli.py` mencakup file tunggal, folder, `--overwrite` (file tunggal dan folder), semua exit code, `--strict`, mode senyap/`--verbose`, `info`, dan path dengan spasi/non-ASCII. Total 47 test.
+  - 7.9 (D-025): uji manual di Windows 11 menemukan crash. Bila output dialihkan ke file, nama PDF berisi `Ğ`/`日本` membuat CLI gagal dengan `UnicodeEncodeError`. Sudah diperbaiki: karakter yang tidak bisa ditulis konsol dicetak `?`. Uji ulang dengan Docling sungguhan berhasil, baik output ke layar maupun dialihkan, dan nama file output benar.
 
 ## Selesai bila
 
-- [ ] Semua contoh perintah di SPEC §9.2 berjalan
-- [ ] Test lulus, termasuk uji path Windows
+- [x] Semua contoh perintah di SPEC §9.2 berjalan (`convert` dengan semua opsi dan `info` diuji dengan Docling sungguhan; `mcp` adalah v0.2, Fase 10)
+- [x] Test lulus, termasuk uji path Windows (507 test, termasuk `slow`)
