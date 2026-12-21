@@ -147,3 +147,16 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Header dan footer:** bila aturan `headers_footers` dimatikan, header/footer dirender sebagai paragraf biasa.
   - **Kode:** pagar kode minimal tiga backtick, dan selalu lebih panjang dari deretan backtick terpanjang di dalam kode.
 - Disetujui: pemilik (2026-12-21)
+
+## D-015 — Aturan ke-7 `float_order` dan keterbatasan penanda catatan kaki (2026-12-21)
+- Konteks: dua temuan uji PDF sintetis Fase 5 (tugas 5.13 dan 5.14). SPEC §6 dan §7 tidak menjawabnya.
+- Keputusan:
+  - **Aturan ke-7 `float_order`:** aturan pascaproses baru yang berjalan setelah `table_merge` dan sebelum `hyphenation`, dan bisa dimatikan lewat `disabled_rules`. Ini menambah SPEC §6. Docling meletakkan tabel yang lebih sempit dari kolom teks (tabel di tengah halaman) di akhir alur halamannya. Untuk setiap `table` atau `figure` yang punya bbox:
+    - dicari blok *sebelumnya* dalam urutan baca, di halaman yang sama, yang sekolom dan bagian atasnya berada di bawah tepi bawah tabel/gambar (toleransi 0,005);
+    - bila ada, tabel/gambar beserta caption yang terhubung (`meta.caption_of`) dipindah tepat sebelum blok pertama semacam itu;
+    - header, footer, nomor halaman, dan catatan kaki tidak pernah dipakai sebagai patokan;
+    - blok yang dipindah mendapat `meta.moved_before` (ID patokan) dan `meta.rules`.
+  - **Arti "sekolom" di aturan ini:** kolom adalah belahan halaman, bukan lebar teks. Sebuah kotak termasuk setiap belahan yang dicapainya melewati garis tengah halaman (toleransi selokan 0,02). Dua kotak sekolom bila punya belahan yang sama. Alasannya: bbox heading pendek hanya selebar teksnya, sehingga tidak bertumpang-tindih dengan tabel di tengah (syn-001: `4. Latihan` pada x 0,12–0,25, tabel pada x 0,35–0,65). Ukuran tumpang-tindih yang dipakai `paragraph_merge` tidak cocok di sini.
+  - **Keterbatasan (5.14):** penanda catatan kaki yang menempel pada angka (`2025` + `2` → `20252.`, syn-004) dibiarkan, karena Docling tidak menandai superskrip dan pemisahannya tidak bisa dilakukan dengan aman. Dicatat di README.
+- Hasil: dari 10 PDF sintetis, hanya dua tabel yang dipindah, yaitu tabel `3. Ringkasan` di syn-001 dan tabel `3. Jadwal Penyusunan` di syn-009. Keduanya kini berada tepat di bawah headingnya. Delapan PDF lain tidak berubah.
+- Disetujui: menunggu

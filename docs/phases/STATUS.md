@@ -7,7 +7,7 @@
 | 2 — Data sintetis | ✅ Selesai | Di-merge ke `main`; D-005, D-006 disetujui |
 | 3 — Docling backend | ✅ Selesai | Di-merge ke `main`; D-007, D-008 disetujui |
 | 4 — Pascaproses | ✅ Selesai | Di-merge ke `main`; D-009–D-012 disetujui |
-| 5 — Renderer | ⏳ Aktif | |
+| 5 — Renderer | 👀 Menunggu review pemilik | Semua tugas tercentang; D-015 menunggu persetujuan |
 | 6 — Chunker | ⬜ Belum | |
 | 7 — CLI & API | ⬜ Belum | |
 | 8 — Benchmark | ⬜ Belum | |

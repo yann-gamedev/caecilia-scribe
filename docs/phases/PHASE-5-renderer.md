@@ -32,11 +32,12 @@ Selisih yang tersisa:
 - **Format yang berbeda dari ground truth:** rumus ditulis mentah (sesuai SPEC), grid table Pandoc di ground truth syn-006, dan judul `## Catatan Kaki`.
 - **Dua temuan di bawah ini.**
 
-- [ ] 5.13 **Perlu keputusan pemilik.** Docling meletakkan tabel yang tidak selebar halaman (posisinya di tengah) di akhir alur halaman.
+- [x] 5.13 **Aturan `float_order` (D-015).** Docling meletakkan tabel yang tidak selebar halaman (posisinya di tengah) di akhir alur halaman.
   - syn-001: tabel `3. Ringkasan` keluar sesudah `4. Latihan`.
   - syn-009: tabel `3. Jadwal Penyusunan` keluar sesudah `LAMPIRAN`.
   - Usulan: langkah koreksi urutan untuk tabel dan gambar (beserta captionnya). Bila di halaman yang sama ada blok sebelumnya dalam urutan baca yang sekolom dan letaknya seluruhnya *di bawah* tabel, tabel dipindah tepat sebelum blok pertama semacam itu.
-- [ ] 5.14 **Keterbatasan.** Penanda catatan kaki yang menempel pada angka (`2025` + `2` → `20252.`, syn-004) tidak bisa dipisahkan dengan aman, karena Docling tidak menandai superskrip. Dibiarkan dan dicatat di README.
+  - Dikerjakan sebagai aturan pascaproses ke-7 `float_order`, setelah `table_merge`. "Sekolom" diukur per belahan halaman, karena bbox heading pendek tidak bertumpang-tindih dengan tabel di tengah. Hasil: hanya tabel syn-001 dan syn-009 yang dipindah, dan keduanya kini tepat di bawah headingnya.
+- [x] 5.14 **Keterbatasan (D-015).** Penanda catatan kaki yang menempel pada angka (`2025` + `2` → `20252.`, syn-004) tidak bisa dipisahkan dengan aman, karena Docling tidak menandai superskrip. Dibiarkan dan dicatat di README.
 
 ## Selesai bila
 
