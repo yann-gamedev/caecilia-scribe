@@ -81,6 +81,20 @@ def test_table_cell_acc_missing_rows_and_cells_count_as_wrong() -> None:
     assert table_cell_acc(output, GT_TABLE) == pytest.approx(3 / 6)
 
 
+def test_table_cell_acc_aligns_rows_in_order() -> None:
+    # a flattened two-row header: the header cells are wrong, data rows still line up
+    gt = "| A | B |\n|---|---|\n| A | b |\n| 1 | 2 |\n| 3 | 4 |\n"
+    output = "| A | B b |\n|---|---|\n| 1 | 2 |\n| 3 | 4 |\n"
+    # matched: A (row 1 or 2), 1, 2, 3, 4 -> 5 of 8
+    assert table_cell_acc(output, gt) == pytest.approx(5 / 8)
+
+
+def test_table_cell_acc_alignment_keeps_order() -> None:
+    swapped = "| Nama | Nilai |\n|---|---|\n| Budi | 75 |\n| Ani | 80 |\n"
+    # rows cannot cross: the header and only one of the two swapped rows match
+    assert table_cell_acc(swapped, GT_TABLE) == pytest.approx(4 / 6)
+
+
 def test_table_cell_acc_is_mean_over_paired_tables() -> None:
     gt = GT_TABLE + "\nteks\n\n| Kota | Jarak |\n|---|---|\n| Solo | 60 km |\n"
     output = (

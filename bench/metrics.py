@@ -82,26 +82,41 @@ def heading_f1(output: str, gt: str) -> float:
     return 2 * precision * recall / (precision + recall)
 
 
+def _row_hits(found: tuple[str, ...], wanted: tuple[str, ...]) -> int:
+    return sum(1 for a, b in zip(found, wanted) if a == b)
+
+
 def _cell_accuracy(
     found: tuple[tuple[str, ...], ...], wanted: tuple[tuple[str, ...], ...]
 ) -> float:
+    """Share of GT cells matched, with rows aligned in order to match the most cells.
+
+    Within a row, cells are compared by column. Rows are aligned like a sequence alignment
+    (each row used at most once, no crossing, gaps free), so one extra or missing row costs
+    only its own cells.
+    """
     total = sum(len(row) for row in wanted)
     if total == 0:
         return 1.0
-    hits = 0
-    for r, row in enumerate(wanted):
-        for c, cell in enumerate(row):
-            if r < len(found) and c < len(found[r]) and found[r][c] == cell:
-                hits += 1
-    return hits / total
+    # best[i][j]: most matching cells using the first i GT rows and first j output rows
+    best = [[0] * (len(found) + 1) for _ in range(len(wanted) + 1)]
+    for i, gt_row in enumerate(wanted, start=1):
+        for j, out_row in enumerate(found, start=1):
+            best[i][j] = max(
+                best[i - 1][j],
+                best[i][j - 1],
+                best[i - 1][j - 1] + _row_hits(out_row, gt_row),
+            )
+    return best[-1][-1] / total
 
 
 def table_cell_acc(output: str, gt: str) -> float | None:
     """Mean, over GT tables paired with an output table, of the share of matching cells.
 
     Tables are paired one to one, greedily by the highest ``fuzz.ratio`` between their
-    flattened texts (at least ``TABLE_PAIR_MIN``). Cells are compared by position, as plain
-    text. ``None`` when the GT has no table; 0.0 when no GT table could be paired.
+    flattened texts (at least ``TABLE_PAIR_MIN``). Cells are compared as plain text, by
+    column, after aligning rows in order (see ``_cell_accuracy``). ``None`` when the GT has
+    no table; 0.0 when no GT table could be paired.
     """
     wanted = [b for b in parse_blocks(gt) if b.kind == "table"]
     if not wanted:
