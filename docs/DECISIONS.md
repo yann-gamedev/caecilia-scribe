@@ -159,4 +159,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Arti "sekolom" di aturan ini:** kolom adalah belahan halaman, bukan lebar teks. Sebuah kotak termasuk setiap belahan yang dicapainya melewati garis tengah halaman (toleransi selokan 0,02). Dua kotak sekolom bila punya belahan yang sama. Alasannya: bbox heading pendek hanya selebar teksnya, sehingga tidak bertumpang-tindih dengan tabel di tengah (syn-001: `4. Latihan` pada x 0,12–0,25, tabel pada x 0,35–0,65). Ukuran tumpang-tindih yang dipakai `paragraph_merge` tidak cocok di sini.
   - **Keterbatasan (5.14):** penanda catatan kaki yang menempel pada angka (`2025` + `2` → `20252.`, syn-004) dibiarkan, karena Docling tidak menandai superskrip dan pemisahannya tidak bisa dilakukan dengan aman. Dicatat di README.
 - Hasil: dari 10 PDF sintetis, hanya dua tabel yang dipindah, yaitu tabel `3. Ringkasan` di syn-001 dan tabel `3. Jadwal Penyusunan` di syn-009. Keduanya kini berada tepat di bawah headingnya. Delapan PDF lain tidak berubah.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)

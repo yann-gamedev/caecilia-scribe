@@ -7,8 +7,8 @@
 | 2 — Data sintetis | ✅ Selesai | Di-merge ke `main`; D-005, D-006 disetujui |
 | 3 — Docling backend | ✅ Selesai | Di-merge ke `main`; D-007, D-008 disetujui |
 | 4 — Pascaproses | ✅ Selesai | Di-merge ke `main`; D-009–D-012 disetujui |
-| 5 — Renderer | 👀 Menunggu review pemilik | Semua tugas tercentang; D-015 menunggu persetujuan |
-| 6 — Chunker | ⬜ Belum | |
+| 5 — Renderer | ✅ Selesai | Di-merge ke `main`; D-013–D-015 disetujui |
+| 6 — Chunker | ⏳ Aktif | |
 | 7 — CLI & API | ⬜ Belum | |
 | 8 — Benchmark | ⬜ Belum | |
 | 9 — Rilis v0.1 | ⬜ Belum | |
@@ -16,5 +16,5 @@
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
-**Fase aktif:** 5
+**Fase aktif:** 6
 **Terakhir diperbarui:** 2026-12-21
