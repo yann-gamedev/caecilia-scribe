@@ -87,3 +87,24 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 - Konteks: kriteria selesai Fase 4 meminta cakupan `postprocess/` ≥ 80%.
 - Keputusan: `pytest-cov` 7.1.0 (MIT; menarik `coverage` 7.18.0 berlisensi Apache-2.0 dan `pluggy` berlisensi MIT) ditambahkan ke extra `dev` saja. Cara menjalankan: `uv run pytest -m "not slow" --cov=caecilia_scribe.postprocess --cov-report=term-missing`.
 - Disetujui: pemilik (2026-12-21)
+
+## D-011 — Detail implementasi pascaproses dan perbaikan dari uji sintetis (2026-12-21)
+- Konteks: hal-hal yang tidak dijawab SPEC §6 saat aturan diimplementasikan, ditambah dua perbaikan dari tugas 4.8 (uji pada 10 PDF sintetis).
+- Keputusan:
+  - **Jejak aturan:** setiap blok yang diubah sebuah aturan mendapat `meta.rules` (daftar ID aturan). Aturan `hyphenation` juga mencatat hasil sambungannya di `meta.hyphen_joins`.
+  - **Pipeline:** pipeline bekerja pada salinan IR, sehingga dokumen milik pemanggil tidak pernah berubah. ID aturan yang tidak dikenal di `disabled_rules` langsung ditolak dengan `InvalidInputError` sebelum PDF diparse.
+  - **`unicode_norm`:** spasi di dalam blok `code` tidak dirapatkan. Baris baru (`\n`) dipertahankan, karena dipakai aturan `hyphenation`.
+  - **`headers_footers`:** sebuah teks dianggap berulang bila muncul di ≥ 50% halaman dan minimal di 3 halaman; angka diabaikan saat membandingkan. Paragraf di zona atas/bawah yang tidak berisi huruf maupun angka juga dibuang. Contohnya sisa `·` dari footer `- 1 -` yang dipecah Docling (ditemukan di syn-005).
+  - **`hyphenation` lintas blok:** pemenggalan antarblok ditangani `paragraph_merge` memakai fungsi yang sama (`join_across`).
+  - **`paragraph_merge`:**
+    - Header, footer, dan catatan kaki di antara dua paragraf tidak menghalangi penggabungan. Semua blok lain menghalangi: heading, tabel, gambar, butir daftar, caption, rumus, dan kode.
+    - "Beda kolom" berarti tumpang-tindih horizontalnya < 50% dari kotak yang lebih sempit.
+    - "Dasar area teks" berarti tepi bawah paragraf berjarak ≤ 0,02 dari blok isi terbawah di dokumen.
+  - **`headings`:**
+    - Heading tanpa nomor memakai level Docling + 1, karena level 1 dipakai `title`. Bila level Docling tidak ada, levelnya 2.
+    - Huruf `I`, `V`, `X` dibaca sebagai angka Romawi, kecuali melanjutkan urutan huruf (…`H.` → `I.`).
+    - Heading huruf (`A.`, `B.`) berada satu level di bawah heading terakhir yang bukan heading huruf, sehingga `A.` dan `B.` sejajar.
+    - Bila tidak ada `title` di halaman 1, `title` pertama di halaman lain yang dipakai.
+  - **Parser:** opsi `do_char_normalization` di docling-parse dimatikan untuk pipeline Scribe. Opsi ini mengubah en-dash, em-dash, dan tanda minus menjadi `-`, sehingga rentang halaman `45–58` di semua daftar pustaka sintetis rusak. Normalisasi karakter tetap dikerjakan `unicode_norm`. Pipeline bawaan untuk baseline `docling_raw` tidak diubah.
+  - **Parser:** en-dash atau em-dash yang menempel di akhir baris disambung tanpa spasi (`45–` + `58.` → `45–58.`).
+- Disetujui: menunggu
