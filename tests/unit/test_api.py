@@ -200,3 +200,31 @@ def test_convert_marks_complex_tables(monkeypatch: pytest.MonkeyPatch, pdf_file:
     doc = convert(pdf_file, ConvertOptions(backend="fake")).document
     flags = [b.meta.get("complex", False) for b in doc.blocks if b.type == "table"]
     assert flags == [False, True]
+
+
+def test_warnings_from_every_stage_reach_the_result_in_order(
+    monkeypatch: pytest.MonkeyPatch, pdf_file: Path
+) -> None:
+    backend = FakeBackend(FIXTURE.parent / "headers_footers.json")
+    backend.document.warnings = ["parser: sebagian halaman gagal"]
+    monkeypatch.setattr(base, "_BACKENDS", {**base._BACKENDS, "fake": lambda: backend})
+    monkeypatch.setattr(api, "uses_fallback", lambda name: True)
+    result = convert(pdf_file, ConvertOptions(backend="fake", chunks=True))
+    assert len(result.warnings) == 3
+    assert result.warnings[0] == "parser: sebagian halaman gagal"
+    assert "headers_footers" in result.warnings[1]
+    assert "tiktoken" in result.warnings[2]
+    assert result.warnings == result.document.warnings
+    assert result.to_chunks_file().warnings == result.warnings
+
+
+def test_public_exports() -> None:
+    import caecilia_scribe
+
+    assert sorted(caecilia_scribe.__all__) == [
+        "ConvertOptions",
+        "ConvertResult",
+        "__version__",
+        "convert",
+    ]
+    assert caecilia_scribe.__version__

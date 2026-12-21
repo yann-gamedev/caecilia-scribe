@@ -6,6 +6,9 @@ Validates input, runs the parser backend, the postprocess rules and the Markdown
 With `chunks=True` it also writes each block's role to the IR (`meta.role`, SPEC §8.2a) and
 cuts the document into chunks (SPEC §8.2). If the token counts are only the `len / 4`
 estimate because tiktoken could not load, a warning says so (D-016, D-022).
+
+Every stage appends its warnings to `Document.warnings` in pipeline order (parser, postprocess,
+chunker); `ConvertResult.warnings` is a copy of that list, and the chunks JSON carries it too.
 """
 
 from __future__ import annotations
