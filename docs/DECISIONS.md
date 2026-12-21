@@ -210,4 +210,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Role:** chunker membaca `block.meta["role"]`. Bila IR belum punya role, role dihitung pada salinan dokumen, sehingga dokumen pemanggil tidak berubah.
   - **Sudah ikut dikerjakan:** bagian `["_front"]`, `chunk_id` berurutan, serta `pages` dan `types` sudah terisi, karena dibutuhkan untuk membentuk `Chunk`. Test khusus untuk itu tetap dikerjakan di tugas 6.8–6.9.
 - Hasil: dari 10 PDF sintetis, dengan `max_tokens` 800 maupun 120, tidak ada chunk yang melewati batas tanpa tanda `oversized`. Di batas 800, satu-satunya chunk oversized adalah tabel 41 baris syn-005 (861 token).
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
