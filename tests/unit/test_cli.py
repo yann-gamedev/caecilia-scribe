@@ -527,3 +527,69 @@ def test_progress_bars_of_an_already_imported_transformers_are_switched_off(
     assert calls == ["off"]
     invoke(make_pdf(tmp_path / "b.pdf"), "-v")
     assert calls == ["off"]  # verbose leaves them on
+
+
+# --- 7.8 / 7.9: folder overwrite, paths with spaces and non-ASCII characters ---------
+
+
+def test_overwrite_in_folder_mode(backend: ScriptedBackend, tmp_path: Path) -> None:
+    make_pdf(tmp_path / "a.pdf")
+    make_pdf(tmp_path / "b.pdf")
+    (tmp_path / "a.md").write_text("lama\n", encoding="utf-8")
+    result = invoke(tmp_path, "--overwrite")
+    assert result.exit_code == 0
+    assert "2 berhasil, 0 dilewati, 0 gagal" in result.output
+    assert (tmp_path / "a.md").read_text(encoding="utf-8") != "lama\n"
+
+
+UNUSUAL_NAME = "Jurnal Ilmiah – Edisi 2 (Ğüç ñ 日本).pdf"
+
+
+def test_single_file_with_spaces_and_non_ascii_in_its_path(
+    backend: ScriptedBackend, tmp_path: Path
+) -> None:
+    pdf = make_pdf(tmp_path / "Folder Uji – Ä" / UNUSUAL_NAME)
+    out = tmp_path / "Hasil Ölçüm"
+    result = invoke(pdf, "--chunks", "-o", out)
+    assert result.exit_code == 0, result.output
+    stem = UNUSUAL_NAME.removesuffix(".pdf")
+    assert (out / f"{stem}.md").exists()
+    assert (out / f"{stem}.chunks.json").exists()
+    assert f"Berhasil: {UNUSUAL_NAME}" in result.output
+
+
+def test_folder_with_spaces_and_non_ascii_names(backend: ScriptedBackend, tmp_path: Path) -> None:
+    src = tmp_path / "Kumpulan Jurnal – 2026"
+    make_pdf(src / UNUSUAL_NAME)
+    make_pdf(src / "Sub Folder é" / "Makalah ı.pdf")
+    result = invoke(src, "--recursive")
+    assert result.exit_code == 0, result.output
+    assert (src / UNUSUAL_NAME.replace(".pdf", ".md")).exists()
+    assert (src / "Sub Folder é" / "Makalah ı.md").exists()
+
+
+def run_with_legacy_encoding(*args: str | Path) -> subprocess.CompletedProcess[bytes]:
+    # Windows without UTF-8 mode writes redirected output as cp1252, which cannot encode
+    # "Ğ" or "日本". PYTHONIOENCODING reproduces that on every OS.
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0"}
+    code = "import sys; from caecilia_scribe.cli import app; sys.argv[0] = 'cs'; app()"
+    return subprocess.run(
+        [sys.executable, "-c", code, *map(str, args)], capture_output=True, env=env
+    )
+
+
+def test_stdout_never_crashes_on_a_legacy_console_encoding(tmp_path: Path) -> None:
+    pdf = make_pdf(tmp_path / "Jurnal – Ğüç 日本.pdf")
+    pdf.with_suffix(".md").write_text("lama\n", encoding="utf-8")  # skipped: no parsing
+    done = run_with_legacy_encoding("convert", pdf)
+    assert done.returncode == 0, done.stderr.decode("cp1252", "replace")
+    # "–", "ü" and "ç" exist in cp1252; "Ğ" and "日本" become "?"
+    assert "Dilewati: Jurnal – ?üç ??.pdf" in done.stdout.decode("cp1252")
+
+
+def test_stderr_uses_the_same_replacement(tmp_path: Path) -> None:
+    done = run_with_legacy_encoding("convert", tmp_path / "Jurnal – Ğüç 日本.pdf")
+    assert done.returncode == 2
+    stderr = done.stderr.decode("cp1252")
+    assert "File atau folder tidak ditemukan" in stderr
+    assert "Jurnal – ?üç ??.pdf" in stderr

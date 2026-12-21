@@ -21,6 +21,11 @@ under it is hidden while a command runs (D-024): log records, Python warnings, a
 Hugging Face / transformers progress bars (`Loading weights ...`). `--verbose` shows them,
 with tracebacks, full output paths and the time per PDF. Every switch is undone when the
 command ends.
+
+Characters the console cannot encode are printed as "?" (D-025): on Windows without UTF-8
+mode, redirected or piped output is cp1252, and a PDF named "Ğüç 日本.pdf" would otherwise
+crash the CLI. The stream encoding itself is kept, because PowerShell decodes a program's
+output with the console code page.
 """
 
 from __future__ import annotations
@@ -105,6 +110,14 @@ def _version_callback(value: bool) -> None:
         raise typer.Exit()
 
 
+def _tolerant_streams() -> None:
+    """Print unencodable characters as "?" instead of raising UnicodeEncodeError."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="replace")
+
+
 @app.callback()
 def main(
     version: bool = typer.Option(
@@ -116,6 +129,7 @@ def main(
     ),
 ) -> None:
     """Konversi PDF menjadi Markdown yang siap dibaca AI."""
+    _tolerant_streams()
 
 
 def _disable_loaded_progress_bars() -> None:
