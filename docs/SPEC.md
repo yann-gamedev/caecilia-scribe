@@ -293,7 +293,7 @@ Tujuan: level heading konsisten. Docling sering memberi level yang sama untuk se
 | Opsi | Default | Arti |
 |---|---|---|
 | `max_tokens` | 800 | Batas atas token per chunk |
-| `min_tokens` | 64 | Chunk lebih kecil dari ini digabung ke chunk berikutnya dalam bagian induk yang sama |
+| `min_tokens` | 64 | Chunk lebih kecil dari ini digabung ke chunk berikutnya dalam bagian induk yang sama, atau ke sub-bagiannya (§8.2 langkah 5) |
 | `tokenizer` | `cl100k_base` | Nama encoding tiktoken |
 | `exclude_references` | `false` | Bila aktif, chunk `role: "references"` tidak dimasukkan ke JSON |
 
@@ -307,7 +307,7 @@ Tujuan: level heading konsisten. Docling sering memberi level yang sama untuk se
    - Satu `paragraph` yang sendirian sudah > `max_tokens` → pecah di batas kalimat (regex `(?<=[.!?])\s+(?=[A-Z0-9"“(])`, dengan pengecualian singkatan umum seperti `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`).
    - `table`, `formula`, `code` **tidak pernah dipecah**. Bila sendirian sudah > `max_tokens` → jadi chunk sendiri dengan `oversized: true`.
 4. Teks setiap chunk diawali baris heading bagiannya (`## Judul Bagian`), supaya chunk bisa dipahami tanpa konteks lain. Chunk lanjutan dari bagian yang sama juga diberi heading yang sama.
-5. Gabungkan chunk < `min_tokens` dengan chunk berikutnya bila `section_path[:-1]` sama, `role` sama, dan hasil gabungannya ≤ `max_tokens`. **Chunk dengan `role` berbeda tidak pernah digabung.**
+5. Gabungkan chunk < `min_tokens` dengan chunk berikutnya bila `role` sama, hasil gabungannya ≤ `max_tokens`, dan chunk berikutnya adalah bagian sejajar (`section_path[:-1]` sama) **atau sub-bagiannya** (`section_path` chunk berikutnya diawali `section_path` chunk kecil). Gabungan ke sub-bagian memakai `section_path` sub-bagian itu, sedangkan gabungan bagian sejajar memakai `section_path` chunk pertama. **Chunk dengan `role` berbeda tidak pernah digabung.** (D-020)
 6. Konten sebelum heading pertama (judul, penulis, afiliasi) → chunk dengan `section_path: ["_front"]`.
 7. Hitung token dari **teks final chunk** (termasuk baris heading).
 8. Bila `exclude_references` aktif, chunk dengan `role: "references"` tidak ditulis ke JSON. File `.md` tetap lengkap.

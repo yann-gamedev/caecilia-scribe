@@ -226,5 +226,12 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 - Temuan pada 10 PDF sintetis (opsi bawaan 800/64):
   - Langkah 5 hanya menggabungkan satu pasang chunk (syn-001).
   - Masih ada **11 chunk berisi baris heading saja**, mis. `## 2. METODE PENELITIAN` (syn-002), `## II. METODOLOGI` (syn-004), dan `## LAMPIRAN` (syn-009). Penyebabnya, heading induk dan sub-bagian pertamanya tidak pernah punya `section_path[:-1]` yang sama.
-- Usulan (belum dikerjakan, perlu persetujuan karena mengubah SPEC §8.2 langkah 5): chunk kecil juga boleh menyerap chunk berikutnya bila chunk berikutnya adalah sub-bagiannya (`section_path` chunk berikutnya diawali `section_path` chunk kecil). Hasil gabungannya memakai `section_path` sub-bagian itu, karena jalur itu sudah memuat heading induk.
-- Disetujui: menunggu
+- Perubahan SPEC (disetujui pemilik, dikerjakan): chunk kecil juga boleh menyerap chunk berikutnya bila chunk berikutnya adalah sub-bagiannya (`section_path` chunk berikutnya diawali `section_path` chunk kecil). Hasil gabungannya memakai `section_path` sub-bagian itu, karena jalur itu sudah memuat heading induk. Gabungan bagian sejajar tetap memakai `section_path` chunk pertama. SPEC §8.1 (`min_tokens`) dan §8.2 langkah 5 diperbarui.
+  - Hasil pada 10 PDF sintetis: chunk berisi baris heading saja turun dari 11 menjadi 0, dan jumlah chunk turun di 5 PDF (mis. syn-008: 20 → 17).
+- Disetujui: pemilik (2026-12-21)
+
+## D-021 — Folder skill agent dikecualikan dari ruff (2026-12-21)
+- Konteks: folder `.claude/` dan `.agents/` (paket skill agent dari `caecilia-engineering`) dipasang di root repo. Skrip Python di dalamnya membuat `uv run ruff check .` (AGENTS.md §4, §6) gagal dengan 39 error, dan `ruff format .` ikut memformat ulang skrip tersebut.
+- Keputusan: `extend-exclude = [".claude", ".agents"]` ditambahkan ke `[tool.ruff]` di `pyproject.toml`. Kode di folder itu bukan kode proyek. Perintah lint dan format di AGENTS.md tetap sama.
+- Catatan: kedua folder belum di-commit dan belum ada di `.gitignore`. Itu keputusan terpisah.
+- Disetujui: pemilik (2026-12-21)
