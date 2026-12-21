@@ -37,4 +37,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Judul dokumen ditulis sebagai `# …` di isi (bukan di front matter), dan bagian memakai `##`. Dengan begitu, struktur GT sama dengan output Scribe yang diharapkan.
   - Front matter sumber (`template`, `journal`) ikut tersalin ke GT. Metrik di Fase 8 harus membuang front matter YAML. Teks `journal` adalah header berulang yang seharusnya dibuang, jadi bisa dipakai untuk `noise_rate`.
   - Tabel dengan sel gabungan (syn-006) memakai *grid table* Pandoc. Akibatnya, GT-nya bukan tabel GFM, dan pengurai tabel di `metrics.py` (Fase 8) harus menanganinya.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
