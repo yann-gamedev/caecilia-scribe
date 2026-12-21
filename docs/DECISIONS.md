@@ -107,4 +107,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - Bila tidak ada `title` di halaman 1, `title` pertama di halaman lain yang dipakai.
   - **Parser:** opsi `do_char_normalization` di docling-parse dimatikan untuk pipeline Scribe. Opsi ini mengubah en-dash, em-dash, dan tanda minus menjadi `-`, sehingga rentang halaman `45–58` di semua daftar pustaka sintetis rusak. Normalisasi karakter tetap dikerjakan `unicode_norm`. Pipeline bawaan untuk baseline `docling_raw` tidak diubah.
   - **Parser:** en-dash atau em-dash yang menempel di akhir baris disambung tanpa spasi (`45–` + `58.` → `45–58.`).
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
