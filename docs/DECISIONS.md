@@ -38,3 +38,39 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Front matter sumber (`template`, `journal`) ikut tersalin ke GT. Metrik di Fase 8 harus membuang front matter YAML. Teks `journal` adalah header berulang yang seharusnya dibuang, jadi bisa dipakai untuk `noise_rate`.
   - Tabel dengan sel gabungan (syn-006) memakai *grid table* Pandoc. Akibatnya, GT-nya bukan tabel GFM, dan pengurai tabel di `metrics.py` (Fase 8) harus menanganinya.
 - Disetujui: pemilik (2026-12-21)
+
+## D-007 — Temuan API Docling 2.159.1 (2026-12-21)
+- Konteks: tugas 3.1 meminta ringkasan API Docling versi yang di-pin. Semua temuan di bawah diverifikasi langsung ke kode paket yang terpasang (`docling` 2.159.1, `docling-core` 2.110.0, `docling-parse` 7.29.1).
+- Temuan:
+  - **Converter:** `DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_cls=…, pipeline_options=PdfPipelineOptions(…))})`, lalu `convert(path, raises_on_error=False, max_num_pages=N)` yang mengembalikan `ConversionResult` (`status`, `errors`, `input.page_count`, `document`).
+  - **Opsi:** default `do_ocr` adalah **True**, jadi harus dimatikan secara eksplisit. `do_table_structure=True` (TableFormer, mode `accurate`). `do_code_enrichment`, `do_formula_enrichment`, `do_picture_classification`, `do_picture_description`, dan `do_chart_extraction` default-nya False, tetapi tetap ditulis eksplisit.
+  - **Urutan baca:** `DoclingDocument.iterate_items(included_content_layers=…)`. Header dan footer halaman ada di lapisan `ContentLayer.FURNITURE`, bukan di `BODY`, jadi tidak muncul bila lapisan tidak disebut.
+  - **Label:** `title`, `section_header` (dengan `level`), `text`, `list_item` (dengan `enumerated` dan `marker`), `table`, `picture`, `caption` (anak dari tabel/gambar), `formula`, `code`, `footnote`, `page_header`, `page_footer`, dan beberapa label lain. Pada PDF sintetis, judul tidak pernah terdeteksi sebagai `title`; semuanya `section_header` level 1.
+  - **Provenance:** `item.prov[i]` berisi `page_no` dan `bbox` (`l, t, r, b`) dalam pt dengan `coord_origin=BOTTOMLEFT`. Ukuran halaman ada di `doc.pages[n].size`. Satu item bisa punya beberapa prov bila Docling sendiri menyambung paragraf lintas kolom atau halaman.
+  - **Tabel:** `item.data.table_cells` dengan offset baris/kolom setengah-terbuka (`start_*`/`end_*`), `column_header`, dan `row_header`. Sel gabungan di baris judul terdeteksi. *Rowspan* di badan tabel (syn-006 Tabel 2) tidak terdeteksi. Tabel yang terpotong ke halaman berikutnya (syn-005) menjadi **dua** item tabel.
+  - **Rumus:** dengan enrichment mati, `text` kosong dan teks mentahnya ada di `orig`. Pada blok kode, baris baru hilang.
+  - **Error:** PDF terenkripsi menghasilkan status FAILURE dengan pesan "the document is encrypted and requires a password" (`PdfPasswordError` dari docling-parse). PDF rusak menghasilkan FAILURE dengan pesan "unable to find trailer dictionary". Bila jumlah halaman melebihi `max_num_pages`, status FAILURE dan `input.page_count` tetap terisi.
+  - **Pemenggalan:** `PageAssembleModel.sanitize_text` menghapus tanda hubung di akhir baris dan menyambung kata, sehingga kata ulang rusak (`buku-` + `buku` menjadi `bukubuku`). Soft hyphen dibiarkan sebagai `\xad ` (soft hyphen diikuti spasi). Perilaku ini tidak bisa diatur lewat opsi.
+  - **Kinerja:** sekitar 2–30 detik per dokumen sintetis di CPU, setelah model diunduh pada pemakaian pertama.
+- Disetujui: menunggu
+
+## D-008 — Keputusan implementasi `docling_backend` (2026-12-21)
+- Konteks: hal-hal yang tidak dijawab SPEC §5.2/§5.3, berdasarkan temuan D-007.
+- Keputusan:
+  - **Perakitan teks:** pipeline di-subclass (`_ScribePdfPipeline` mengganti `assemble_model`). Tanda hubung keras di akhir baris disimpan sebagai `-\n` untuk aturan `hyphenation` (SPEC §6.3), soft hyphen langsung disambung, dan baris lain dipisah spasi. Normalisasi karakter tetap memakai milik Docling. Cara ini dipilih pemilik pada 2026-12-21. Pada PDF sintetis, kesebelas kata ulang yang terpotong tetap terbaca.
+  - **Header/footer:** lapisan `FURNITURE` ikut dibaca. Header disisipkan di awal halamannya dan footer di akhir, supaya aturan `headers_footers` dan `paragraph_merge` bisa memakainya.
+  - **Rumus:** rumus memakai `orig` bila `text` kosong.
+  - **Daftar bernomor:** penanda `1.`/`a.` ditaruh di depan teks (`meta.list_marker`, `meta.enumerated`). Penanda butir dibuang.
+  - **Caption:** diberi `meta.caption_of` berisi id tabel/gambar induknya.
+  - **Bbox:** bbox diambil dari prov pertama, dinormalisasi ke 0..1 dengan `y0` di atas, lalu dibulatkan 6 desimal. `page_end` diisi bila prov terakhir ada di halaman lain.
+  - **Judul:** `Document.title` diambil dari blok `title` pertama. Bila tidak ada, nilainya `None`.
+  - **Batas halaman:** batas `max_pages` diteruskan ke Docling (`max_num_pages`), jadi PDF yang terlalu panjang langsung ditolak tanpa diproses.
+  - **Pesan error:** pesan Docling diterjemahkan ke `EncryptedPdfError`, `ParseError`, dan `InvalidInputError`.
+  - **Baseline:** `export_raw_markdown()` memakai pipeline Docling bawaan dengan OCR mati, dan dipakai oleh `bench/runners/docling_raw.py`. Dengan begitu import Docling tetap hanya di `parsers/`.
+  - **Fixture PDF:** PDF terenkripsi, rusak, dan kosong ditulis sebagai byte di `tests/pdf_bytes.py`, tanpa library tambahan. Pemilik menolak penambahan `pypdf`.
+- Keterbatasan yang diketahui (untuk fase berikutnya):
+  - Penggabungan paragraf lintas kolom bawaan Docling (`ReadingOrderModel._merge_elements`) masih menghapus tanda hubung kata ulang tepat di batas kolom atau halaman.
+  - Judul tidak terdeteksi pada PDF sintetis, sehingga front matter `title` akan kosong.
+  - Rentang angka yang terpotong (`45-\n58`) juga sampai ke aturan `hyphenation`.
+  - SPEC §6.1 menghapus "blok yang kosong setelah dinormalisasi", padahal blok `table` dan `figure` memang ber-`text` kosong. Ini perlu diputuskan di Fase 4.
+- Disetujui: menunggu
