@@ -32,3 +32,7 @@ out/
 bench/datasets/real/
 bench/gt/real-*
 bench/results/
+
+# Agent skill packs installed locally (D-021)
+.claude/
+.agents/

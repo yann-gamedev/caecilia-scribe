@@ -233,7 +233,7 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 ## D-021 — Folder skill agent dikecualikan dari ruff (2026-12-21)
 - Konteks: folder `.claude/` dan `.agents/` (paket skill agent dari `caecilia-engineering`) dipasang di root repo. Skrip Python di dalamnya membuat `uv run ruff check .` (AGENTS.md §4, §6) gagal dengan 39 error, dan `ruff format .` ikut memformat ulang skrip tersebut.
 - Keputusan: `extend-exclude = [".claude", ".agents"]` ditambahkan ke `[tool.ruff]` di `pyproject.toml`. Kode di folder itu bukan kode proyek. Perintah lint dan format di AGENTS.md tetap sama.
-- Catatan: kedua folder belum di-commit dan belum ada di `.gitignore`. Itu keputusan terpisah.
+- Catatan: atas keputusan pemilik, kedua folder dimasukkan ke `.gitignore` dan tidak di-commit.
 - Disetujui: pemilik (2026-12-21)
 
 ## D-022 — Chunker di `convert()` (2026-12-21)
@@ -248,4 +248,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - `types` dan `block_ids` unik dan mengikuti urutan baca;
     - setiap blok IR muncul di salah satu chunk.
 - Hasil: kesepuluh PDF sintetis dikonversi dengan `chunks=True`. JSON-nya lolos validasi `ChunksFile`, dan konversi kedua menghasilkan byte yang identik.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
