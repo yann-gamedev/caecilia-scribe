@@ -167,7 +167,7 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Kapan fallback dipakai:** setiap kegagalan memuat encoding memicu fallback `ceil(len(text) / 4)`. Ini termasuk tiktoken tidak terpasang, tidak ada jaringan untuk mengunduh file BPE saat pertama dipakai, dan nama encoding yang tidak dikenal. Kegagalan juga di-cache, jadi pemuatan tidak dicoba ulang di setiap panggilan.
   - **Pelaporan:** fungsi `uses_fallback()` menandai bahwa hitungan hanya perkiraan. `convert()` akan memakainya untuk menambah peringatan saat chunker disambungkan (tugas 6.10).
   - **Token khusus:** teks seperti `<|endoftext|>` di dalam PDF dihitung sebagai teks biasa (`disallowed_special=()`), tidak memicu error.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
 
 ## D-017 — Pencocokan kata kunci `role` (2026-12-21)
 - Konteks: SPEC §8.2a memberi daftar kata kunci dan menyebut pencocokan tidak peka huruf besar/kecil dan boleh diawali nomor. SPEC tidak menjawab seberapa longgar pencocokannya dan bentuk ejaan lain yang diterima (tugas 6.2).
@@ -179,4 +179,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - `acknowledgments`, `acknowledgement`, `acknowledgements` (ejaan lain);
     - `appendices` dan `lampiran-lampiran` (bentuk jamak; sama seperti yang sudah dipakai aturan `headings`).
   - **Satu sumber:** semua kata kunci ada di `ROLE_KEYWORDS` di `chunking/roles.py`. Modul ini tidak meng-import `postprocess`, supaya chunker hanya bergantung pada IR.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
