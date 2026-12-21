@@ -1,6 +1,6 @@
 # Copyright 2026 Christian Bagus Prasetya
 # SPDX-License-Identifier: Apache-2.0
-"""Run the postprocess rules over the IR in SPEC §6 order."""
+"""Run the postprocess rules over the IR in SPEC §6 order (plus `table_merge`, D-013)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from caecilia_scribe.postprocess import (
     headings,
     hyphenation,
     paragraph_merge,
+    table_merge,
     unicode_norm,
 )
 
@@ -21,6 +22,7 @@ Rule = Callable[[Document, ConvertOptions], Document]
 RULES: list[tuple[str, Rule]] = [
     (unicode_norm.RULE_ID, unicode_norm.apply),
     (headers_footers.RULE_ID, headers_footers.apply),
+    (table_merge.RULE_ID, table_merge.apply),
     (hyphenation.RULE_ID, hyphenation.apply),
     (paragraph_merge.RULE_ID, paragraph_merge.apply),
     (headings.RULE_ID, headings.apply),
