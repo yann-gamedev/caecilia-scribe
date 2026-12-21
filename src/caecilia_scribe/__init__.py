@@ -2,11 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Caecilia Scribe: PDF to AI-ready Markdown converter."""
 
-from importlib.metadata import PackageNotFoundError, version
+from caecilia_scribe._version import __version__
+from caecilia_scribe.api import convert
+from caecilia_scribe.models import ConvertOptions, ConvertResult
 
-try:
-    __version__: str = version("caecilia-scribe")
-except PackageNotFoundError:  # pragma: no cover - only when running from an uninstalled tree
-    __version__ = "0.0.0+unknown"
-
-__all__ = ["__version__"]
+__all__ = ["ConvertOptions", "ConvertResult", "__version__", "convert"]

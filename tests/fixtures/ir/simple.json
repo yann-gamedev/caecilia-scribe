@@ -1,0 +1,23 @@
+{
+  "source_name": "simple.pdf",
+  "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "page_count": 2,
+  "title": "Analisis Kata Ulang dalam Jurnal",
+  "blocks": [
+    {"id": "b0001", "type": "title", "text": "Analisis Kata Ulang dalam Jurnal", "page": 1,
+     "bbox": {"x0": 0.1, "y0": 0.1, "x1": 0.9, "y1": 0.15}},
+    {"id": "b0002", "type": "page_header", "text": "Jurnal Linguistik Vol. 3", "page": 1,
+     "bbox": {"x0": 0.1, "y0": 0.01, "x1": 0.9, "y1": 0.04}},
+    {"id": "b0003", "type": "heading", "text": "1. PENDAHULUAN", "level": 2, "page": 1},
+    {"id": "b0004", "type": "paragraph", "text": "Buku-buku “lama” dibahas di sini.", "page": 1,
+     "page_end": 2, "meta": {"merged_from": ["b0004", "b0005"]}},
+    {"id": "b0006", "type": "table", "page": 2,
+     "table": {"n_rows": 2, "n_cols": 2, "cells": [
+       {"row": 0, "col": 0, "text": "Kata", "is_header": true},
+       {"row": 0, "col": 1, "text": "Jenis", "is_header": true},
+       {"row": 1, "col": 0, "text": "buku-buku"},
+       {"row": 1, "col": 1, "text": "dwilingga"}
+     ]}}
+  ],
+  "warnings": []
+}
