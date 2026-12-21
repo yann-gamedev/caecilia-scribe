@@ -11,14 +11,22 @@ heading against it (D-017):
 - an appendix may also carry its own label: `Lampiran A`, `Appendix 2: Questionnaire`.
 
 Any heading that matches nothing is `body`. `front_matter` is assigned by position, not by
-keyword (task 6.3).
+keyword.
+
+`assign_roles(doc)` writes the role of every block to `block.meta["role"]` (task 6.3, D-018):
+
+- blocks before the first heading are `front_matter` (the `title` is not a heading);
+- a heading with no open heading above it (a top-level heading in `section_path`) opens a
+  role from its keywords; every later block takes that role until the next top-level heading;
+- a nested heading inherits the top-level role even if it is a keyword itself (SPEC §8.2a);
+- a heading without a level counts as level 2, the level the `headings` rule gives sections.
 """
 
 from __future__ import annotations
 
 import re
 
-from caecilia_scribe.models import ChunkRole
+from caecilia_scribe.models import ChunkRole, Document
 
 ROLE_KEYWORDS: dict[ChunkRole, frozenset[str]] = {
     "abstract": frozenset({"abstrak", "abstract", "intisari"}),
@@ -34,6 +42,8 @@ ROLE_KEYWORDS: dict[ChunkRole, frozenset[str]] = {
     "references": frozenset({"daftar pustaka", "referensi", "references", "bibliography"}),
     "appendix": frozenset({"lampiran", "lampiran-lampiran", "appendix", "appendices"}),
 }
+
+DEFAULT_HEADING_LEVEL = 2
 
 _LABEL_PREFIX = re.compile(r"^(?:\d+(?:\.\d+)*\.?|[IVXLCDM]+\.|[A-Z]\.)\s+")
 # "Lampiran A", "Appendix 2: ..." — an appendix with its own letter or number label.
@@ -54,3 +64,18 @@ def detect_role(heading_text: str) -> ChunkRole:
     if _APPENDIX_LABEL.match(name):
         return "appendix"
     return "body"
+
+
+def assign_roles(doc: Document) -> None:
+    """Write each block's role to `block.meta["role"]`, in place (SPEC §8.2a)."""
+    open_levels: list[int] = []  # levels of the headings in the current section_path
+    role: ChunkRole = "front_matter"
+    for block in doc.blocks:
+        if block.type == "heading":
+            level = block.level if block.level is not None else DEFAULT_HEADING_LEVEL
+            while open_levels and open_levels[-1] >= level:
+                open_levels.pop()
+            if not open_levels:
+                role = detect_role(block.text)
+            open_levels.append(level)
+        block.meta["role"] = role

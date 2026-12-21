@@ -180,3 +180,14 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - `appendices` dan `lampiran-lampiran` (bentuk jamak; sama seperti yang sudah dipakai aturan `headings`).
   - **Satu sumber:** semua kata kunci ada di `ROLE_KEYWORDS` di `chunking/roles.py`. Modul ini tidak meng-import `postprocess`, supaya chunker hanya bergantung pada IR.
 - Disetujui: pemilik (2026-12-21)
+
+## D-018 — Penulisan `role` ke blok IR (2026-12-21)
+- Konteks: tugas 6.3. SPEC §8.2a menyebut role diturunkan dari heading level teratas dalam `section_path` dan sub-bagian mewarisi role induknya. SPEC tidak menjawab beberapa detail berikut.
+- Keputusan:
+  - **Fungsi:** `assign_roles(doc)` di `chunking/roles.py` menulis `block.meta["role"]` ke semua blok, langsung pada dokumen yang diberikan (seperti `mark_complex_tables()`).
+  - **"Heading level teratas"** berarti heading yang tidak punya heading terbuka di atasnya dalam `section_path`. Heading berikutnya dengan level sama atau lebih tinggi menutupnya dan membuka role baru.
+  - **`front_matter`:** semua blok sebelum heading pertama, termasuk blok `title`. `title` tidak dihitung sebagai heading. Dokumen tanpa heading seluruhnya `front_matter`.
+  - **Heading tanpa level** (mis. bila aturan `headings` dimatikan) dihitung level 2, sama dengan level bagian dari aturan `headings`.
+  - **Blok lain** (catatan kaki, caption, tabel, gambar) mendapat role bagian tempat blok itu berada.
+  - **Kata kunci bersarang:** heading kata kunci di bawah bagian isi (mis. `Daftar Pustaka` di bawah `BAB V PENUTUP`) tetap mewarisi role induknya, `body`, sesuai bunyi SPEC. Di 10 PDF sintetis kasus ini tidak muncul: semua heading kata kunci berada di level teratas.
+- Disetujui: menunggu
