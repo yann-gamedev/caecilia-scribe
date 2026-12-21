@@ -10,7 +10,7 @@
 | 5 — Renderer | ✅ Selesai | Di-merge ke `main`; D-013–D-015 disetujui |
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
 | 7 — CLI & API | ✅ Selesai | Di-merge ke `main`; D-023–D-025 disetujui |
-| 8 — Benchmark | ⏳ Aktif | |
+| 8 — Benchmark | ⏳ Aktif | 8.1–8.4 selesai (D-026–D-028 menunggu persetujuan); menunggu tugas pemilik 8.5–8.6 |
 | 9 — Rilis v0.1 | ⬜ Belum | |
 | 10 — MCP server (v0.2) | ⬜ Belum | |
 

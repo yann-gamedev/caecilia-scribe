@@ -313,7 +313,7 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Pembaca Markdown sendiri** (`bench/mdparse.py`), tanpa dependency baru. Dibaca per baris: front matter YAML, heading ATX, tabel pipe dan grid table Pandoc, blok kode berpagar, paragraf. Isi sel gabungan diulang di setiap posisi yang ditutupinya, sama seperti renderer Scribe. Markdown inline dibuang: tebal/miring, tautan, gambar (alt teks dipertahankan), penanda catatan kaki, HTML/komentar, backtick, tanda `$`. Penanda daftar, kutipan, caption `: ` dan definisi `[^n]: ` di awal baris juga dibuang. Teks dinormalisasi NFC dan spasinya dirapatkan. Soft hyphen dan karakter aneh lain **tidak** dibersihkan, supaya kesalahan sistem tetap terhitung.
   - **`text_sim`**: `rapidfuzz` `Levenshtein.normalized_similarity` (dibagi panjang teks terpanjang) atas teks polos seluruh dokumen. `rapidfuzz` (MIT) dan `pyyaml` (MIT) sudah tercantum di extra `bench` sejak Fase 0.
   - **`heading_f1`**: multiset pasangan (level, teks tanpa Markdown inline, huruf kecil). Dua dokumen tanpa heading = 1,0.
-  - **`table_cell_acc`**: tabel GT dipasangkan satu-satu dengan tabel output secara greedy berdasarkan `fuzz.ratio` teks tabel yang diratakan, minimal 50. Sel dibandingkan per posisi (baris, kolom). Hasilnya rata-rata proporsi per tabel yang berpasangan. `None` bila GT tidak punya tabel; 0,0 bila GT punya tabel tetapi tidak ada yang berpasangan. Hanya tabel pipe dan grid yang dikenali; tabel HTML dianggap tidak ada.
+  - **`table_cell_acc`**: tabel GT dipasangkan satu-satu dengan tabel output secara greedy berdasarkan `fuzz.ratio` teks tabel yang diratakan, minimal 50. Sel dibandingkan per kolom setelah baris-baris kedua tabel disejajarkan berurutan (seperti penyejajaran urutan: tiap baris dipakai sekali, tidak bersilang, celah tanpa biaya) supaya sel yang cocok paling banyak. Dengan begitu satu baris yang hilang atau header dua baris yang diratakan (D-013) hanya mengurangi sel di baris itu, tidak menggeser seluruh tabel. Pada syn-006, perbandingan per posisi murni memberi 0,636 dan penyejajaran memberi 0,836. Hasilnya rata-rata proporsi per tabel yang berpasangan. `None` bila GT tidak punya tabel; 0,0 bila GT punya tabel tetapi tidak ada yang berpasangan. Hanya tabel pipe dan grid yang dikenali; tabel HTML dianggap tidak ada.
   - **`noise_rate`**: header/footer dibaca dari front matter GT. Header: `journal` dan `header` (teks atau daftar teks). Footer: `footer` (regex atau daftar regex) ditambah footer bawaan template sintetis (`single-column` → nomor halaman, `two-column-journal` → `Halaman N`, `long-table` → `- N -`). Baris dihitung noise bila sama dengan, diawali, diakhiri, atau mirip ≥ 90 (`fuzz.ratio`, tanpa beda huruf besar/kecil) dengan header; atau bila seluruh barisnya cocok dengan regex footer. Baris di dalam tabel dan blok kode tidak dihitung. `None` bila front matter GT tidak menyebut header maupun footer. Untuk GT nyata (8.8), pemilik cukup menambahkan `header:` dan `footer:` di front matter.
   - **`order_score`**: paragraf GT, berurutan, dipasangkan dengan paragraf output yang belum terpakai dengan `fuzz.ratio` tertinggi (≥ 80; seri → yang lebih awal). Nilainya Kendall tau-a urutan pasangan itu. `None` bila pasangan kurang dari dua.
   - Nilai `None` ditampilkan "—" di laporan dan tidak ikut dirata-rata.
@@ -329,4 +329,27 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Sistem eksternal (`gemini`, `chatgpt`, `claude`) tidak pernah dijalankan. `run.py --systems gemini,…` hanya menghitung dokumen yang sudah punya hasil dan menyebut yang belum.
   - File hasil dibaca dengan toleran (`read_markdown`): BOM UTF-8 dan akhir baris Windows diterima. Bila seluruh file hanya satu blok berpagar berlabel `markdown`/`md` atau tanpa label (kebiasaan asisten AI), pagarnya dibuang. Blok berlabel bahasa lain tidak disentuh.
   - `bench/results/` tetap di `.gitignore`, jadi hasil runner tidak ikut ter-commit.
+- Disetujui: menunggu
+
+## D-028 — Isi dan bentuk `bench/REPORT.md` (2026-12-21)
+- Konteks: SPEC §10.6 meminta tabel skor sistem × metrik, rata-rata per `features`, dan 5 dokumen terburuk. Dasar pengurutan "terburuk", sistem yang dilaporkan, dan perlakuan dokumen tanpa GT atau tanpa hasil belum diatur.
+- Keputusan:
+  - `report.py` tidak menjalankan apa pun. Ia hanya membaca `results/<sistem>/<id>.md` dan `gt/<id>.md`. Sistem bawaan adalah semua sistem yang dikenal dan punya folder hasil, dengan urutan tetap `scribe, docling_raw, gemini, chatgpt, claude`. Opsi: `--systems`, `--root`, `--out`.
+  - Isi laporan:
+    1. ringkasan (jumlah dokumen sintetis dan nyata, dokumen tanpa GT yang dilewati, sistem);
+    2. tabel sistem × metrik berisi rata-rata dan jumlah dokumen per sistem, ditambah daftar dokumen yang belum punya hasil per sistem;
+    3. rata-rata per fitur, satu tabel per metrik (baris = jenis *sintetis*/*nyata* lalu fitur menurut abjad, kolom = sistem);
+    4. 5 dokumen terburuk per sistem, diurutkan dari `text_sim` terendah karena metrik ini mencakup seluruh isi dokumen (seri → id);
+    5. lampiran berisi semua skor per dokumen.
+  - Angka ditulis 3 desimal. Nilai `None` ditulis "—" dan tidak ikut dirata-rata. Panah ↑/↓ menunjukkan arah yang lebih baik.
+  - Laporan tidak memuat tanggal atau waktu, jadi input yang sama menghasilkan byte yang sama.
+  - Bila tidak ada satu pun skor, laporan tidak ditulis dan skrip keluar dengan kode 2.
+  - `REPORT.md` pertama dibuat dan di-commit di tugas 8.9. Pada 8.4 laporan hanya diuji di luar repo. Hasil uji pada 10 dokumen sintetis:
+
+    | Sistem | text_sim | heading_f1 | table_cell_acc | noise_rate | order_score |
+    |---|---|---|---|---|---|
+    | scribe | 0,987 | 0,992 | 0,969 | 0,000 | 1,000 |
+    | docling_raw | 0,870 | 0,610 | 0,916 | 0,000 | 0,961 |
+
+    `noise_rate` keduanya 0, karena ekspor bawaan Docling juga membuang header dan footer halaman.
 - Disetujui: menunggu

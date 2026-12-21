@@ -10,7 +10,8 @@
 - [x] 8.2 `bench/run.py --systems scribe,docling_raw`: jalankan sistem lokal untuk semua dokumen di manifest, lalu simpan hasil ke `bench/results/<sistem>/<id>.md`.
 - [x] 8.3 Dukungan sistem eksternal: baca file yang sudah ada di `bench/results/gemini|chatgpt|claude/` tanpa menjalankan apa pun.
   - Catatan 8.2–8.3: manifest dan lokasi file di `bench/benchlib.py`; detail di D-027. Uji nyata: 10 PDF sintetis × 2 sistem dalam ±3 menit, hasil `docling_raw` identik dengan sebelumnya, hasil `scribe` identik dengan CLI.
-- [ ] 8.4 `bench/report.py` → `bench/REPORT.md`: tabel skor sistem × metrik, rata-rata per `features`, 5 dokumen dengan skor terburuk.
+- [x] 8.4 `bench/report.py` → `bench/REPORT.md`: tabel skor sistem × metrik, rata-rata per `features`, 5 dokumen dengan skor terburuk.
+  - Catatan: detail di D-028. Diuji pada 10 dokumen sintetis di luar repo. `REPORT.md` pertama dibuat di 8.9.
 - [ ] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
 - [ ] 🧑 8.6 Konversi PDF nyata dengan Gemini, ChatGPT, dan Claude memakai **prompt yang sama** (tulis prompt-nya di `bench/PROMPT.md`), lalu simpan hasilnya di `bench/results/<sistem>/`.
 - [ ] 8.7 `bench/diff_helper.py`: tampilkan bagian yang berbeda di antara ketiga output AI, untuk membantu koreksi manual.
