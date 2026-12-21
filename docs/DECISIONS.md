@@ -387,3 +387,28 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 - Konteks: kriteria selesai Fase 8 meminta rata-rata `noise_rate` Scribe **lebih baik** dari `docling_raw`. Pada 10 dokumen sintetis keduanya 0,000, karena ekspor bawaan Docling juga membuang header dan footer halaman. Bila hasil di data nyata juga seri, kriteria "lebih baik" tidak bisa dipenuhi walaupun Scribe tidak lebih buruk.
 - Keputusan: untuk `noise_rate`, kriteria dianggap terpenuhi bila Scribe **tidak lebih buruk** dari `docling_raw` (≤). `text_sim` dan `heading_f1` tetap harus lebih baik.
 - Disetujui: pemilik (2026-12-21)
+
+## D-031 — Data nyata awal dan perbaikan pembaca tabel (2026-12-21)
+- Konteks: pemilik memasukkan 4 PDF nyata, beserta hasil Gemini dan ChatGPT untuk 3 di antaranya. Nama filenya belum sesuai id manifest. Pemeriksaan juga menemukan bug di `mdparse`.
+- Keputusan (disetujui pemilik saat pemeriksaan):
+  - **Id dokumen.** PDF dan hasil AI diganti namanya menjadi id tetap. Keempatnya dicatat di `manifest.yaml`:
+
+    | Id | Dokumen |
+    |---|---|
+    | `real-001` | Karimah Tauhid 3(2) 2024 |
+    | `real-002` | Jar's 1(2) 2023, C4.5 |
+    | `real-003` | Makalah IF2120 ITB, Minesweeper |
+    | `real-004` | *Attention Is All You Need*, arXiv v7 |
+  - **Lisensi.** Tidak satu pun PDF mencantumkan lisensi CC. `real-004` hanya mengizinkan reproduksi tabel dan gambarnya. Karena itu keempatnya dicatat `license: "private"`, dan PDF serta GT-nya tidak boleh di-commit. `source_url` artikel yang belum diketahui ditulis `null` dengan TODO untuk pemilik.
+  - **Fitur.** Fitur diisi dari pemeriksaan halaman PDF. Ditambahkan tiga tag baru ke daftar di `manifest.yaml`:
+    - `running_footer`: footer berulang yang bukan nomor halaman;
+    - `watermark`: misalnya cap arXiv di tepi halaman;
+    - `english`: dokumen berbahasa Inggris. Dokumen berbahasa Indonesia tidak diberi tag bahasa.
+  - **Perbaikan `mdparse`.** Baris yang diawali `|` baru dibaca sebagai tabel pipe bila baris kedua adalah pemisah `|---|`, sesuai GFM.
+    - Sebelumnya, keterangan rumus `|S| : Jumlah kasus dalam S` di hasil Gemini `real-001` terbaca sebagai tabel.
+    - Grid table Pandoc tidak terpengaruh.
+    - Ini melengkapi aturan pembacaan Markdown di D-026.
+  - **Catatan untuk pemilik.** Hasil ChatGPT tidak mengikuti format `PROMPT.md`: baris dipotong-potong, tabel ditulis dalam format "simple table" Pandoc, dan rumus memakai `\(…\)`.
+    - Pembaca benchmark sengaja tidak ditambah dukungan untuk format itu, karena prompt meminta tabel pipe. Akibatnya, tabel ChatGPT tidak terbaca sebagai tabel.
+    - Pemilik akan memutuskan apakah ChatGPT dijalankan ulang.
+- Disetujui: pemilik (2026-12-21)

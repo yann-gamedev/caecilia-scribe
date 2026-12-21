@@ -27,7 +27,10 @@ def write(path: Path, text: str) -> Path:
 def test_real_manifest_loads() -> None:
     entries = load_manifest(BENCH_DIR / "manifest.yaml")
     assert [e.id for e in entries][:2] == ["syn-001", "syn-002"]
-    assert all(e.kind == "synthetic" for e in entries)
+    assert [e.kind for e in entries if e.id.startswith("syn-")] == ["synthetic"] * 10
+    assert [e.kind for e in entries if e.id.startswith("real-")] == ["real"] * 4
+    # real documents are never redistributable unless a CC licence was found (SPEC §10.4)
+    assert all(e.license for e in entries if e.kind == "real")
     assert "two_column" in entries[1].features
 
 

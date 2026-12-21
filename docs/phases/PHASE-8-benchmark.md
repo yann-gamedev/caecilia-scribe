@@ -13,7 +13,9 @@
 - [x] 8.4 `bench/report.py` → `bench/REPORT.md`: tabel skor sistem × metrik, rata-rata per `features`, 5 dokumen dengan skor terburuk.
   - Catatan: detail di D-028. Diuji pada 10 dokumen sintetis di luar repo. `REPORT.md` pertama dibuat di 8.9.
 - [ ] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
+  - Progres (2026-12-21): 4 PDF masuk sebagai `real-001`–`real-004` (D-031). Target 10–20 dokumen.
 - [ ] 🧑 8.6 Konversi PDF nyata dengan Gemini, ChatGPT, dan Claude memakai **prompt yang sama** (tulis prompt-nya di `bench/PROMPT.md`), lalu simpan hasilnya di `bench/results/<sistem>/`.
+  - Progres (2026-12-21): Gemini dan ChatGPT sudah ada untuk `real-001`, `real-003`, `real-004`. Belum ada: semua hasil Claude dan `real-002`. Hasil ChatGPT tidak mengikuti format `PROMPT.md` (D-031).
 - [x] 8.7 `bench/diff_helper.py`: tampilkan bagian yang berbeda di antara ketiga output AI, untuk membantu koreksi manual.
   - Catatan: detail di D-029. Prompt untuk 8.6 ada di `bench/PROMPT.md` (disetujui).
 - [ ] 🧑 8.8 Koreksi manual bagian yang berbeda ke PDF asli, lalu simpan sebagai `bench/gt/real-<id>.md`.

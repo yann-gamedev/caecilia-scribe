@@ -1,13 +1,18 @@
 # Benchmark manifest. Format: docs/SPEC.md §10.1
 #
 # Feature tags used for synthetic documents:
-#   layout      : single_column, two_column, running_header, page_numbers
+#   layout      : single_column, two_column, running_header, running_footer, page_numbers,
+#                 watermark
 #   headings    : numbered_headings, deep_numbering, keyword_headings, roman_headings,
 #                 letter_headings
 #   text        : hyphenation, reduplication, cross_page_paragraph, cross_column_paragraph
 #   blocks      : table, merged_cells, long_table, list, numbered_list, footnote, figure,
 #                 formula, code
 #   journal     : bilingual_abstract, references, acknowledgment, appendix
+#   language    : english (documents in Indonesian carry no language tag)
+#
+# Real documents (kind: real): the PDFs live in bench/datasets/real/ and are never committed
+# (SPEC §10.4). license "private" = no redistribution licence found in the PDF (D-031).
 
 - id: syn-001
   kind: synthetic
@@ -60,3 +65,37 @@
   features: [two_column, running_header, page_numbers, numbered_headings, deep_numbering,
              keyword_headings, hyphenation, reduplication, table, bilingual_abstract,
              references]
+
+- id: real-001
+  kind: real
+  # Karimah Tauhid 3(2) 2024, 1860-1874 — classifying bank customers with a decision tree
+  source_url: null  # TODO(owner): article URL
+  license: "private"
+  features: [single_column, running_header, page_numbers, keyword_headings, letter_headings,
+             figure, formula, code, references]
+
+- id: real-002
+  kind: real
+  # Jar's (Jurnal Advance Research Informatika) 1(2) 2023, 1-7 — C4.5 to predict drop-outs
+  source_url: null  # TODO(owner): article URL
+  license: "private"
+  features: [two_column, running_header, running_footer, page_numbers, roman_headings,
+             numbered_headings, keyword_headings, bilingual_abstract, figure, table, list,
+             numbered_list, references]
+
+- id: real-003
+  kind: real
+  # Makalah IF2120 Matematika Diskrit ITB 2019/2020 — decision trees in Minesweeper
+  source_url: null  # TODO(owner): article URL
+  license: "private"
+  features: [two_column, running_footer, roman_headings, letter_headings, figure, table,
+             list, numbered_list, acknowledgment, references]
+
+- id: real-004
+  kind: real
+  # Vaswani et al. 2017, "Attention Is All You Need" (arXiv v7); only its tables and
+  # figures may be reproduced, so the text is treated as private
+  source_url: "https://arxiv.org/abs/1706.03762"
+  license: "private"
+  features: [single_column, page_numbers, watermark, numbered_headings, deep_numbering,
+             footnote, formula, table, figure, references, english]
