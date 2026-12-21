@@ -113,6 +113,8 @@ def _set(block: Block, *, type_: str, level: int) -> None:
 
 def apply(doc: Document, opts: ConvertOptions) -> Document:
     title = _pick_title(doc.blocks)
+    if title is not None:
+        doc.title = " ".join(title.text.split())
     last_level = TITLE_LEVEL
     parent_level = TITLE_LEVEL  # level of the last non-letter heading
     last_letter: str | None = None

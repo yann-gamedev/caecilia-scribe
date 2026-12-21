@@ -114,3 +114,18 @@ def test_convert_rejects_unknown_rule_before_parsing(
     with pytest.raises(InvalidInputError, match="bukan_aturan"):
         convert(pdf_file, ConvertOptions(backend="fake", disabled_rules=["bukan_aturan"]))
     assert fake_backend.calls == []
+
+
+def test_convert_renders_markdown(fake_backend: FakeBackend, pdf_file: Path) -> None:
+    result = convert(pdf_file, ConvertOptions(backend="fake"))
+    assert result.markdown.startswith("---\ntitle: ")
+    assert "(backend: fake)" in result.markdown
+    assert result.markdown.endswith("\n") and not result.markdown.endswith("\n\n")
+
+
+def test_convert_marks_complex_tables(monkeypatch: pytest.MonkeyPatch, pdf_file: Path) -> None:
+    backend = FakeBackend(FIXTURE.parent / "render.json")
+    monkeypatch.setattr(base, "_BACKENDS", {**base._BACKENDS, "fake": lambda: backend})
+    doc = convert(pdf_file, ConvertOptions(backend="fake")).document
+    flags = [b.meta.get("complex", False) for b in doc.blocks if b.type == "table"]
+    assert flags == [False, True]

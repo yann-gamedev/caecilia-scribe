@@ -231,3 +231,9 @@ def test_appendix_subsections_sit_below_appendix_heading() -> None:
 def test_appendix_subsection_without_parent_keeps_normal_level() -> None:
     doc = make_doc(heading("1. PENDAHULUAN"), heading("Lampiran A. Kuesioner"))
     assert levels(apply(doc, OPTS))["Lampiran A. Kuesioner"] == 2
+
+
+def test_document_title_follows_the_chosen_title() -> None:
+    doc = make_doc(heading("Modul 1: Pengantar"), para("Isi."))
+    assert apply(doc, OPTS).title == "Modul 1: Pengantar"
+    assert apply(make_doc(heading("1. PENDAHULUAN")), OPTS).title is None
