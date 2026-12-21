@@ -74,7 +74,7 @@ def test_every_heading_opens_a_section_and_title_is_not_in_the_path() -> None:
 
 def test_heading_without_level_counts_as_level_two() -> None:
     doc = make_doc(heading("A", None), heading("A.1", 3), heading("B", None))
-    assert paths(chunk_document(doc, OPTS)) == [["A"], ["A", "A.1"], ["B"]]
+    assert paths(chunk_document(doc, NO_MERGE)) == [["A"], ["A", "A.1"], ["B"]]
 
 
 def test_roles_are_computed_when_the_ir_has_none_without_changing_it() -> None:
@@ -209,7 +209,7 @@ def test_continuation_chunks_repeat_the_section_heading() -> None:
 
 def test_heading_only_section_is_a_chunk_of_its_own() -> None:
     doc = make_doc(heading("2. Metode", 2), heading("2.1 Data", 3), para("Isi."))
-    chunks = chunk_document(doc, OPTS)
+    chunks = chunk_document(doc, NO_MERGE)  # step 5 would merge it into "2.1" (D-020)
     assert chunks[0].text == "## 2. Metode"
     assert chunks[1].text == "## 2.1 Data\n\nIsi."
 

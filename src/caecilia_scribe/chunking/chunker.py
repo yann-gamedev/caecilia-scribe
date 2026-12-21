@@ -17,12 +17,15 @@ from the renderer's pieces, so they show blocks exactly as the Markdown file doe
    not fit becomes a chunk of its own with `oversized: true`.
 4. Every chunk's text starts with `## <section heading>`, continuation chunks included. The
    heading block is listed (in `block_ids`, `types` and `pages`) in the first chunk only.
-5. A chunk under `min_tokens` absorbs the next chunk when both have the same
-   `section_path[:-1]` and `role` and the merged text stays within `max_tokens`; this repeats
-   while the merged chunk is still small (D-020). The merged chunk keeps the first chunk's
-   `section_path`; its text is both texts joined by a blank line, so every section keeps its
-   heading line. Greedy packing (step 3) means chunks of one section never qualify, so only
-   chunks of sibling sections merge.
+5. A chunk under `min_tokens` absorbs the next chunk when they have the same `role`, the
+   merged text stays within `max_tokens`, and the next chunk is either a sibling (same
+   `section_path[:-1]`) or a subsection of it (its `section_path` starts with the small
+   chunk's). This repeats while the merged chunk is still small (D-020). A merge into a
+   subsection takes the subsection's `section_path`, which already holds the parent; a merge
+   of siblings keeps the first chunk's. The text is both texts joined by a blank line, so
+   every section keeps its heading line. Greedy packing (step 3) means chunks of one section
+   never qualify. The subsection case lets a heading-only parent chunk (`## 2. Metode`
+   directly followed by `2.1`) join its first subsection.
 6. Blocks before the first heading form the `["_front"]` chunk (step 2).
 7. `tokens` is counted on the chunk's final text, heading line included.
 8. With `exclude_references`, chunks with role `references` are dropped (the Markdown file is
@@ -205,18 +208,23 @@ def _chunk(
     )
 
 
+def _is_subsection(path: list[str], of: list[str]) -> bool:
+    return len(path) > len(of) and path[: len(of)] == of
+
+
 def _mergeable(small: Chunk, following: Chunk, opts: ConvertOptions) -> bool:
-    return (
-        small.tokens < opts.min_tokens
-        and small.section_path[:-1] == following.section_path[:-1]
-        and small.role == following.role
+    related = small.section_path[:-1] == following.section_path[:-1] or _is_subsection(
+        following.section_path, small.section_path
     )
+    return small.tokens < opts.min_tokens and small.role == following.role and related
 
 
 def _merge(first: Chunk, second: Chunk, opts: ConvertOptions) -> Chunk:
     text = join_parts([first.text, second.text])
+    into_subsection = _is_subsection(second.section_path, first.section_path)
     return first.model_copy(
         update={
+            "section_path": second.section_path if into_subsection else first.section_path,
             "pages": sorted({*first.pages, *second.pages}),
             "types": _unique([*first.types, *second.types]),
             "block_ids": _unique([*first.block_ids, *second.block_ids]),

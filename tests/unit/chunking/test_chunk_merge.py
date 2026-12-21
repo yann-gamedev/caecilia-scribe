@@ -27,10 +27,11 @@ def test_small_chunk_merges_with_the_next_sibling() -> None:
         para(words(40)),
     )
     chunks = chunk_document(doc, OPTS)
-    assert [c.section_path for c in chunks] == [["1. Bab"], ["1. Bab", "1.1 Kecil"]]
-    merged = chunks[1]
-    assert merged.text == f"## 1.1 Kecil\n\nPendek.\n\n## 1.2 Besar\n\n{words(40)}"
-    assert merged.block_ids == ["b0002", "b0003", "b0004", "b0005"]
+    # "1. Bab" joins its child "1.1 Kecil" (D-020), which is still small and joins "1.2 Besar".
+    assert [c.section_path for c in chunks] == [["1. Bab", "1.1 Kecil"]]
+    merged = chunks[0]
+    assert merged.text == (f"## 1. Bab\n\n## 1.1 Kecil\n\nPendek.\n\n## 1.2 Besar\n\n{words(40)}")
+    assert merged.block_ids == ["b0001", "b0002", "b0003", "b0004", "b0005"]
     assert merged.types == ["heading", "paragraph"]
     assert merged.tokens == count_tokens(merged.text)
 
@@ -53,13 +54,30 @@ def test_merging_repeats_while_the_chunk_stays_small() -> None:
 def test_chunks_in_different_parent_sections_are_not_merged() -> None:
     # "1.1" (parent "1.") and "2." (no parent) do not share section_path[:-1].
     doc = make_doc(heading("1. Bab", 2), heading("1.1 Kecil", 3), para("x."), heading("2. Bab", 2))
-    assert len(chunk_document(doc, OPTS)) == 3
+    chunks = chunk_document(doc, OPTS)
+    assert [c.section_path for c in chunks] == [["1. Bab", "1.1 Kecil"], ["2. Bab"]]
 
 
-def test_parent_heading_chunk_is_not_merged_into_its_child() -> None:
-    # SPEC §8.2 step 5 compares section_path[:-1]: ["1. Bab"][:-1] != ["1. Bab", "1.1"][:-1].
+def test_parent_heading_chunk_merges_into_its_first_subsection() -> None:
+    # D-020: the next chunk's section_path starts with the small chunk's path.
     doc = make_doc(heading("1. Bab", 2), heading("1.1 Isi", 3), para("x."))
-    assert [c.text for c in chunk_document(doc, OPTS)] == ["## 1. Bab", "## 1.1 Isi\n\nx."]
+    chunks = chunk_document(doc, OPTS)
+    assert [c.text for c in chunks] == ["## 1. Bab\n\n## 1.1 Isi\n\nx."]
+    assert chunks[0].section_path == ["1. Bab", "1.1 Isi"]
+
+
+def test_parent_heading_merges_into_a_deeper_first_subsection() -> None:
+    doc = make_doc(heading("2. Metode", 2), heading("2.1.1 Sampel", 4), para("x."))
+    assert chunk_document(doc, OPTS)[0].section_path == ["2. Metode", "2.1.1 Sampel"]
+
+
+def test_a_child_is_never_merged_back_into_a_parent_sibling() -> None:
+    # "1.1" is small, but "2." is neither a sibling nor a subsection of it.
+    doc = make_doc(
+        heading("1. Bab", 2), para(words(40)), heading("1.1 Kecil", 3), heading("2. Bab", 2)
+    )
+    chunks = chunk_document(doc, OPTS)
+    assert [c.section_path for c in chunks] == [["1. Bab"], ["1. Bab", "1.1 Kecil"], ["2. Bab"]]
 
 
 def test_chunks_with_different_roles_are_never_merged() -> None:
