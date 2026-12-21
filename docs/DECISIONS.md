@@ -318,7 +318,7 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **`order_score`**: paragraf GT, berurutan, dipasangkan dengan paragraf output yang belum terpakai dengan `fuzz.ratio` tertinggi (≥ 80; seri → yang lebih awal). Nilainya Kendall tau-a urutan pasangan itu. `None` bila pasangan kurang dari dua.
   - Nilai `None` ditampilkan "—" di laporan dan tidak ikut dirata-rata.
   - Modul benchmark saling meng-import sebagai modul sejajar (`import metrics`), karena skrip dijalankan dengan `uv run python bench/<skrip>.py`. Untuk test, folder `bench` ditambahkan ke `pythonpath` pytest.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
 
 ## D-027 — Runner benchmark dan sistem eksternal (2026-12-21)
 - Konteks: SPEC §10.6 hanya menyebut `bench/run.py --systems scribe,docling_raw` dan bahwa sistem eksternal "cukup dibaca dari `results/`". Lokasi PDF per `kind`, perilaku saat PDF tidak ada, dan format file AI belum diatur.
@@ -329,7 +329,7 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Sistem eksternal (`gemini`, `chatgpt`, `claude`) tidak pernah dijalankan. `run.py --systems gemini,…` hanya menghitung dokumen yang sudah punya hasil dan menyebut yang belum.
   - File hasil dibaca dengan toleran (`read_markdown`): BOM UTF-8 dan akhir baris Windows diterima. Bila seluruh file hanya satu blok berpagar berlabel `markdown`/`md` atau tanpa label (kebiasaan asisten AI), pagarnya dibuang. Blok berlabel bahasa lain tidak disentuh.
   - `bench/results/` tetap di `.gitignore`, jadi hasil runner tidak ikut ter-commit.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
 
 ## D-028 — Isi dan bentuk `bench/REPORT.md` (2026-12-21)
 - Konteks: SPEC §10.6 meminta tabel skor sistem × metrik, rata-rata per `features`, dan 5 dokumen terburuk. Dasar pengurutan "terburuk", sistem yang dilaporkan, dan perlakuan dokumen tanpa GT atau tanpa hasil belum diatur.
@@ -352,4 +352,38 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     | docling_raw | 0,870 | 0,610 | 0,916 | 0,000 | 0,961 |
 
     `noise_rate` keduanya 0, karena ekspor bawaan Docling juga membuang header dan footer halaman.
+- Disetujui: pemilik (2026-12-21)
+
+## D-029 — `diff_helper.py` dan draf prompt AI (2026-12-21)
+- Konteks: tugas 8.7 meminta alat yang menampilkan bagian yang berbeda di antara ketiga output AI. Tugas 8.6 meminta prompt yang sama untuk ketiga AI, ditulis di `bench/PROMPT.md`. Pemilik meminta drafnya sekarang.
+- Keputusan:
+  - **Satuan perbandingan:**
+    - setiap output dipotong menjadi heading (dengan tanda `#`, jadi beda level ikut terlihat), paragraf, blok kode, dan **baris** tabel;
+    - pemotongan memakai pembaca Markdown benchmark (`mdparse`), jadi teksnya sudah dinormalisasi sama seperti di metrik.
+  - **Penyejajaran:**
+    - sistem pertama yang punya file menjadi acuan;
+    - satuan sistem lain disejajarkan berurutan ke satuan acuan dengan pemrograman dinamis yang memaksimalkan total `fuzz.ratio` pasangan;
+    - dua satuan hanya dipasangkan bila skornya ≥ 60. Batas ini sengaja lebih longgar dari batas 80 pada metrik, supaya versi yang sedikit berbeda tetap tampil berdampingan.
+  - **Isi laporan (hanya yang perlu dicek):**
+    - bagian acuan yang ditulis berbeda atau tidak ada di sistem lain: versi acuan ditampilkan utuh, versi sistem lain ditampilkan sebagai diff kata (`[-…-]` dan `{+…+}`);
+    - bagian yang hanya ada di sistem lain, beserta letaknya;
+    - setiap bagian diberi nomor dan heading terdekat di atasnya, supaya mudah dicari di PDF;
+    - bagian yang ditulis sama oleh semua sistem tidak ditampilkan.
+  - **Perintah:** `uv run python bench/diff_helper.py [id …] [--systems …] [--out-dir …]`.
+    - Bawaannya semua dokumen `real` dan sistem `gemini,chatgpt,claude`.
+    - Dokumen dengan hasil kurang dari dua sistem dilewati.
+    - Hasil ditulis ke `results/_diff/<id>.md`, yang ikut di-`.gitignore` karena berisi teks jurnal.
+    - Alat ini tidak pernah menulis ke `gt/`.
+  - **Uji coba:** dijalankan pada output `scribe` dan `docling_raw` untuk syn-002 dan syn-005. Selesai dalam < 1 detik, dan perbedaannya (soft hyphen, level heading) terbaca jelas.
+  - **Draf `bench/PROMPT.md`:**
+    - prompt berbahasa Indonesia, dengan satu percakapan baru per dokumen;
+    - aturan prompt disamakan dengan cara metrik membaca Markdown: `#` untuk judul, `##`/`###`/`####` untuk heading, tabel pipe dengan isi sel gabungan diulang, caption sebagai paragraf, gambar hanya caption, rumus LaTeX `$$`, catatan kaki `[^n]`;
+    - header, footer, dan nomor halaman dibuang, dan kata yang dipenggal disambung;
+    - ada tabel "Catatan run" untuk mencatat model dan tanggal;
+    - ada contoh front matter `header:`/`footer:` untuk GT nyata.
+- Disetujui: menunggu
+
+## D-030 — Kriteria `noise_rate` di "Selesai bila" Fase 8 (2026-12-21)
+- Konteks: kriteria selesai Fase 8 meminta rata-rata `noise_rate` Scribe **lebih baik** dari `docling_raw`. Pada 10 dokumen sintetis keduanya 0,000, karena ekspor bawaan Docling juga membuang header dan footer halaman. Bila hasil di data nyata juga seri, kriteria "lebih baik" tidak bisa dipenuhi walaupun Scribe tidak lebih buruk.
+- Usulan: untuk `noise_rate`, kriteria dianggap terpenuhi bila Scribe **tidak lebih buruk** dari `docling_raw` (≤). `text_sim` dan `heading_f1` tetap harus lebih baik.
 - Disetujui: menunggu
