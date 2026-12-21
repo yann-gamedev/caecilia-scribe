@@ -54,7 +54,7 @@ select = ["E", "F", "W", "I"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "bench"]
 addopts = ["--import-mode=importlib", "--strict-markers"]
 markers = [
     "slow: tests that run Docling end-to-end (deselect with -m \"not slow\")",

@@ -306,3 +306,16 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 
   Test otomatis menjalankan CLI di proses terpisah dengan `PYTHONIOENCODING=cp1252`, sehingga skenario ini juga teruji di macOS/Linux.
 - Disetujui: pemilik (2026-12-21)
+
+## D-026 — Detail metrik benchmark (2026-12-21)
+- Konteks: SPEC §10.5 menyebut lima metrik dan cara singkatnya, tetapi belum menjawab cara membaca Markdown dari berbagai sistem, cara memasangkan tabel, sumber header/footer GT untuk `noise_rate`, dan nilai saat metrik tidak berlaku. GT sintetis memakai Markdown ala Pandoc (front matter YAML, grid table dengan sel gabungan, caption `: Tabel …`, `$$…$$`, `[^1]`).
+- Keputusan:
+  - **Pembaca Markdown sendiri** (`bench/mdparse.py`), tanpa dependency baru. Dibaca per baris: front matter YAML, heading ATX, tabel pipe dan grid table Pandoc, blok kode berpagar, paragraf. Isi sel gabungan diulang di setiap posisi yang ditutupinya, sama seperti renderer Scribe. Markdown inline dibuang: tebal/miring, tautan, gambar (alt teks dipertahankan), penanda catatan kaki, HTML/komentar, backtick, tanda `$`. Penanda daftar, kutipan, caption `: ` dan definisi `[^n]: ` di awal baris juga dibuang. Teks dinormalisasi NFC dan spasinya dirapatkan. Soft hyphen dan karakter aneh lain **tidak** dibersihkan, supaya kesalahan sistem tetap terhitung.
+  - **`text_sim`**: `rapidfuzz` `Levenshtein.normalized_similarity` (dibagi panjang teks terpanjang) atas teks polos seluruh dokumen. `rapidfuzz` (MIT) dan `pyyaml` (MIT) sudah tercantum di extra `bench` sejak Fase 0.
+  - **`heading_f1`**: multiset pasangan (level, teks tanpa Markdown inline, huruf kecil). Dua dokumen tanpa heading = 1,0.
+  - **`table_cell_acc`**: tabel GT dipasangkan satu-satu dengan tabel output secara greedy berdasarkan `fuzz.ratio` teks tabel yang diratakan, minimal 50. Sel dibandingkan per posisi (baris, kolom). Hasilnya rata-rata proporsi per tabel yang berpasangan. `None` bila GT tidak punya tabel; 0,0 bila GT punya tabel tetapi tidak ada yang berpasangan. Hanya tabel pipe dan grid yang dikenali; tabel HTML dianggap tidak ada.
+  - **`noise_rate`**: header/footer dibaca dari front matter GT. Header: `journal` dan `header` (teks atau daftar teks). Footer: `footer` (regex atau daftar regex) ditambah footer bawaan template sintetis (`single-column` → nomor halaman, `two-column-journal` → `Halaman N`, `long-table` → `- N -`). Baris dihitung noise bila sama dengan, diawali, diakhiri, atau mirip ≥ 90 (`fuzz.ratio`, tanpa beda huruf besar/kecil) dengan header; atau bila seluruh barisnya cocok dengan regex footer. Baris di dalam tabel dan blok kode tidak dihitung. `None` bila front matter GT tidak menyebut header maupun footer. Untuk GT nyata (8.8), pemilik cukup menambahkan `header:` dan `footer:` di front matter.
+  - **`order_score`**: paragraf GT, berurutan, dipasangkan dengan paragraf output yang belum terpakai dengan `fuzz.ratio` tertinggi (≥ 80; seri → yang lebih awal). Nilainya Kendall tau-a urutan pasangan itu. `None` bila pasangan kurang dari dua.
+  - Nilai `None` ditampilkan "—" di laporan dan tidak ikut dirata-rata.
+  - Modul benchmark saling meng-import sebagai modul sejajar (`import metrics`), karena skrip dijalankan dengan `uv run python bench/<skrip>.py`. Untuk test, folder `bench` ditambahkan ke `pythonpath` pytest.
+- Disetujui: menunggu

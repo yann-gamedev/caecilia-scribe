@@ -5,7 +5,8 @@
 
 ## Tugas
 
-- [ ] 8.1 `bench/metrics.py`: `text_sim`, `heading_f1`, `table_cell_acc`, `noise_rate`, `order_score` (SPEC §10.5). Setiap metrik punya unit test dengan contoh kecil yang skornya sudah diketahui.
+- [x] 8.1 `bench/metrics.py`: `text_sim`, `heading_f1`, `table_cell_acc`, `noise_rate`, `order_score` (SPEC §10.5). Setiap metrik punya unit test dengan contoh kecil yang skornya sudah diketahui.
+  - Catatan: pembaca Markdown ada di `bench/mdparse.py`; detail tiap metrik di D-026. Test: `tests/unit/bench/`.
 - [ ] 8.2 `bench/run.py --systems scribe,docling_raw`: jalankan sistem lokal untuk semua dokumen di manifest, lalu simpan hasil ke `bench/results/<sistem>/<id>.md`.
 - [ ] 8.3 Dukungan sistem eksternal: baca file yang sudah ada di `bench/results/gemini|chatgpt|claude/` tanpa menjalankan apa pun.
 - [ ] 8.4 `bench/report.py` → `bench/REPORT.md`: tabel skor sistem × metrik, rata-rata per `features`, 5 dokumen dengan skor terburuk.
