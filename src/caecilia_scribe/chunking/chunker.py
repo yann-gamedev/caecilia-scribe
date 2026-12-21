@@ -11,11 +11,22 @@ from the renderer's pieces, so they show blocks exactly as the Markdown file doe
    before the first heading form the `["_front"]` section (role `front_matter`).
 3. A section is packed greedily at block boundaries: a block joins the current chunk while the
    chunk's final text stays within `max_tokens`. A paragraph that does not fit in a chunk of
-   its own is split into sentences (`split_sentences`), which are packed the same way. A
+   its own is split into sentences (`split_sentences`), which are packed the same way, starting
+   with the room left in the current chunk. A
    `table`, `formula` or `code` block is never split; any block or sentence that alone does
    not fit becomes a chunk of its own with `oversized: true`.
 4. Every chunk's text starts with `## <section heading>`, continuation chunks included. The
    heading block is listed (in `block_ids`, `types` and `pages`) in the first chunk only.
+5. A chunk under `min_tokens` absorbs the next chunk when both have the same
+   `section_path[:-1]` and `role` and the merged text stays within `max_tokens`; this repeats
+   while the merged chunk is still small (D-020). The merged chunk keeps the first chunk's
+   `section_path`; its text is both texts joined by a blank line, so every section keeps its
+   heading line. Greedy packing (step 3) means chunks of one section never qualify, so only
+   chunks of sibling sections merge.
+6. Blocks before the first heading form the `["_front"]` chunk (step 2).
+7. `tokens` is counted on the chunk's final text, heading line included.
+8. With `exclude_references`, chunks with role `references` are dropped (the Markdown file is
+   rendered from the IR and keeps them). `chunk_id` numbers the kept chunks from 0.
 
 Roles come from `block.meta["role"]` (task 6.3); if the IR has none yet they are computed on a
 copy, so the caller's document is never changed.
@@ -152,13 +163,14 @@ def _pack(section: _Section, head: str | None, opts: ConvertOptions) -> list[_Dr
         if fits([*current, unit]):
             current.append(unit)
             continue
+        if unit.splittable and not fits([unit]) and len(sentences := _sentence_units(unit)) > 1:
+            queue.extendleft(reversed(sentences))  # its sentences may still top up `current`
+            continue
         if current:
             drafts.append(_Draft(current))
             current = []
         if fits([unit]):
             current = [unit]
-        elif unit.splittable and len(sentences := _sentence_units(unit)) > 1:
-            queue.extendleft(reversed(sentences))
         else:
             drafts.append(_Draft([unit], oversized=True))
     if current or not drafts:
@@ -193,6 +205,40 @@ def _chunk(
     )
 
 
+def _mergeable(small: Chunk, following: Chunk, opts: ConvertOptions) -> bool:
+    return (
+        small.tokens < opts.min_tokens
+        and small.section_path[:-1] == following.section_path[:-1]
+        and small.role == following.role
+    )
+
+
+def _merge(first: Chunk, second: Chunk, opts: ConvertOptions) -> Chunk:
+    text = join_parts([first.text, second.text])
+    return first.model_copy(
+        update={
+            "pages": sorted({*first.pages, *second.pages}),
+            "types": _unique([*first.types, *second.types]),
+            "block_ids": _unique([*first.block_ids, *second.block_ids]),
+            "oversized": first.oversized or second.oversized,
+            "tokens": count_tokens(text, opts.tokenizer),
+            "text": text,
+        }
+    )
+
+
+def _merge_small(chunks: list[Chunk], opts: ConvertOptions) -> list[Chunk]:
+    merged: list[Chunk] = []
+    for chunk in chunks:
+        if merged and _mergeable(merged[-1], chunk, opts):
+            candidate = _merge(merged[-1], chunk, opts)
+            if candidate.tokens <= opts.max_tokens:
+                merged[-1] = candidate
+                continue
+        merged.append(chunk)
+    return merged
+
+
 def chunk_document(doc: Document, opts: ConvertOptions) -> list[Chunk]:
     """Cut the (postprocessed) IR into chunks (SPEC §8.2)."""
     if any("role" not in b.meta for b in doc.blocks):
@@ -205,4 +251,7 @@ def chunk_document(doc: Document, opts: ConvertOptions) -> list[Chunk]:
             head = HEADING_PREFIX + _one_line(section.heading.text)
         for i, draft in enumerate(_pack(section, head, opts)):
             chunks.append(_chunk(section, head, draft, i == 0, opts))
+    chunks = _merge_small(chunks, opts)
+    if opts.exclude_references:
+        chunks = [c for c in chunks if c.role != "references"]
     return [chunk.model_copy(update={"chunk_id": i}) for i, chunk in enumerate(chunks)]

@@ -10,6 +10,7 @@ from tests.irbuild import heading, make_doc, para
 
 OPTS = ConvertOptions()
 SMALL = ConvertOptions(max_tokens=60, min_tokens=5)
+NO_MERGE = ConvertOptions(min_tokens=1)  # isolates steps 1-4 from the merge of step 5
 
 
 def table(rows: int, **kw: Any) -> dict[str, Any]:
@@ -46,7 +47,7 @@ def test_section_path_follows_the_heading_stack() -> None:
         heading("3. Hasil", 2),
         para("E."),
     )
-    assert paths(chunk_document(doc, OPTS)) == [
+    assert paths(chunk_document(doc, NO_MERGE)) == [
         ["1. Pendahuluan"],
         ["2. Metode"],
         ["2. Metode", "2.1 Data"],
