@@ -211,3 +211,20 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Sudah ikut dikerjakan:** bagian `["_front"]`, `chunk_id` berurutan, serta `pages` dan `types` sudah terisi, karena dibutuhkan untuk membentuk `Chunk`. Test khusus untuk itu tetap dikerjakan di tugas 6.8–6.9.
 - Hasil: dari 10 PDF sintetis, dengan `max_tokens` 800 maupun 120, tidak ada chunk yang melewati batas tanpa tanda `oversized`. Di batas 800, satu-satunya chunk oversized adalah tabel 41 baris syn-005 (861 token).
 - Disetujui: pemilik (2026-12-21)
+
+## D-020 — Penggabungan chunk kecil, `exclude_references`, dan perbaikan pengisian kalimat (2026-12-21)
+- Konteks: tugas 6.7–6.8. SPEC §8.2 langkah 5–8 tidak menjawab hal-hal berikut.
+- Keputusan:
+  - **Penggabungan berantai:** chunk < `min_tokens` menyerap chunk berikutnya bila `section_path[:-1]` dan `role` sama, dan hasilnya ≤ `max_tokens`. Penggabungan diulang selama hasilnya masih < `min_tokens`. Chunk kecil terakhir di dokumen dibiarkan apa adanya.
+  - **Hasil gabungan:**
+    - `section_path` diambil dari chunk pertama;
+    - teksnya adalah kedua teks yang disambung dengan satu baris kosong, jadi setiap bagian tetap punya baris headingnya;
+    - `pages`, `types`, dan `block_ids` digabung tanpa duplikat;
+    - `tokens` dihitung ulang dari teks gabungan.
+  - **`exclude_references`:** chunk ber-role `references` dibuang setelah penggabungan, lalu `chunk_id` dinomori ulang dari 0. Penggabungan tidak pernah melintasi role, jadi urutan ini tidak mengubah chunk lain. File `.md` tetap dirender dari IR yang lengkap.
+  - **Perbaikan langkah 3 (D-019):** paragraf yang terlalu panjang sekarang dipecah per kalimat *sebelum* chunk berjalan ditutup. Akibatnya, kalimat-kalimat pertamanya mengisi sisa ruang chunk tersebut. Sebelumnya, chunk ditutup lebih dulu, sehingga tersisa chunk kecil. Dengan perbaikan ini, dua chunk dari bagian yang sama tidak pernah memenuhi syarat untuk digabung.
+- Temuan pada 10 PDF sintetis (opsi bawaan 800/64):
+  - Langkah 5 hanya menggabungkan satu pasang chunk (syn-001).
+  - Masih ada **11 chunk berisi baris heading saja**, mis. `## 2. METODE PENELITIAN` (syn-002), `## II. METODOLOGI` (syn-004), dan `## LAMPIRAN` (syn-009). Penyebabnya, heading induk dan sub-bagian pertamanya tidak pernah punya `section_path[:-1]` yang sama.
+- Usulan (belum dikerjakan, perlu persetujuan karena mengubah SPEC §8.2 langkah 5): chunk kecil juga boleh menyerap chunk berikutnya bila chunk berikutnya adalah sub-bagiannya (`section_path` chunk berikutnya diawali `section_path` chunk kecil). Hasil gabungannya memakai `section_path` sub-bagian itu, karena jalur itu sudah memuat heading induk.
+- Disetujui: menunggu

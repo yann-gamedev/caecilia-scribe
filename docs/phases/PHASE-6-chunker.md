@@ -15,8 +15,10 @@
 - [x] 6.5 Langkah 3: pemecahan greedy di batas blok; pemecahan per kalimat untuk paragraf yang terlalu panjang (regex + pengecualian singkatan: `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`); `table`/`formula`/`code` tidak pernah dipecah → `oversized: true` bila perlu.
 - [x] 6.6 Langkah 4: setiap chunk diawali baris heading bagiannya, termasuk chunk lanjutan.
   - Dikerjakan (D-019): teks chunk diambil dari `render_pieces()` milik renderer; baris heading selalu `##`; blok heading hanya dicatat di chunk pertama bagiannya; kalimat atau blok lain yang sendirian tidak muat juga `oversized`.
-- [ ] 6.7 Langkah 5: penggabungan chunk < `min_tokens` (hanya bila `section_path[:-1]` sama **dan** `role` sama).
-- [ ] 6.8 Langkah 6–8: chunk `_front`, hitung token dari teks final, `exclude_references`.
+- [x] 6.7 Langkah 5: penggabungan chunk < `min_tokens` (hanya bila `section_path[:-1]` sama **dan** `role` sama).
+- [x] 6.8 Langkah 6–8: chunk `_front`, hitung token dari teks final, `exclude_references`.
+  - Dikerjakan (D-020): penggabungan berantai sesuai SPEC; `exclude_references` dibuang setelah penggabungan lalu `chunk_id` dinomori ulang; paragraf panjang dipecah per kalimat sebelum chunk berjalan ditutup.
+  - Temuan: 11 chunk berisi baris heading saja di PDF sintetis, karena heading induk tidak bisa bergabung dengan sub-bagiannya. Usulan perubahan SPEC ada di D-020.
 - [ ] 6.9 Isi field metadata: `chunk_id` berurutan dari 0, `pages` unik dan terurut, `types`, `block_ids`.
 - [ ] 6.10 Sambungkan ke `convert()` dan `to_chunks_json()` sesuai SPEC §8.3.
 - [ ] 6.11 Test wajib:
