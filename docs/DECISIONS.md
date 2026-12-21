@@ -269,3 +269,26 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **JSON chunk** ditulis dengan satu newline di akhir. Markdown dan JSON byte-identik dengan `ConvertResult.markdown` dan `to_chunks_json()`.
 - Temuan untuk tugas 7.6: progress bar Docling (`Loading weights …`) masih tampil di konsol tanpa `--verbose`.
 - Disetujui: pemilik (2026-12-21)
+
+## D-024 — Keluaran CLI dan perintah `info` (2026-12-21)
+- Konteks: tugas 7.5–7.7. SPEC §9.2 meminta pesan pengguna berbahasa Indonesia dan detail teknis hanya dengan `--verbose`. Uji 7.2–7.4 menemukan progress bar `Loading weights …` dari `transformers` yang tetap tampil.
+- Keputusan:
+  - **Mode senyap (bawaan):** selama perintah `convert` berjalan, CLI:
+    - mematikan log pustaka (`logging.disable`);
+    - mengabaikan Python `warnings`;
+    - mengisi `HF_HUB_DISABLE_PROGRESS_BARS=1`, kecuali pengguna sudah mengisinya sendiri;
+    - mematikan progress bar `transformers` bila pustaka itu sudah ter-import.
+
+    Env var cukup karena Docling (beserta `huggingface_hub` dan `transformers`) baru di-import saat konversi pertama. Semua pengaturan dikembalikan setelah perintah selesai, supaya program yang memanggil CLI dan test lain tidak terpengaruh. Hasilnya, tanpa `-v` satu PDF hanya menghasilkan satu baris: `Berhasil: syn-003.pdf -> syn-003.md`.
+  - **`--verbose`:** log pustaka (format `nama.logger: pesan`), `warnings`, progress bar, traceback kesalahan internal, path output lengkap, dan durasi per PDF (`(22,4 dtk)`, dengan koma desimal).
+  - **Batasan:** pesan bawaan Click/Typer tetap berbahasa Inggris. Ini mencakup kesalahan pemakaian seperti `Invalid value for '--max-tokens': 'abc' is not a valid int.` dan teks bantuan bawaan seperti `Show this message and exit.`. Exit code-nya tetap 2 sesuai SPEC. Semua pesan buatan Scribe berbahasa Indonesia, termasuk teks bantuan setiap opsi.
+  - **Exit code (7.5):** sesuai D-023. Test kini mencakup:
+    - satu PDF: berhasil, terenkripsi, melebihi `--max-pages`, rusak, peringatan dengan dan tanpa `--strict`, opsi tak dikenal;
+    - folder: tidak ada, semua file gagal, hanya berisi file yang dilewati;
+    - kesalahan internal (3).
+  - **`info` (7.7):** menampilkan versi Scribe, backend, versi Docling, dan lokasi model Docling:
+    - lokasi model adalah `DOCLING_ARTIFACTS_PATH` bila diisi (pengaturan `artifacts_path` Docling), selain itu cache hub Hugging Face tempat Docling mengunduh modelnya;
+    - `(belum ada)` ditambahkan bila folder itu belum ada.
+
+    Pengetahuan soal Docling ini ada di `parsers/docling_info.py`, yang tidak meng-import Docling. Dengan begitu `info` tetap cepat, dan aturan "hanya `parsers/` yang mengenal Docling" tetap terjaga. Sebuah test di proses terpisah memastikan `info` tidak meng-import Docling.
+- Disetujui: menunggu

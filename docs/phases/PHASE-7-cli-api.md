@@ -19,9 +19,15 @@
 
     Diuji dengan 22 test `CliRunner` dan dengan Docling sungguhan pada tiga fixture PDF; output CLI byte-identik dengan `convert()`.
   - Temuan untuk 7.6: progress bar Docling `Loading weights …` masih tampil tanpa `--verbose`.
-- [ ] 7.5 Exit code sesuai SPEC: 0 / 1 / 2 / 3. `--strict` mengubah warning menjadi gagal.
-- [ ] 7.6 Pesan pengguna dalam bahasa Indonesia; detail teknis hanya muncul dengan `--verbose`.
-- [ ] 7.7 `caecilia-scribe info`: versi, backend, versi Docling, lokasi cache model Docling bila bisa diketahui.
+- [x] 7.5 Exit code sesuai SPEC: 0 / 1 / 2 / 3. `--strict` mengubah warning menjadi gagal.
+- [x] 7.6 Pesan pengguna dalam bahasa Indonesia; detail teknis hanya muncul dengan `--verbose`.
+- [x] 7.7 `caecilia-scribe info`: versi, backend, versi Docling, lokasi cache model Docling bila bisa diketahui.
+  - Dikerjakan (D-024), 7.5–7.7:
+    - exit code diuji untuk semua kasus;
+    - tanpa `--verbose`, log, peringatan, dan progress bar pustaka disembunyikan selama perintah berjalan, lalu pengaturannya dikembalikan;
+    - `--verbose` menampilkan semuanya beserta durasi per PDF;
+    - `info` membaca versi dan lokasi model tanpa meng-import Docling.
+  - Batasan: pesan bawaan Click/Typer (mis. nilai opsi yang salah tipe) tetap berbahasa Inggris.
 - [ ] 7.8 Test CLI dengan `typer.testing.CliRunner` dan fake backend: file tunggal, folder, overwrite, exit code, `--strict`.
 - [ ] 7.9 Uji manual di Windows: path dengan spasi dan karakter non-ASCII (mis. `Jurnal Ilmiah – Edisi 2.pdf`).
 
