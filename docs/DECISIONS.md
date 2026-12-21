@@ -11,3 +11,13 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 - Konteks: SPEC §1 memakai `uv` untuk build dan publish, tetapi tidak menyebut build backend. `LICENSE` dan `NOTICE` wajib ikut masuk sdist dan wheel.
 - Keputusan: memakai `uv_build` (lisensi MIT/Apache-2.0, hanya dipakai saat build, bukan dependency runtime). Mendukung *src layout* dan `license-files` (PEP 639), sehingga `LICENSE` dan `NOTICE` ikut ter-paket.
 - Disetujui: pemilik (2026-12-21)
+
+## D-003 — `ConvertResult` menyimpan `options` (2026-12-21)
+- Konteks: SPEC §9.1 hanya menyebut `markdown`, `chunks`, `document`, `warnings`. Padahal `to_chunks_json()` wajib menulis bagian `options` dan `generator.backend` (SPEC §8.3), dan data itu tidak ada di keempat field tersebut.
+- Keputusan: `ConvertResult` punya field tambahan `options: ConvertOptions` (default `ConvertOptions()`), diisi oleh `convert()`. `to_chunks_json()` menolak (`ValueError`) bila `chunks` bernilai `None`. Penyaringan chunk `references` untuk `exclude_references` belum dilakukan di `to_chunks_json()`; caranya diputuskan di Fase 6 (berkaitan dengan aturan `chunk_id` berurutan).
+- Disetujui: menunggu
+
+## D-004 — Pesan exception berbahasa Indonesia; opsi menolak field asing (2026-12-21)
+- Konteks: pesan `InvalidInputError` dkk. akan diteruskan CLI ke pengguna (SPEC §9.2 mewajibkan bahasa Indonesia), sementara AGENTS.md §3.6 mewajibkan kode berbahasa Inggris.
+- Keputusan: teks pesan exception yang ditujukan ke pengguna ditulis dalam bahasa Indonesia; nama kelas, docstring, dan pesan validasi internal pydantic tetap bahasa Inggris. `ConvertOptions` memakai `extra="forbid"` supaya salah ketik nama opsi langsung ketahuan.
+- Disetujui: menunggu
