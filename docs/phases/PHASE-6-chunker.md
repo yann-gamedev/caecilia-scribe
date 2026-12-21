@@ -5,7 +5,8 @@
 
 ## Tugas
 
-- [ ] 6.1 `chunking/tokens.py`: penghitung token dengan tiktoken (`cl100k_base`). Fallback `ceil(len(text) / 4)` bila tiktoken gagal dimuat. Encoding di-cache.
+- [x] 6.1 `chunking/tokens.py`: penghitung token dengan tiktoken (`cl100k_base`). Fallback `ceil(len(text) / 4)` bila tiktoken gagal dimuat. Encoding di-cache.
+  - Dikerjakan (D-016): semua kegagalan pemuatan memicu fallback, `uses_fallback()` menandai hitungan perkiraan, dan `<|endoftext|>` dihitung sebagai teks biasa.
 - [ ] 6.2 `chunking/roles.py`: kata kunci per role (SPEC §8.2a); fungsi `detect_role(heading_text)`; pencocokan tidak peka huruf besar/kecil dan boleh diawali nomor.
 - [ ] 6.3 Tulis role ke `block.meta["role"]` untuk semua blok (sub-bagian mewarisi role induk; sebelum heading pertama → `front_matter`).
 - [ ] 6.4 `chunking/chunker.py` langkah 1–2: stack heading → `section_path`, pembagian per bagian.

@@ -160,3 +160,11 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Keterbatasan (5.14):** penanda catatan kaki yang menempel pada angka (`2025` + `2` → `20252.`, syn-004) dibiarkan, karena Docling tidak menandai superskrip dan pemisahannya tidak bisa dilakukan dengan aman. Dicatat di README.
 - Hasil: dari 10 PDF sintetis, hanya dua tabel yang dipindah, yaitu tabel `3. Ringkasan` di syn-001 dan tabel `3. Jadwal Penyusunan` di syn-009. Keduanya kini berada tepat di bawah headingnya. Delapan PDF lain tidak berubah.
 - Disetujui: pemilik (2026-12-21)
+
+## D-016 — Detail penghitung token (2026-12-21)
+- Konteks: SPEC §8.1 hanya menyebut tiktoken `cl100k_base` dengan fallback `len(text) / 4`. Tugas 6.1 memunculkan tiga hal yang tidak dijawab SPEC.
+- Keputusan:
+  - **Kapan fallback dipakai:** setiap kegagalan memuat encoding memicu fallback `ceil(len(text) / 4)`. Ini termasuk tiktoken tidak terpasang, tidak ada jaringan untuk mengunduh file BPE saat pertama dipakai, dan nama encoding yang tidak dikenal. Kegagalan juga di-cache, jadi pemuatan tidak dicoba ulang di setiap panggilan.
+  - **Pelaporan:** fungsi `uses_fallback()` menandai bahwa hitungan hanya perkiraan. `convert()` akan memakainya untuk menambah peringatan saat chunker disambungkan (tugas 6.10).
+  - **Token khusus:** teks seperti `<|endoftext|>` di dalam PDF dihitung sebagai teks biasa (`disallowed_special=()`), tidak memicu error.
+- Disetujui: menunggu
