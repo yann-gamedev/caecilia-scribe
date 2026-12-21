@@ -146,4 +146,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Catatan kaki:** label diambil dari nomor catatan kaki. Bila nomor yang sama muncul lagi di halaman lain, labelnya menjadi `<n>-p<halaman>`. Penanda halaman `<!-- page: N -->` tidak ditulis untuk catatan kaki, karena catatan kaki dipindah ke akhir dokumen.
   - **Header dan footer:** bila aturan `headers_footers` dimatikan, header/footer dirender sebagai paragraf biasa.
   - **Kode:** pagar kode minimal tiga backtick, dan selalu lebih panjang dari deretan backtick terpanjang di dalam kode.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
