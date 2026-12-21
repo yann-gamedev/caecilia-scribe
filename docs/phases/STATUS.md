@@ -6,8 +6,8 @@
 | 1 — IR & models | ✅ Selesai | Di-merge ke `main`; D-003, D-004 disetujui |
 | 2 — Data sintetis | ✅ Selesai | Di-merge ke `main`; D-005, D-006 disetujui |
 | 3 — Docling backend | ✅ Selesai | Di-merge ke `main`; D-007, D-008 disetujui |
-| 4 — Pascaproses | ⏳ Aktif | |
-| 5 — Renderer | ⬜ Belum | |
+| 4 — Pascaproses | ✅ Selesai | Di-merge ke `main`; D-009–D-012 disetujui |
+| 5 — Renderer | ⏳ Aktif | |
 | 6 — Chunker | ⬜ Belum | |
 | 7 — CLI & API | ⬜ Belum | |
 | 8 — Benchmark | ⬜ Belum | |
@@ -16,5 +16,5 @@
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
-**Fase aktif:** 4
+**Fase aktif:** 5
 **Terakhir diperbarui:** 2026-12-21
