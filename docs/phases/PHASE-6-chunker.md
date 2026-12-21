@@ -7,7 +7,8 @@
 
 - [x] 6.1 `chunking/tokens.py`: penghitung token dengan tiktoken (`cl100k_base`). Fallback `ceil(len(text) / 4)` bila tiktoken gagal dimuat. Encoding di-cache.
   - Dikerjakan (D-016): semua kegagalan pemuatan memicu fallback, `uses_fallback()` menandai hitungan perkiraan, dan `<|endoftext|>` dihitung sebagai teks biasa.
-- [ ] 6.2 `chunking/roles.py`: kata kunci per role (SPEC §8.2a); fungsi `detect_role(heading_text)`; pencocokan tidak peka huruf besar/kecil dan boleh diawali nomor.
+- [x] 6.2 `chunking/roles.py`: kata kunci per role (SPEC §8.2a); fungsi `detect_role(heading_text)`; pencocokan tidak peka huruf besar/kecil dan boleh diawali nomor.
+  - Dikerjakan (D-017): sisa teks heading harus sama persis dengan kata kunci; `Lampiran A`/`Appendix 2` juga `appendix`; ditambah ejaan lain *acknowledgment* dan bentuk jamak lampiran.
 - [ ] 6.3 Tulis role ke `block.meta["role"]` untuk semua blok (sub-bagian mewarisi role induk; sebelum heading pertama → `front_matter`).
 - [ ] 6.4 `chunking/chunker.py` langkah 1–2: stack heading → `section_path`, pembagian per bagian.
 - [ ] 6.5 Langkah 3: pemecahan greedy di batas blok; pemecahan per kalimat untuk paragraf yang terlalu panjang (regex + pengecualian singkatan: `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`); `table`/`formula`/`code` tidak pernah dipecah → `oversized: true` bila perlu.

@@ -168,3 +168,15 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Pelaporan:** fungsi `uses_fallback()` menandai bahwa hitungan hanya perkiraan. `convert()` akan memakainya untuk menambah peringatan saat chunker disambungkan (tugas 6.10).
   - **Token khusus:** teks seperti `<|endoftext|>` di dalam PDF dihitung sebagai teks biasa (`disallowed_special=()`), tidak memicu error.
 - Disetujui: menunggu
+
+## D-017 — Pencocokan kata kunci `role` (2026-12-21)
+- Konteks: SPEC §8.2a memberi daftar kata kunci dan menyebut pencocokan tidak peka huruf besar/kecil dan boleh diawali nomor. SPEC tidak menjawab seberapa longgar pencocokannya dan bentuk ejaan lain yang diterima (tugas 6.2).
+- Keputusan:
+  - **Pencocokan penuh:** setelah label di depan dibuang, sisa teks heading harus *sama persis* dengan kata kunci. Jadi `Tinjauan Pustaka` dan `Referensi Silang Antarbab` tetap `body`.
+  - **Yang diabaikan:** huruf besar/kecil, spasi berulang, `:` atau `.` di akhir, dan label di depan. Label yang dikenali: `5.`, `5`, `6.1`, angka Romawi (`V.`), dan satu huruf (`E.`).
+  - **Lampiran berlabel:** `Lampiran A`, `Appendix 2: Kuesioner`, dan sejenisnya dianggap `appendix`, walaupun tidak ada heading `LAMPIRAN` di atasnya. `Lampiran yang Perlu Disiapkan` tetap `body`.
+  - **Kata kunci tambahan di luar tabel SPEC:**
+    - `acknowledgments`, `acknowledgement`, `acknowledgements` (ejaan lain);
+    - `appendices` dan `lampiran-lampiran` (bentuk jamak; sama seperti yang sudah dipakai aturan `headings`).
+  - **Satu sumber:** semua kata kunci ada di `ROLE_KEYWORDS` di `chunking/roles.py`. Modul ini tidak meng-import `postprocess`, supaya chunker hanya bergantung pada IR.
+- Disetujui: menunggu
