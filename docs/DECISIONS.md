@@ -319,3 +319,14 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Nilai `None` ditampilkan "—" di laporan dan tidak ikut dirata-rata.
   - Modul benchmark saling meng-import sebagai modul sejajar (`import metrics`), karena skrip dijalankan dengan `uv run python bench/<skrip>.py`. Untuk test, folder `bench` ditambahkan ke `pythonpath` pytest.
 - Disetujui: menunggu
+
+## D-027 — Runner benchmark dan sistem eksternal (2026-12-21)
+- Konteks: SPEC §10.6 hanya menyebut `bench/run.py --systems scribe,docling_raw` dan bahwa sistem eksternal "cukup dibaca dari `results/`". Lokasi PDF per `kind`, perilaku saat PDF tidak ada, dan format file AI belum diatur.
+- Keputusan:
+  - Bagian bersama ada di `bench/benchlib.py`: pemuat dan pemeriksa `manifest.yaml` (id unik, `kind` = `synthetic`/`real`, `features` berupa daftar), lokasi file, dan daftar sistem. PDF sintetis dibaca dari `datasets/synthetic/pdf/<id>.pdf`, PDF nyata dari `datasets/real/<id>.pdf`.
+  - `run.py` punya opsi `--systems` (bawaan `scribe,docling_raw`), `--ids`, dan `--root` (folder benchmark lain, untuk test). `scribe` = `convert()` dengan opsi bawaan, jadi hasilnya sama byte-per-byte dengan CLI. `docling_raw` = `export_raw_markdown()` yang sudah ada sejak Fase 3. Hasil selalu ditimpa dan ditulis UTF-8 dengan akhir baris `\n`.
+  - Dokumen yang PDF-nya tidak ada (PDF nyata tidak ada di git) dilewati dengan pesan `LEWATI`, bukan dianggap gagal. Kegagalan satu dokumen dicatat `GAGAL` dan dokumen lain tetap dikerjakan. Kode keluar: 0 berhasil, 1 ada yang gagal, 2 argumen atau manifest salah.
+  - Sistem eksternal (`gemini`, `chatgpt`, `claude`) tidak pernah dijalankan. `run.py --systems gemini,…` hanya menghitung dokumen yang sudah punya hasil dan menyebut yang belum.
+  - File hasil dibaca dengan toleran (`read_markdown`): BOM UTF-8 dan akhir baris Windows diterima. Bila seluruh file hanya satu blok berpagar berlabel `markdown`/`md` atau tanpa label (kebiasaan asisten AI), pagarnya dibuang. Blok berlabel bahasa lain tidak disentuh.
+  - `bench/results/` tetap di `.gitignore`, jadi hasil runner tidak ikut ter-commit.
+- Disetujui: menunggu
