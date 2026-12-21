@@ -1,12 +1,15 @@
 # Copyright 2026 Christian Bagus Prasetya
 # SPDX-License-Identifier: Apache-2.0
 
+import json
 from pathlib import Path
 
 import pytest
 
-from caecilia_scribe import ConvertOptions, ConvertResult, convert
+from caecilia_scribe import ConvertOptions, ConvertResult, api, convert
+from caecilia_scribe.chunking.chunker import chunk_document
 from caecilia_scribe.errors import InvalidInputError
+from caecilia_scribe.models import ChunksFile
 from caecilia_scribe.parsers import base
 from caecilia_scribe.postprocess.pipeline import RULE_IDS, run_pipeline
 from tests.fakes import FakeBackend
@@ -50,9 +53,77 @@ def test_convert_uppercase_extension(fake_backend: FakeBackend, tmp_path: Path) 
     assert isinstance(convert(path, ConvertOptions(backend="fake")), ConvertResult)
 
 
-def test_convert_with_chunks_option_returns_list(fake_backend: FakeBackend, pdf_file: Path) -> None:
+def test_convert_with_chunks_option_returns_chunks(
+    fake_backend: FakeBackend, pdf_file: Path
+) -> None:
     result = convert(pdf_file, ConvertOptions(backend="fake", chunks=True))
-    assert result.chunks == []
+    assert result.chunks == chunk_document(result.document, result.options)
+    assert result.chunks
+    # roles are written to the IR blocks when chunks are computed (SPEC §8.2a)
+    assert all("role" in b.meta for b in result.document.blocks)
+
+
+def test_convert_without_chunks_leaves_roles_out(fake_backend: FakeBackend, pdf_file: Path) -> None:
+    doc = convert(pdf_file, ConvertOptions(backend="fake")).document
+    assert all("role" not in b.meta for b in doc.blocks)
+
+
+def test_exclude_references_keeps_the_markdown_complete(
+    monkeypatch: pytest.MonkeyPatch, pdf_file: Path
+) -> None:
+    backend = FakeBackend(FIXTURE.parent / "references.json")
+    monkeypatch.setattr(base, "_BACKENDS", {**base._BACKENDS, "fake": lambda: backend})
+    full = convert(pdf_file, ConvertOptions(backend="fake", chunks=True))
+    lean = convert(pdf_file, ConvertOptions(backend="fake", chunks=True, exclude_references=True))
+    assert any(c.role == "references" for c in full.chunks or [])
+    assert lean.chunks is not None
+    assert all(c.role != "references" for c in lean.chunks)
+    assert len(lean.chunks) < len(full.chunks or [])
+    assert lean.markdown == full.markdown
+
+
+def test_token_fallback_adds_a_warning(
+    fake_backend: FakeBackend, pdf_file: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(api, "uses_fallback", lambda name: True)
+    result = convert(pdf_file, ConvertOptions(backend="fake", chunks=True))
+    assert any("tiktoken" in w for w in result.warnings)
+    assert result.warnings == result.document.warnings
+    quiet = convert(pdf_file, ConvertOptions(backend="fake"))
+    assert not any("tiktoken" in w for w in quiet.warnings)
+
+
+def test_to_chunks_json_follows_the_spec_schema(fake_backend: FakeBackend, pdf_file: Path) -> None:
+    result = convert(pdf_file, ConvertOptions(backend="fake", chunks=True))
+    text = result.to_chunks_json()
+    data = json.loads(text)
+    assert list(data) == [
+        "schema_version",
+        "generator",
+        "source",
+        "document",
+        "options",
+        "chunks",
+        "warnings",
+    ]
+    assert data["schema_version"] == "1.0"
+    assert data["generator"]["backend"] == "fake"
+    assert data["source"]["filename"] == result.document.source_name
+    assert data["options"]["max_tokens"] == 800
+    assert list(data["chunks"][0]) == [
+        "chunk_id",
+        "section_path",
+        "role",
+        "pages",
+        "types",
+        "tokens",
+        "oversized",
+        "block_ids",
+        "text",
+    ]
+    assert ChunksFile.model_validate_json(text).chunks == result.chunks
+    assert text.startswith('{\n  "schema_version"')  # indent 2
+    assert text == convert(pdf_file, ConvertOptions(backend="fake", chunks=True)).to_chunks_json()
 
 
 def test_convert_rejects_missing_file(fake_backend: FakeBackend, tmp_path: Path) -> None:

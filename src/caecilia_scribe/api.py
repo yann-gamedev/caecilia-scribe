@@ -3,13 +3,18 @@
 """Public `convert()` entry point (SPEC §9.1).
 
 Validates input, runs the parser backend, the postprocess rules and the Markdown renderer.
-Chunking is filled in by a later phase.
+With `chunks=True` it also writes each block's role to the IR (`meta.role`, SPEC §8.2a) and
+cuts the document into chunks (SPEC §8.2). If the token counts are only the `len / 4`
+estimate because tiktoken could not load, a warning says so (D-016, D-022).
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
+from caecilia_scribe.chunking.chunker import chunk_document
+from caecilia_scribe.chunking.roles import assign_roles
+from caecilia_scribe.chunking.tokens import uses_fallback
 from caecilia_scribe.errors import InvalidInputError
 from caecilia_scribe.models import Chunk, ConvertOptions, ConvertResult, Document
 from caecilia_scribe.parsers.base import get_backend
@@ -18,6 +23,10 @@ from caecilia_scribe.render.markdown import render_markdown
 from caecilia_scribe.render.tables import mark_complex_tables
 
 PDF_MAGIC = b"%PDF"
+TOKEN_FALLBACK_WARNING = (
+    "Encoding tiktoken '{name}' tidak bisa dimuat; jumlah token chunk hanya perkiraan "
+    "(panjang teks / 4)."
+)
 
 
 def _validate_input(path: Path) -> None:
@@ -55,8 +64,12 @@ def convert(path: str | Path, options: ConvertOptions | None = None) -> ConvertR
     mark_complex_tables(doc)
     markdown = render_markdown(doc, options)
 
-    # Placeholder until phase 6 implements chunking.
-    chunks: list[Chunk] | None = [] if options.chunks else None
+    chunks: list[Chunk] | None = None
+    if options.chunks:
+        assign_roles(doc)
+        chunks = chunk_document(doc, options)
+        if uses_fallback(options.tokenizer):
+            doc.warnings.append(TOKEN_FALLBACK_WARNING.format(name=options.tokenizer))
 
     return ConvertResult(
         markdown=markdown,
