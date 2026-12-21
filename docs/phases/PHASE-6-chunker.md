@@ -11,9 +11,10 @@
   - Dikerjakan (D-017): sisa teks heading harus sama persis dengan kata kunci; `Lampiran A`/`Appendix 2` juga `appendix`; ditambah ejaan lain *acknowledgment* dan bentuk jamak lampiran.
 - [x] 6.3 Tulis role ke `block.meta["role"]` untuk semua blok (sub-bagian mewarisi role induk; sebelum heading pertama → `front_matter`).
   - Dikerjakan (D-018): `assign_roles(doc)`; `title` tidak dihitung sebagai heading; heading tanpa level dihitung level 2; heading kata kunci yang bersarang di bawah bagian isi tetap mewarisi role induk.
-- [ ] 6.4 `chunking/chunker.py` langkah 1–2: stack heading → `section_path`, pembagian per bagian.
-- [ ] 6.5 Langkah 3: pemecahan greedy di batas blok; pemecahan per kalimat untuk paragraf yang terlalu panjang (regex + pengecualian singkatan: `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`); `table`/`formula`/`code` tidak pernah dipecah → `oversized: true` bila perlu.
-- [ ] 6.6 Langkah 4: setiap chunk diawali baris heading bagiannya, termasuk chunk lanjutan.
+- [x] 6.4 `chunking/chunker.py` langkah 1–2: stack heading → `section_path`, pembagian per bagian.
+- [x] 6.5 Langkah 3: pemecahan greedy di batas blok; pemecahan per kalimat untuk paragraf yang terlalu panjang (regex + pengecualian singkatan: `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`); `table`/`formula`/`code` tidak pernah dipecah → `oversized: true` bila perlu.
+- [x] 6.6 Langkah 4: setiap chunk diawali baris heading bagiannya, termasuk chunk lanjutan.
+  - Dikerjakan (D-019): teks chunk diambil dari `render_pieces()` milik renderer; baris heading selalu `##`; blok heading hanya dicatat di chunk pertama bagiannya; kalimat atau blok lain yang sendirian tidak muat juga `oversized`.
 - [ ] 6.7 Langkah 5: penggabungan chunk < `min_tokens` (hanya bila `section_path[:-1]` sama **dan** `role` sama).
 - [ ] 6.8 Langkah 6–8: chunk `_front`, hitung token dari teks final, `exclude_references`.
 - [ ] 6.9 Isi field metadata: `chunk_id` berurutan dari 0, `pages` unik dan terurut, `types`, `block_ids`.

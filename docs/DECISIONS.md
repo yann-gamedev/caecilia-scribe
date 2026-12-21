@@ -191,3 +191,23 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Blok lain** (catatan kaki, caption, tabel, gambar) mendapat role bagian tempat blok itu berada.
   - **Kata kunci bersarang:** heading kata kunci di bawah bagian isi (mis. `Daftar Pustaka` di bawah `BAB V PENUTUP`) tetap mewarisi role induknya, `body`, sesuai bunyi SPEC. Di 10 PDF sintetis kasus ini tidak muncul: semua heading kata kunci berada di level teratas.
 - Disetujui: pemilik (2026-12-21)
+
+## D-019 — Detail implementasi chunker, langkah 1–4 (2026-12-21)
+- Konteks: tugas 6.4–6.6. SPEC §8.2 tidak menjawab hal-hal berikut.
+- Keputusan:
+  - **Teks chunk dari renderer:** renderer kini punya `render_pieces()`, yang merender satu blok per potongan. `render_markdown()` dan chunker sama-sama memakainya, jadi teks blok di chunk sama persis dengan file `.md`, termasuk tautan catatan kaki dan nomor gambar. Output Markdown tidak berubah (snapshot test lulus).
+  - **Baris heading chunk:** selalu `## <teks heading>`, apa pun level headingnya, mengikuti bunyi SPEC §8.2 langkah 4 dan contoh JSON di §8.3 (`"## 3.2 Pengumpulan Data"`). Hierarki tetap tersimpan di `section_path`. Akibatnya, heading level 3 di file `.md` tertulis `###`, tetapi di chunk tertulis `##`.
+  - **Blok heading di metadata:** blok heading hanya dicatat di chunk *pertama* bagiannya (`block_ids`, `types`, `pages`). Di chunk lanjutan, baris heading hanya konteks, dan bagiannya tetap terlihat dari `section_path`.
+  - **Bagian yang hanya berisi heading** (mis. `2. Metode` yang langsung diikuti `2.1 Data`) menjadi chunk tersendiri berisi baris heading saja. Penggabungannya diatur langkah 5 (tugas 6.7).
+  - **Caption** yang terhubung ikut chunk tabel/gambarnya dan tidak pernah terpisah. **Catatan kaki** ditulis sebagai `[^n]: teks` di chunk bagian tempat catatan kaki itu berada.
+  - **Batas dihitung dari teks final:** sebuah blok masuk ke chunk selama teks akhir chunk (termasuk baris heading) ≤ `max_tokens`.
+  - **Oversized:** selain `table`, `formula`, dan `code`, setiap blok lain yang sendirian tidak muat (mis. butir daftar yang sangat panjang) dan setiap *kalimat* yang sendirian tidak muat juga menjadi chunk sendiri dengan `oversized: true`. Paragraf yang dipecah per kalimat bisa muncul di beberapa chunk. Kalimat-kalimat dari satu paragraf yang masuk ke chunk yang sama digabung kembali dengan satu spasi.
+  - **Pemecahan kalimat:** memakai regex SPEC apa adanya. Akibatnya, tidak ada pemotongan setelah tanda kutip atau kurung penutup (`"Selesai." Lalu`). Singkatan yang dikecualikan:
+    - dari SPEC: `dkk.`, `et al.`, `No.`, `hlm.`, `Tbk.`;
+    - tambahan: `dll.`, `dsb.`, `Dr.`, `Prof.`, `Vol.`, `Hal.`, `Ed.`, `Eds.`, dan inisial satu huruf kapital (`J. Doe`).
+
+    Pencocokannya tidak peka huruf besar/kecil.
+  - **Role:** chunker membaca `block.meta["role"]`. Bila IR belum punya role, role dihitung pada salinan dokumen, sehingga dokumen pemanggil tidak berubah.
+  - **Sudah ikut dikerjakan:** bagian `["_front"]`, `chunk_id` berurutan, serta `pages` dan `types` sudah terisi, karena dibutuhkan untuk membentuk `Chunk`. Test khusus untuk itu tetap dikerjakan di tugas 6.8–6.9.
+- Hasil: dari 10 PDF sintetis, dengan `max_tokens` 800 maupun 120, tidak ada chunk yang melewati batas tanpa tanda `oversized`. Di batas 800, satu-satunya chunk oversized adalah tabel 41 baris syn-005 (861 token).
+- Disetujui: menunggu
