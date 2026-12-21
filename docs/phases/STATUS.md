@@ -4,8 +4,8 @@
 |---|---|---|
 | 0 — Scaffolding | ✅ Selesai | Di-merge ke `main`; D-001, D-002 disetujui |
 | 1 — IR & models | ✅ Selesai | Di-merge ke `main`; D-003, D-004 disetujui |
-| 2 — Data sintetis | ⏳ Aktif | |
-| 3 — Docling backend | ⬜ Belum | |
+| 2 — Data sintetis | ✅ Selesai | Di-merge ke `main`; D-005, D-006 disetujui |
+| 3 — Docling backend | ⏳ Aktif | |
 | 4 — Pascaproses | ⬜ Belum | |
 | 5 — Renderer | ⬜ Belum | |
 | 6 — Chunker | ⬜ Belum | |
@@ -16,5 +16,5 @@
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
-**Fase aktif:** 2
+**Fase aktif:** 3
 **Terakhir diperbarui:** 2026-12-21
