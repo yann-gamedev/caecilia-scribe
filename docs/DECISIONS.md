@@ -108,3 +108,12 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Parser:** opsi `do_char_normalization` di docling-parse dimatikan untuk pipeline Scribe. Opsi ini mengubah en-dash, em-dash, dan tanda minus menjadi `-`, sehingga rentang halaman `45–58` di semua daftar pustaka sintetis rusak. Normalisasi karakter tetap dikerjakan `unicode_norm`. Pipeline bawaan untuk baseline `docling_raw` tidak diubah.
   - **Parser:** en-dash atau em-dash yang menempel di akhir baris disambung tanpa spasi (`45–` + `58.` → `45–58.`).
 - Disetujui: pemilik (2026-12-21)
+
+## D-012 — Penambahan aturan dari uji sintetis Fase 4 (2026-12-21)
+- Konteks: tugas 4.8 menemukan tiga perilaku yang mengikuti SPEC, tetapi hasilnya salah pada PDF sintetis. Pemilik menyetujui usulan perbaikannya. SPEC tidak diubah; keputusan ini melengkapi SPEC §6.2 dan §6.5.
+- Keputusan:
+  - **§6.5 judul (4.8c):** bila dokumen tidak punya blok `title`, heading pertama di halaman 1 dijadikan `title`. Syaratnya, heading itu bukan heading bernomor, Romawi, huruf, atau kata kunci bagian, dan tidak ada heading semacam itu sebelumnya. Docling tidak pernah memberi label `title` pada PDF sintetis.
+  - **§6.5 lampiran (4.8d):** heading `Lampiran <huruf/angka>` atau `Appendix <huruf/angka>` berada satu level di bawah heading `LAMPIRAN`/`APPENDIX` terdekat. Bila tidak ada heading induk seperti itu, aturan biasa yang berlaku.
+  - **§6.2 peringatan (4.8f):** ambang ">30% blok terbuang" hanya menghitung blok yang dibuang lewat heuristik zona. Blok yang sudah berlabel `page_header`/`page_footer`/`page_number` dari parser tetap dibuang, tetapi tidak dihitung. Tanpa ini, dokumen pendek dengan header/footer asli memicu alarm palsu.
+- Hasil: heading F1 di kesepuluh PDF sintetis naik dari 0,67–0,95 menjadi 1,00, dan peringatan palsu di syn-005 hilang.
+- Disetujui: pemilik (2026-12-21)

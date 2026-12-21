@@ -32,17 +32,17 @@ Kesepuluh PDF sintetis dikonversi lewat `convert()`. Tiga di antaranya dibanding
 - syn-003: kemiripan kata 1,000
 - syn-008: kemiripan kata 0,993
 
-Selisih yang tersisa ada di bagian yang memang baru dikerjakan renderer di Fase 5 (tabel, butir daftar, catatan kaki) dan di rumus, yang menurut SPEC ditulis apa adanya. Level heading dicek di kesepuluh dokumen. Kata ulang, pemenggalan, header/footer, dan urutan dua kolom sudah benar.
+Selisih yang tersisa ada di bagian yang memang baru dikerjakan renderer di Fase 5 (tabel, butir daftar, catatan kaki) dan di rumus, yang menurut SPEC ditulis apa adanya. Level heading dicek di kesepuluh dokumen: setelah 4.8c/4.8d, heading F1 = 1,00 di semuanya. Kata ulang, pemenggalan, header/footer, dan urutan dua kolom sudah benar.
 
 Tugas perbaikan:
 
 - [x] 4.8a En-dash dan tanda minus berubah menjadi `-` karena normalisasi karakter docling-parse. Normalisasi itu dimatikan, dan dash di akhir baris disambung tanpa spasi (D-011).
 - [x] 4.8b Footer `- N -` pecah menjadi `·` + `N -`. Sisa `·` lolos dari `headers_footers` pada dokumen 2 halaman. Perbaikan: paragraf di zona atas/bawah tanpa huruf/angka dibuang (D-011).
-- [ ] 4.8c **Perlu keputusan pemilik.** Docling tidak pernah memberi label `title` pada PDF sintetis, sehingga judul dokumen menjadi heading level 2 di kesepuluh dokumen (heading F1 0,67–0,95). Usulan: bila dokumen tidak punya `title`, aturan `headings` menjadikan heading pertama di halaman 1 sebagai `title`, asalkan heading itu muncul sebelum heading bernomor/kata kunci pertama dan bukan heading bernomor atau kata kunci. Ini menambah SPEC §6.5.
-- [ ] 4.8d **Perlu keputusan pemilik.** Di syn-009, `Lampiran A. …` dan `Lampiran B. …` di bawah `LAMPIRAN` menjadi level 2. Ground truth-nya level 3. Usulan: heading `Lampiran <huruf/angka>` berada satu level di bawah heading `LAMPIRAN`/`APPENDIX` terdekat.
-- [ ] 4.8e **Untuk Fase 5 atau keterbatasan.** Di syn-005, lanjutan tabel panjang di halaman 2 diletakkan Docling *setelah* heading `2. Catatan`, padahal posisinya di atas heading itu. Tabelnya juga terbelah dua (D-007).
-- [ ] 4.8f **Perlu keputusan pemilik.** syn-005 (2 halaman) memicu peringatan ">30% blok terbuang", padahal yang terbuang hanya header/footer asli: 6 dari 14 blok. Perilaku ini sesuai SPEC §6.2, tetapi menjadi alarm palsu untuk dokumen pendek. Usulan: hitung hanya blok yang dibuang lewat heuristik zona, bukan blok yang sudah berlabel `page_header`/`page_footer`.
-- [ ] 4.8g **Keterbatasan.** Nomor catatan kaki menempel pada kata (`daerah1.`, syn-004/syn-009). Docling tidak menandai superskrip. Dicatat untuk Fase 5 (renderer catatan kaki).
+- [x] 4.8c **Disetujui pemilik, dikerjakan (D-012).** Docling tidak pernah memberi label `title` pada PDF sintetis, sehingga judul dokumen menjadi heading level 2 di kesepuluh dokumen (heading F1 0,67–0,95). Usulan: bila dokumen tidak punya `title`, aturan `headings` menjadikan heading pertama di halaman 1 sebagai `title`, asalkan heading itu muncul sebelum heading bernomor/kata kunci pertama dan bukan heading bernomor atau kata kunci. Ini menambah SPEC §6.5.
+- [x] 4.8d **Disetujui pemilik, dikerjakan (D-012).** Di syn-009, `Lampiran A. …` dan `Lampiran B. …` di bawah `LAMPIRAN` menjadi level 2. Ground truth-nya level 3. Usulan: heading `Lampiran <huruf/angka>` berada satu level di bawah heading `LAMPIRAN`/`APPENDIX` terdekat.
+- [ ] 4.8e **Dipindah ke Fase 5 / keterbatasan.** Di syn-005, lanjutan tabel panjang di halaman 2 diletakkan Docling *setelah* heading `2. Catatan`, padahal posisinya di atas heading itu. Tabelnya juga terbelah dua (D-007).
+- [x] 4.8f **Disetujui pemilik, dikerjakan (D-012).** syn-005 (2 halaman) memicu peringatan ">30% blok terbuang", padahal yang terbuang hanya header/footer asli: 6 dari 14 blok. Perilaku ini sesuai SPEC §6.2, tetapi menjadi alarm palsu untuk dokumen pendek. Usulan: hitung hanya blok yang dibuang lewat heuristik zona, bukan blok yang sudah berlabel `page_header`/`page_footer`.
+- [ ] 4.8g **Dipindah ke Fase 5 / keterbatasan.** Nomor catatan kaki menempel pada kata (`daerah1.`, syn-004/syn-009). Docling tidak menandai superskrip. Dicatat untuk Fase 5 (renderer catatan kaki).
 
 ## Selesai bila
 
