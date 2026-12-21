@@ -5,8 +5,8 @@
 
 ## Tugas
 
-- [ ] 🧑 Buat repo GitHub `yann-gamedev/caecilia-scribe` dengan lisensi Apache 2.0 (GitHub otomatis membuat `LICENSE`).
-- [ ] 🧑 Pastikan `NOTICE`, `docs/PRD.md`, `docs/SPEC.md`, `docs/ROADMAP.md`, `AGENTS.md`, dan `docs/phases/` sudah ada di repo.
+- [x] 🧑 Buat repo GitHub `yann-gamedev/caecilia-scribe` dengan lisensi Apache 2.0 (GitHub otomatis membuat `LICENSE`).
+- [x] 🧑 Pastikan `NOTICE`, `docs/PRD.md`, `docs/SPEC.md`, `docs/ROADMAP.md`, `AGENTS.md`, dan `docs/phases/` sudah ada di repo.
 - [x] 0.1 Inisialisasi proyek `uv` dengan *src layout*: `src/caecilia_scribe/`.
 - [x] 0.2 Tulis `pyproject.toml`:
   - `name = "caecilia-scribe"`, `version = "0.1.0.dev0"`, `requires-python = ">=3.10"`

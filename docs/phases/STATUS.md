@@ -2,8 +2,8 @@
 
 | Fase | Status | Catatan |
 |---|---|---|
-| 0 — Scaffolding | 👀 Menunggu review pemilik | Branch `phase-0-scaffolding`; D-001, D-002 menunggu persetujuan |
-| 1 — IR & models | ⬜ Belum | |
+| 0 — Scaffolding | ✅ Selesai | Di-merge ke `main`; D-001, D-002 menunggu persetujuan |
+| 1 — IR & models | ⏳ Aktif | |
 | 2 — Data sintetis | ⬜ Belum | |
 | 3 — Docling backend | ⬜ Belum | |
 | 4 — Pascaproses | ⬜ Belum | |
@@ -16,5 +16,5 @@
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
-**Fase aktif:** 0
+**Fase aktif:** 1
 **Terakhir diperbarui:** 2026-12-21
