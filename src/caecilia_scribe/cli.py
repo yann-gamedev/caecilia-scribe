@@ -14,12 +14,25 @@
 
 Exit codes (SPEC §9.2): 0 all converted or skipped; 1 at least one PDF failed (in folder
 mode, or a single PDF rejected by `--strict`); 2 invalid input or options, or a single PDF
-that cannot be read; 3 internal error.
+that cannot be read; 3 internal error. Click's own usage errors (unknown option) also exit 2.
+
+User messages are Indonesian. Without `--verbose` the output of Docling and the libraries
+under it is hidden while a command runs (D-024): log records, Python warnings, and the
+Hugging Face / transformers progress bars (`Loading weights ...`). `--verbose` shows them,
+with tracebacks, full output paths and the time per PDF. Every switch is undone when the
+command ends.
 """
 
 from __future__ import annotations
 
+import logging
+import os
+import sys
+import time
 import traceback
+import warnings
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
@@ -32,6 +45,7 @@ from caecilia_scribe import __version__
 from caecilia_scribe.api import convert
 from caecilia_scribe.errors import InvalidInputError, ScribeError
 from caecilia_scribe.models import ConvertOptions, ConvertResult
+from caecilia_scribe.parsers import docling_info
 from caecilia_scribe.postprocess.pipeline import validate_rule_ids
 
 DEFAULT_BACKEND = "docling"
@@ -40,6 +54,11 @@ EXIT_OK = 0
 EXIT_PARTIAL = 1
 EXIT_INVALID = 2
 EXIT_INTERNAL = 3
+
+# Read by huggingface_hub (and so transformers) when it is imported: Docling imports both
+# lazily, on the first conversion, so setting it at the start of a command is early enough.
+PROGRESS_BARS_ENV = "HF_HUB_DISABLE_PROGRESS_BARS"
+VERBOSE_LOG_FORMAT = "%(name)s: %(message)s"
 
 MARKDOWN_SUFFIX = ".md"
 CHUNKS_SUFFIX = ".chunks.json"
@@ -97,6 +116,47 @@ def main(
     ),
 ) -> None:
     """Konversi PDF menjadi Markdown yang siap dibaca AI."""
+
+
+def _disable_loaded_progress_bars() -> None:
+    # If transformers was imported before this command (an embedding program, a second run),
+    # its progress-bar switch is already set; turn it off directly.
+    module = sys.modules.get("transformers.utils.logging")
+    if module is not None:
+        module.disable_progress_bar()
+
+
+@contextmanager
+def _output_mode(verbose: bool) -> Iterator[None]:
+    """Hide (or, with --verbose, show) library output while a command runs."""
+    disabled_before = logging.root.manager.disable
+    level_before = logging.root.level
+    env_before = os.environ.get(PROGRESS_BARS_ENV)
+    handler: logging.Handler | None = None
+    with warnings.catch_warnings():
+        if verbose:
+            handler = logging.StreamHandler()
+            handler.setFormatter(logging.Formatter(VERBOSE_LOG_FORMAT))
+            logging.root.addHandler(handler)
+            logging.root.setLevel(logging.INFO)
+            warnings.simplefilter("default")
+            logging.captureWarnings(True)
+        else:
+            logging.disable(logging.CRITICAL)
+            warnings.simplefilter("ignore")
+            if env_before is None:
+                os.environ[PROGRESS_BARS_ENV] = "1"
+            _disable_loaded_progress_bars()
+        try:
+            yield
+        finally:
+            logging.disable(disabled_before)
+            logging.root.setLevel(level_before)
+            logging.captureWarnings(False)
+            if handler is not None:
+                logging.root.removeHandler(handler)
+            if env_before is None:
+                os.environ.pop(PROGRESS_BARS_ENV, None)
 
 
 def _options_error(exc: ValidationError) -> str:
@@ -158,7 +218,9 @@ def _run(job: Job, opts: ConvertOptions, overwrite: bool, strict: bool, verbose:
     if not overwrite and all(p.exists() for p in job.outputs(opts.chunks)):
         typer.echo(f"Dilewati: {name} (output sudah ada; pakai --overwrite untuk menimpa)")
         return Outcome.SKIPPED
+    started = time.perf_counter()
     result = convert(job.pdf, opts)
+    seconds = time.perf_counter() - started
     for warning in result.warnings:
         _error(f"Peringatan: {warning}")
     if strict and result.warnings:
@@ -166,7 +228,8 @@ def _run(job: Job, opts: ConvertOptions, overwrite: bool, strict: bool, verbose:
         return Outcome.FAILED
     written = _save(result, job, opts, overwrite)
     targets = ", ".join(str(p) if verbose else p.name for p in written)
-    typer.echo(f"Berhasil: {name} -> {targets}")
+    timing = f" ({seconds:.1f} dtk)".replace(".", ",") if verbose else ""
+    typer.echo(f"Berhasil: {name} -> {targets}{timing}")
     return Outcome.CONVERTED
 
 
@@ -208,6 +271,29 @@ def convert_command(
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Tampilkan detail teknis."),
 ) -> None:
     """Konversi file PDF atau semua PDF di folder menjadi Markdown."""
+    with _output_mode(verbose):
+        _convert(
+            source, out, chunks, max_tokens, min_tokens, exclude_references, page_markers,
+            no_front_matter, recursive, overwrite, disable_rule, max_pages, strict, verbose,
+        )  # fmt: skip
+
+
+def _convert(
+    source: Path,
+    out: Path | None,
+    chunks: bool,
+    max_tokens: int,
+    min_tokens: int,
+    exclude_references: bool,
+    page_markers: bool,
+    no_front_matter: bool,
+    recursive: bool,
+    overwrite: bool,
+    disable_rule: list[str] | None,
+    max_pages: int,
+    strict: bool,
+    verbose: bool,
+) -> None:
     try:
         opts = ConvertOptions(
             chunks=chunks,
@@ -260,6 +346,13 @@ def convert_command(
 
 @app.command()
 def info() -> None:
-    """Tampilkan versi dan backend parser."""
+    """Tampilkan versi, backend parser, dan lokasi model Docling."""
     typer.echo(f"caecilia-scribe {__version__}")
     typer.echo(f"Backend: {DEFAULT_BACKEND}")
+    typer.echo(f"Docling: {docling_info.docling_version() or 'tidak terpasang'}")
+    folder = docling_info.model_dir()
+    if folder is None:
+        typer.echo("Lokasi model Docling: tidak diketahui")
+    else:
+        note = "" if folder.exists() else " (belum ada)"
+        typer.echo(f"Lokasi model Docling: {folder}{note}")

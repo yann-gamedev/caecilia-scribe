@@ -5,13 +5,21 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
+import re
+import subprocess
+import sys
+import warnings
+from importlib import metadata
 from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
 
+from caecilia_scribe import __version__
 from caecilia_scribe.cli import app
-from caecilia_scribe.errors import ParseError
+from caecilia_scribe.errors import EncryptedPdfError, ParseError
 from caecilia_scribe.models import ConvertOptions, Document
 from caecilia_scribe.parsers import base
 from tests.fakes import FakeBackend
@@ -319,3 +327,203 @@ def test_options_error_message_for_other_fields() -> None:
     with pytest.raises(ValidationError) as info:
         ConvertOptions(tokenizer="")
     assert _options_error(info.value) == "Opsi tidak valid: Nilai tokenizer tidak valid."
+
+
+# --- 7.5: exit codes ----------------------------------------------------------------
+
+
+class RefusingBackend(ScriptedBackend):
+    """`kunci*.pdf` is encrypted; `tebal*.pdf` has too many pages."""
+
+    def parse(self, path: Path, options: ConvertOptions) -> Document:
+        if path.name.startswith("kunci"):
+            raise EncryptedPdfError(f"PDF terenkripsi: {path.name}")
+        doc = super().parse(path, options)
+        if path.name.startswith("tebal"):
+            doc.page_count = 999
+        return doc
+
+
+@pytest.fixture
+def refusing(monkeypatch: pytest.MonkeyPatch) -> RefusingBackend:
+    fake = RefusingBackend()
+    monkeypatch.setattr(base, "_BACKENDS", {**base._BACKENDS, "docling": lambda: fake})
+    return fake
+
+
+@pytest.mark.parametrize(
+    ("name", "args", "code"),
+    [
+        ("jurnal.pdf", [], 0),
+        ("kunci.pdf", [], 2),  # encrypted
+        ("tebal.pdf", [], 2),  # over --max-pages
+        ("rusak.pdf", [], 2),  # unreadable
+        ("peringatan.pdf", [], 0),  # a warning alone is not a failure
+        ("peringatan.pdf", ["--strict"], 1),
+        ("jurnal.pdf", ["--tidak-ada-opsi"], 2),  # usage error
+    ],
+)
+def test_exit_codes_for_a_single_file(
+    refusing: RefusingBackend, tmp_path: Path, name: str, args: list[str], code: int
+) -> None:
+    result = invoke(make_pdf(tmp_path / name), *args)
+    assert result.exit_code == code, result.output
+
+
+def test_missing_folder_exits_with_2(refusing: RefusingBackend, tmp_path: Path) -> None:
+    result = invoke(tmp_path / "tidak-ada")
+    assert result.exit_code == 2
+    assert "tidak ditemukan" in result.output
+
+
+def test_folder_where_every_file_fails_exits_with_1(
+    refusing: RefusingBackend, tmp_path: Path
+) -> None:
+    make_pdf(tmp_path / "kunci.pdf")
+    make_pdf(tmp_path / "rusak.pdf")
+    result = invoke(tmp_path)
+    assert result.exit_code == 1
+    assert "0 berhasil, 0 dilewati, 2 gagal" in result.output
+
+
+def test_folder_with_only_skipped_files_exits_with_0(
+    refusing: RefusingBackend, tmp_path: Path
+) -> None:
+    make_pdf(tmp_path / "a.pdf")
+    (tmp_path / "a.md").write_text("lama\n", encoding="utf-8")
+    assert invoke(tmp_path).exit_code == 0
+
+
+# --- 7.6: quiet by default, technical details with --verbose -------------------------
+
+
+class NoisyBackend(ScriptedBackend):
+    """Talks the way Docling and its libraries do: logging, warnings, env-driven bars."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.progress_env: list[str | None] = []
+
+    def parse(self, path: Path, options: ConvertOptions) -> Document:
+        self.progress_env.append(os.environ.get("HF_HUB_DISABLE_PROGRESS_BARS"))
+        logging.getLogger("docling.pipeline").warning("detail teknis dari docling")
+        warnings.warn("field ini usang", DeprecationWarning, stacklevel=1)
+        return super().parse(path, options)
+
+
+@pytest.fixture
+def noisy(monkeypatch: pytest.MonkeyPatch) -> NoisyBackend:
+    monkeypatch.delenv("HF_HUB_DISABLE_PROGRESS_BARS", raising=False)
+    fake = NoisyBackend()
+    monkeypatch.setattr(base, "_BACKENDS", {**base._BACKENDS, "docling": lambda: fake})
+    return fake
+
+
+def test_library_output_is_hidden_by_default(noisy: NoisyBackend, tmp_path: Path) -> None:
+    result = invoke(make_pdf(tmp_path / "jurnal.pdf"))
+    assert result.exit_code == 0
+    assert "detail teknis" not in result.output
+    assert "usang" not in result.output
+    assert noisy.progress_env == ["1"]
+    assert result.output.strip() == "Berhasil: jurnal.pdf -> jurnal.md"
+
+
+def test_verbose_shows_library_output_and_timings(noisy: NoisyBackend, tmp_path: Path) -> None:
+    result = invoke(make_pdf(tmp_path / "jurnal.pdf"), "--verbose")
+    assert result.exit_code == 0
+    assert "docling.pipeline: detail teknis dari docling" in result.output
+    assert "usang" in result.output
+    assert noisy.progress_env == [None]
+    assert re.search(r"Berhasil: jurnal\.pdf -> .*jurnal\.md \(\d+,\d dtk\)", result.output)
+
+
+def test_quiet_mode_is_undone_after_the_command(noisy: NoisyBackend, tmp_path: Path) -> None:
+    disabled_before = logging.root.manager.disable
+    handlers_before = list(logging.root.handlers)
+    filters_before = list(warnings.filters)
+    invoke(make_pdf(tmp_path / "a.pdf"))
+    invoke(make_pdf(tmp_path / "b.pdf"), "-v")
+    assert logging.root.manager.disable == disabled_before
+    assert logging.root.handlers == handlers_before
+    assert warnings.filters == filters_before
+    assert "HF_HUB_DISABLE_PROGRESS_BARS" not in os.environ
+
+
+def test_user_set_progress_env_is_respected(
+    noisy: NoisyBackend, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HF_HUB_DISABLE_PROGRESS_BARS", "0")
+    invoke(make_pdf(tmp_path / "a.pdf"))
+    assert noisy.progress_env == ["0"]
+
+
+# --- 7.7: info ----------------------------------------------------------------------
+
+
+def test_info_shows_versions_backend_and_model_folder(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("DOCLING_ARTIFACTS_PATH", str(tmp_path / "model"))
+    result = runner.invoke(app, ["info"])
+    assert result.exit_code == 0
+    lines = result.output.splitlines()
+    assert lines[0] == f"caecilia-scribe {__version__}"
+    assert "Backend: docling" in lines
+    assert f"Docling: {metadata.version('docling')}" in lines
+    assert f"Lokasi model Docling: {tmp_path / 'model'} (belum ada)" in lines
+
+
+def test_info_does_not_import_docling() -> None:
+    # A fresh interpreter: Docling is slow to import and `info` must stay fast.
+    code = (
+        "import sys; from typer.testing import CliRunner; from caecilia_scribe.cli import app; "
+        "r = CliRunner().invoke(app, ['info']); assert r.exit_code == 0, r.output; "
+        "print(any(m == 'docling' or m.startswith('docling.') for m in sys.modules))"
+    )
+    done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert done.stdout.strip() == "False"
+
+
+def test_info_falls_back_to_the_hugging_face_cache(monkeypatch: pytest.MonkeyPatch) -> None:
+    from huggingface_hub import constants
+
+    monkeypatch.delenv("DOCLING_ARTIFACTS_PATH", raising=False)
+    result = runner.invoke(app, ["info"])
+    assert f"Lokasi model Docling: {Path(constants.HF_HUB_CACHE)}" in result.output
+
+
+def test_version_flag() -> None:
+    result = runner.invoke(app, ["--version"])
+    assert result.exit_code == 0
+    assert result.output == f"caecilia-scribe {__version__}\n"
+
+
+def test_info_without_docling_or_hugging_face(monkeypatch: pytest.MonkeyPatch) -> None:
+    from caecilia_scribe.parsers import docling_info
+
+    def missing(name: str) -> str:
+        raise metadata.PackageNotFoundError(name)
+
+    monkeypatch.setattr(docling_info.metadata, "version", missing)
+    monkeypatch.delenv("DOCLING_ARTIFACTS_PATH", raising=False)
+    monkeypatch.setitem(sys.modules, "huggingface_hub", None)  # import fails
+    result = runner.invoke(app, ["info"])
+    assert "Docling: tidak terpasang" in result.output
+    assert "Lokasi model Docling: tidak diketahui" in result.output
+
+
+def test_progress_bars_of_an_already_imported_transformers_are_switched_off(
+    noisy: NoisyBackend, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[str] = []
+
+    class FakeTransformersLogging:
+        @staticmethod
+        def disable_progress_bar() -> None:
+            calls.append("off")
+
+    monkeypatch.setitem(sys.modules, "transformers.utils.logging", FakeTransformersLogging)
+    invoke(make_pdf(tmp_path / "a.pdf"))
+    assert calls == ["off"]
+    invoke(make_pdf(tmp_path / "b.pdf"), "-v")
+    assert calls == ["off"]  # verbose leaves them on
