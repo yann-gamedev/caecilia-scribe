@@ -15,7 +15,7 @@
 - [ ] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
 - [ ] 🧑 8.6 Konversi PDF nyata dengan Gemini, ChatGPT, dan Claude memakai **prompt yang sama** (tulis prompt-nya di `bench/PROMPT.md`), lalu simpan hasilnya di `bench/results/<sistem>/`.
 - [x] 8.7 `bench/diff_helper.py`: tampilkan bagian yang berbeda di antara ketiga output AI, untuk membantu koreksi manual.
-  - Catatan: detail di D-029. Draf prompt untuk 8.6 sudah ada di `bench/PROMPT.md` (menunggu persetujuan).
+  - Catatan: detail di D-029. Prompt untuk 8.6 ada di `bench/PROMPT.md` (disetujui).
 - [ ] 🧑 8.8 Koreksi manual bagian yang berbeda ke PDF asli, lalu simpan sebagai `bench/gt/real-<id>.md`.
 - [ ] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
 - [ ] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
@@ -23,5 +23,5 @@
 ## Selesai bila
 
 - [ ] Benchmark berjalan pada ≥ 10 dokumen sintetis + ≥ 10 dokumen nyata yang sudah dikoreksi
-- [ ] Rata-rata `text_sim`, `heading_f1`, dan `noise_rate` Scribe lebih baik dari `docling_raw`
+- [ ] Rata-rata `text_sim` dan `heading_f1` Scribe lebih baik dari `docling_raw`, dan `noise_rate` Scribe tidak lebih buruk (≤) (D-030)
 - [ ] Tidak ada PDF nyata atau ground truth nyata yang ter-commit (cek `git status` dan `.gitignore`)

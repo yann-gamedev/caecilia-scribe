@@ -381,9 +381,9 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - header, footer, dan nomor halaman dibuang, dan kata yang dipenggal disambung;
     - ada tabel "Catatan run" untuk mencatat model dan tanggal;
     - ada contoh front matter `header:`/`footer:` untuk GT nyata.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
 
 ## D-030 — Kriteria `noise_rate` di "Selesai bila" Fase 8 (2026-12-21)
 - Konteks: kriteria selesai Fase 8 meminta rata-rata `noise_rate` Scribe **lebih baik** dari `docling_raw`. Pada 10 dokumen sintetis keduanya 0,000, karena ekspor bawaan Docling juga membuang header dan footer halaman. Bila hasil di data nyata juga seri, kriteria "lebih baik" tidak bisa dipenuhi walaupun Scribe tidak lebih buruk.
-- Usulan: untuk `noise_rate`, kriteria dianggap terpenuhi bila Scribe **tidak lebih buruk** dari `docling_raw` (≤). `text_sim` dan `heading_f1` tetap harus lebih baik.
-- Disetujui: menunggu
+- Keputusan: untuk `noise_rate`, kriteria dianggap terpenuhi bila Scribe **tidak lebih buruk** dari `docling_raw` (≤). `text_sim` dan `heading_f1` tetap harus lebih baik.
+- Disetujui: pemilik (2026-12-21)

@@ -1,6 +1,6 @@
 # Prompt konversi PDF untuk sistem AI eksternal
 
-Status: **draf**, menunggu persetujuan pemilik (D-029). Tugas 8.6, SPEC §10.3.
+Status: **disetujui** pemilik (D-029). Tugas 8.6, SPEC §10.3.
 
 Prompt ini dipakai **apa adanya dan sama persis** untuk Gemini, ChatGPT, dan Claude. Ketiga
 hasilnya dibandingkan dengan `bench/diff_helper.py` (tugas 8.7), lalu dikoreksi manual menjadi
