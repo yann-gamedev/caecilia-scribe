@@ -27,7 +27,7 @@ dependencies = [
 [project.optional-dependencies]
 mcp = ["mcp"]
 bench = ["rapidfuzz", "pyyaml"]
-dev = ["pytest", "pytest-cov", "ruff"]
+dev = ["markdown-it-py", "pytest", "pytest-cov", "ruff"]
 
 [project.urls]
 Repository = "https://github.com/yann-gamedev/caecilia-scribe"

@@ -117,3 +117,18 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **§6.2 peringatan (4.8f):** ambang ">30% blok terbuang" hanya menghitung blok yang dibuang lewat heuristik zona. Blok yang sudah berlabel `page_header`/`page_footer`/`page_number` dari parser tetap dibuang, tetapi tidak dihitung. Tanpa ini, dokumen pendek dengan header/footer asli memicu alarm palsu.
 - Hasil: heading F1 di kesepuluh PDF sintetis naik dari 0,67–0,95 menjadi 1,00, dan peringatan palsu di syn-005 hilang.
 - Disetujui: pemilik (2026-12-21)
+
+## D-013 — Keputusan Fase 5: tabel panjang, catatan kaki, header tabel, `markdown-it-py` (2026-12-21)
+- Konteks: SPEC §7 tidak menjawab empat hal berikut. Dua di antaranya berasal dari temuan 4.8e dan 4.8g. Pemilik memilih opsi yang direkomendasikan untuk keempatnya.
+- Keputusan:
+  - **Aturan ke-6 `table_merge`:** aturan pascaproses baru yang berjalan setelah `headers_footers` dan bisa dimatikan lewat `disabled_rules`. Ini menambah SPEC §6, yang menyebut lima aturan. Tabel B disatukan ke tabel A bila semua syarat ini terpenuhi:
+    - B ada di halaman tepat setelah halaman terakhir A dan menjadi blok isi teratas di halamannya;
+    - A menjadi blok isi terbawah di halamannya;
+    - jumlah kolom A dan B sama;
+    - B tidak punya caption sendiri.
+
+    Baris pertama B dibuang bila sama dengan baris header A (header yang diulang). Blok B dihapus dari posisinya, sehingga urutan baca syn-005 ikut benar. Hasil gabungannya mendapat `page_end` dan `meta.merged_from`.
+  - **Catatan kaki:** ditulis sebagai footnote GFM (`[^1]: teks`) di bawah `## Catatan Kaki`. Nomornya diambil dari angka di awal teks catatan kaki. Di teks isi pada halaman yang sama, kemunculan pertama nomor itu yang menempel pada huruf (`daerah1.`) diganti `daerah[^1].`. Bila tidak ketemu, teks isi dibiarkan.
+  - **Header tabel bertingkat:** semua baris header di bagian atas tabel diratakan menjadi satu baris header GFM. Teks yang bertumpuk digabung per kolom (`Tahun 2025 Negeri`), dan tabel ditandai `meta.complex = true`.
+  - **`markdown-it-py` 4.4.0 (MIT):** ditambahkan ke extra `dev` saja, untuk test yang mem-parse ulang Markdown hasil konversi. Paket ini sudah terpasang sebagai dependency tak langsung Docling.
+- Disetujui: pemilik (2026-12-21)

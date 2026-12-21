@@ -170,6 +170,7 @@ bench = [
     { name = "rapidfuzz", version = "4.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
 dev = [
+    { name = "markdown-it-py" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
@@ -182,6 +183,7 @@ mcp = [
 [package.metadata]
 requires-dist = [
     { name = "docling", specifier = "==2.159.1" },
+    { name = "markdown-it-py", marker = "extra == 'dev'" },
     { name = "mcp", marker = "extra == 'mcp'" },
     { name = "pydantic", specifier = ">=2" },
     { name = "pytest", marker = "extra == 'dev'" },
