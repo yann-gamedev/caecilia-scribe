@@ -1,0 +1,243 @@
+{
+  "source_name": "paragraph_merge.pdf",
+  "source_sha256": "d8e7f17c8dae41b2ed638e01c6d211ee28eb95063931dc416d73d7ffb1cc2343",
+  "page_count": 3,
+  "title": null,
+  "blocks": [
+    {
+      "id": "b0001",
+      "type": "heading",
+      "text": "1. PENDAHULUAN",
+      "page": 1,
+      "level": 2,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0002",
+      "type": "paragraph",
+      "text": "Berbagai penelitian menunjukkan bahwa kebiasaan membaca berhubungan erat dengan kualitas tulisan yang dihasilkan oleh",
+      "page": 1,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0003",
+      "type": "page_footer",
+      "text": "Halaman 1",
+      "page": 1,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0004",
+      "type": "page_header",
+      "text": "Jurnal Pendidikan Bahasa Nusantara",
+      "page": 2,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0005",
+      "type": "paragraph",
+      "text": "anak-anak pada usia sekolah dasar.",
+      "page": 2,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0006",
+      "type": "paragraph",
+      "text": "Kondisi ini mendorong perlunya program membaca.",
+      "page": 2,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.6,
+        "x1": 0.48,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0007",
+      "type": "paragraph",
+      "text": "program tersebut dirancang bersama guru.",
+      "page": 2,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.1,
+        "x1": 0.94,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0008",
+      "type": "paragraph",
+      "text": "Data dikumpulkan melalui tes menulis dan",
+      "page": 2,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0009",
+      "type": "heading",
+      "text": "2. METODE",
+      "page": 3,
+      "level": 2,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0010",
+      "type": "paragraph",
+      "text": "observasi kelas selama delapan minggu.",
+      "page": 3,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0011",
+      "type": "paragraph",
+      "text": "Rincian skor setiap kelompok disajikan pada tabel berikut, yaitu",
+      "page": 3,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.6,
+        "x1": 0.48,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0012",
+      "type": "table",
+      "text": "",
+      "page": 3,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.1,
+        "x1": 0.94,
+        "y1": 0.4
+      },
+      "table": {
+        "n_rows": 2,
+        "n_cols": 2,
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "text": "Kelompok",
+            "is_header": true
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "text": "Skor",
+            "is_header": true
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "text": "Eksperimen"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "text": "13,1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b0013",
+      "type": "paragraph",
+      "text": "skor rata-rata yang telah dibulatkan.",
+      "page": 3,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.1,
+        "x1": 0.94,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0014",
+      "type": "paragraph",
+      "text": "Program dilaksanakan secara berkesi-",
+      "page": 3,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.6,
+        "x1": 0.48,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0015",
+      "type": "paragraph",
+      "text": "nambungan di kedua sekolah.",
+      "page": 3,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.1,
+        "x1": 0.94,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0016",
+      "type": "paragraph",
+      "text": "Hasil pengamatan dicatat oleh dua pengamat",
+      "page": 3,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.42,
+        "x1": 0.94,
+        "y1": 0.5
+      }
+    },
+    {
+      "id": "b0017",
+      "type": "paragraph",
+      "text": "Pengamat kemudian membandingkan catatan mereka.",
+      "page": 3,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.51,
+        "x1": 0.94,
+        "y1": 0.58
+      }
+    }
+  ],
+  "warnings": []
+}

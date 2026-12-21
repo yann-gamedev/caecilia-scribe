@@ -1,0 +1,585 @@
+{
+  "source_name": "headers_footers.pdf",
+  "source_sha256": "536af1aaf79a9ed9ca0733ac64fe9e446122b8d0780ade39329aa6bfa5be8fc8",
+  "page_count": 12,
+  "title": null,
+  "blocks": [
+    {
+      "id": "b0001",
+      "type": "page_header",
+      "text": "ISSN 2774-1234 (Online)",
+      "page": 1,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0002",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 1",
+      "page": 1,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0003",
+      "type": "paragraph",
+      "text": "Isi halaman 1: paragraf pertama tentang data penelitian.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0004",
+      "type": "paragraph",
+      "text": "Isi halaman 1: paragraf kedua yang membahas temuan.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0005",
+      "type": "paragraph",
+      "text": "Halaman 1",
+      "page": 1,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0006",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 2",
+      "page": 2,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0007",
+      "type": "paragraph",
+      "text": "Isi halaman 2: paragraf pertama tentang data penelitian.",
+      "page": 2,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0008",
+      "type": "paragraph",
+      "text": "Isi halaman 2: paragraf kedua yang membahas temuan.",
+      "page": 2,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0009",
+      "type": "paragraph",
+      "text": "Halaman 2",
+      "page": 2,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0010",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 3",
+      "page": 3,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0011",
+      "type": "paragraph",
+      "text": "Isi halaman 3: paragraf pertama tentang data penelitian.",
+      "page": 3,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0012",
+      "type": "paragraph",
+      "text": "Isi halaman 3: paragraf kedua yang membahas temuan.",
+      "page": 3,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0013",
+      "type": "paragraph",
+      "text": "- 3 -",
+      "page": 3,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0014",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 4",
+      "page": 4,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0015",
+      "type": "paragraph",
+      "text": "Isi halaman 4: paragraf pertama tentang data penelitian.",
+      "page": 4,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0016",
+      "type": "paragraph",
+      "text": "Isi halaman 4: paragraf kedua yang membahas temuan.",
+      "page": 4,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0017",
+      "type": "paragraph",
+      "text": "Halaman 4",
+      "page": 4,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0018",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 5",
+      "page": 5,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0019",
+      "type": "paragraph",
+      "text": "Isi halaman 5: paragraf pertama tentang data penelitian.",
+      "page": 5,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0020",
+      "type": "paragraph",
+      "text": "Isi halaman 5: paragraf kedua yang membahas temuan.",
+      "page": 5,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0021",
+      "type": "page_number",
+      "text": "5",
+      "page": 5,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0022",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 6",
+      "page": 6,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0023",
+      "type": "paragraph",
+      "text": "Isi halaman 6: paragraf pertama tentang data penelitian.",
+      "page": 6,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0024",
+      "type": "paragraph",
+      "text": "Isi halaman 6: paragraf kedua yang membahas temuan.",
+      "page": 6,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0025",
+      "type": "paragraph",
+      "text": "- 6 -",
+      "page": 6,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0026",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 7",
+      "page": 7,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0027",
+      "type": "paragraph",
+      "text": "Isi halaman 7: paragraf pertama tentang data penelitian.",
+      "page": 7,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0028",
+      "type": "paragraph",
+      "text": "Isi halaman 7: paragraf kedua yang membahas temuan.",
+      "page": 7,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0029",
+      "type": "paragraph",
+      "text": "Halaman 7",
+      "page": 7,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0030",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 8",
+      "page": 8,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0031",
+      "type": "paragraph",
+      "text": "Isi halaman 8: paragraf pertama tentang data penelitian.",
+      "page": 8,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0032",
+      "type": "paragraph",
+      "text": "Isi halaman 8: paragraf kedua yang membahas temuan.",
+      "page": 8,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0033",
+      "type": "paragraph",
+      "text": "Halaman 8",
+      "page": 8,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0034",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 9",
+      "page": 9,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0035",
+      "type": "paragraph",
+      "text": "Isi halaman 9: paragraf pertama tentang data penelitian.",
+      "page": 9,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0036",
+      "type": "paragraph",
+      "text": "Isi halaman 9: paragraf kedua yang membahas temuan.",
+      "page": 9,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0037",
+      "type": "paragraph",
+      "text": "- 9 -",
+      "page": 9,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0038",
+      "type": "paragraph",
+      "text": "Jurnal Linguistik Terapan Indonesia | Vol. 4 No. 1 | 10",
+      "page": 10,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.05
+      }
+    },
+    {
+      "id": "b0039",
+      "type": "paragraph",
+      "text": "Isi halaman 10: paragraf pertama tentang data penelitian.",
+      "page": 10,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0040",
+      "type": "paragraph",
+      "text": "Isi halaman 10: paragraf kedua yang membahas temuan.",
+      "page": 10,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0041",
+      "type": "paragraph",
+      "text": "Halaman 10",
+      "page": 10,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0042",
+      "type": "paragraph",
+      "text": "Bagian ini melanjutkan pembahasan tentang variasi dialek.",
+      "page": 11,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.02,
+        "x1": 0.92,
+        "y1": 0.07
+      }
+    },
+    {
+      "id": "b0043",
+      "type": "paragraph",
+      "text": "Isi halaman 11: paragraf pertama tentang data penelitian.",
+      "page": 11,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0044",
+      "type": "paragraph",
+      "text": "Isi halaman 11: paragraf kedua yang membahas temuan.",
+      "page": 11,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0045",
+      "type": "paragraph",
+      "text": "Halaman 11",
+      "page": 11,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    },
+    {
+      "id": "b0046",
+      "type": "paragraph",
+      "text": "Isi halaman 12: paragraf pertama tentang data penelitian.",
+      "page": 12,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0047",
+      "type": "paragraph",
+      "text": "Isi halaman 12: paragraf kedua yang membahas temuan.",
+      "page": 12,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0048",
+      "type": "page_footer",
+      "text": "© 2026 Penulis. Diterbitkan dengan lisensi CC BY 4.0.",
+      "page": 12,
+      "bbox": {
+        "x0": 0.4,
+        "y0": 0.95,
+        "x1": 0.6,
+        "y1": 0.97
+      }
+    }
+  ],
+  "warnings": []
+}

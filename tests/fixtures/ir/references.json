@@ -1,0 +1,284 @@
+{
+  "source_name": "references.pdf",
+  "source_sha256": "07a0b0962107485c3c1375cffa0f2ed9254efe640801713a6c4a358af3d8aa00",
+  "page_count": 4,
+  "title": "Pengaruh Membaca Buku Cerita terhadap Kemampuan Menulis Siswa",
+  "blocks": [
+    {
+      "id": "b0001",
+      "type": "title",
+      "text": "Pengaruh Membaca Buku Cerita terhadap Kemampuan Menulis Siswa",
+      "page": 1
+    },
+    {
+      "id": "b0002",
+      "type": "paragraph",
+      "text": "Rina Kartikasari, Bagus Wicaksono",
+      "page": 1
+    },
+    {
+      "id": "b0003",
+      "type": "paragraph",
+      "text": "Program Studi Pendidikan Guru Sekolah Dasar, Universitas Nusantara Raya",
+      "page": 1
+    },
+    {
+      "id": "b0004",
+      "type": "heading",
+      "text": "ABSTRAK",
+      "page": 1,
+      "level": 2
+    },
+    {
+      "id": "b0005",
+      "type": "paragraph",
+      "text": "Penelitian ini bertujuan untuk mengetahui pengaruh membaca buku cerita terhadap kemampuan menulis karangan narasi siswa kelas IV.",
+      "page": 1
+    },
+    {
+      "id": "b0006",
+      "type": "heading",
+      "text": "1. PENDAHULUAN",
+      "page": 1,
+      "level": 2
+    },
+    {
+      "id": "b0007",
+      "type": "paragraph",
+      "text": "Kemampuan menulis merupakan keterampilan berbahasa yang sulit dikuasai.",
+      "page": 1
+    },
+    {
+      "id": "b0008",
+      "type": "paragraph",
+      "text": "Kegiatan membaca di sekolah masih dilaksanakan secara sporadis.",
+      "page": 1
+    },
+    {
+      "id": "b0009",
+      "type": "heading",
+      "text": "2. METODE",
+      "page": 2,
+      "level": 2
+    },
+    {
+      "id": "b0010",
+      "type": "heading",
+      "text": "2.1 Partisipan",
+      "page": 2,
+      "level": 3
+    },
+    {
+      "id": "b0011",
+      "type": "paragraph",
+      "text": "Partisipan terdiri atas 64 siswa kelas IV.",
+      "page": 2
+    },
+    {
+      "id": "b0012",
+      "type": "heading",
+      "text": "2.2 Instrumen",
+      "page": 2,
+      "level": 3
+    },
+    {
+      "id": "b0013",
+      "type": "table",
+      "text": "",
+      "page": 2,
+      "table": {
+        "n_rows": 3,
+        "n_cols": 3,
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "text": "Aspek",
+            "is_header": true
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "text": "Skor Minimum",
+            "is_header": true
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "text": "Skor Maksimum",
+            "is_header": true
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "text": "Isi"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "text": "1"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "text": "4"
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "text": "Organisasi"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "text": "1"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "text": "4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b0014",
+      "type": "caption",
+      "text": "Tabel 1. Aspek penilaian karangan narasi",
+      "page": 2
+    },
+    {
+      "id": "b0015",
+      "type": "heading",
+      "text": "3. HASIL DAN PEMBAHASAN",
+      "page": 2,
+      "level": 2
+    },
+    {
+      "id": "b0016",
+      "type": "paragraph",
+      "text": "Kelompok eksperimen memperoleh skor yang lebih tinggi.",
+      "page": 2
+    },
+    {
+      "id": "b0017",
+      "type": "figure",
+      "text": "",
+      "page": 3
+    },
+    {
+      "id": "b0018",
+      "type": "caption",
+      "text": "Gambar 1. Perbandingan skor pretes dan postes",
+      "page": 3
+    },
+    {
+      "id": "b0019",
+      "type": "paragraph",
+      "text": "Peningkatan terbesar terjadi pada aspek isi dan kosakata.",
+      "page": 3
+    },
+    {
+      "id": "b0020",
+      "type": "heading",
+      "text": "4. KESIMPULAN",
+      "page": 3,
+      "level": 2
+    },
+    {
+      "id": "b0021",
+      "type": "paragraph",
+      "text": "Program membaca terjadwal berpengaruh positif terhadap kemampuan menulis.",
+      "page": 3
+    },
+    {
+      "id": "b0022",
+      "type": "heading",
+      "text": "UCAPAN TERIMA KASIH",
+      "page": 3,
+      "level": 2
+    },
+    {
+      "id": "b0023",
+      "type": "paragraph",
+      "text": "Penulis berterima kasih kepada para guru dan siswa yang terlibat.",
+      "page": 3
+    },
+    {
+      "id": "b0024",
+      "type": "heading",
+      "text": "DAFTAR PUSTAKA",
+      "page": 4,
+      "level": 2
+    },
+    {
+      "id": "b0025",
+      "type": "paragraph",
+      "text": "Anggraini, D. (2023). Literasi membaca dan kemampuan menulis. Jurnal Ilmu Pendidikan Dasar, 5(1), 12–24.",
+      "page": 4
+    },
+    {
+      "id": "b0026",
+      "type": "paragraph",
+      "text": "Budiman, A. (2024). Pembelajaran berbasis proyek. Penerbit Cendekia.",
+      "page": 4
+    },
+    {
+      "id": "b0027",
+      "type": "paragraph",
+      "text": "Hartono, S., & Lestari, M. (2024). Program membaca terjadwal. Jurnal Literasi Nusantara, 3(2), 45–58.",
+      "page": 4
+    },
+    {
+      "id": "b0028",
+      "type": "paragraph",
+      "text": "Kusuma, W. (2025). Asesmen menulis di sekolah dasar. Jurnal Evaluasi Pendidikan, 9(1), 1–15.",
+      "page": 4
+    },
+    {
+      "id": "b0029",
+      "type": "paragraph",
+      "text": "Putri, A. N. (2022). Menceritakan kembali sebagai strategi menulis. Jurnal Bahasa dan Sastra Indonesia, 11(2), 101–113.",
+      "page": 4
+    },
+    {
+      "id": "b0030",
+      "type": "paragraph",
+      "text": "Suryadi, T. (2025). Rubrik penilaian karangan narasi. Penerbit Cendekia.",
+      "page": 4
+    },
+    {
+      "id": "b0031",
+      "type": "paragraph",
+      "text": "Wibowo, S. (2025). Kebiasaan membaca siswa perkotaan. Jurnal Sosiologi Pendidikan, 4(2), 60–72.",
+      "page": 4
+    },
+    {
+      "id": "b0032",
+      "type": "paragraph",
+      "text": "Yuliani, R. (2023). Literasi keluarga dan prestasi belajar. Jurnal Pendidikan Anak, 7(1), 20–31.",
+      "page": 4
+    },
+    {
+      "id": "b0033",
+      "type": "heading",
+      "text": "LAMPIRAN",
+      "page": 4,
+      "level": 2
+    },
+    {
+      "id": "b0034",
+      "type": "heading",
+      "text": "Lampiran A. Rubrik Penilaian",
+      "page": 4,
+      "level": 3
+    },
+    {
+      "id": "b0035",
+      "type": "paragraph",
+      "text": "Rubrik penilaian terdiri atas empat aspek dengan skor 1 sampai 4.",
+      "page": 4
+    }
+  ],
+  "warnings": []
+}

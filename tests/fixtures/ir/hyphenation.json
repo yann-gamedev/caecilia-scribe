@@ -1,0 +1,129 @@
+{
+  "source_name": "hyphenation.pdf",
+  "source_sha256": "7f6a65ecd13ba997b71dd7d4cc509d1c4dfa4f06e82df85bb80692519b986ca1",
+  "page_count": 2,
+  "title": null,
+  "blocks": [
+    {
+      "id": "b0001",
+      "type": "paragraph",
+      "text": "Penelitian ini membahas buku-\nbuku pelajaran dan pengem-\nbangan kurikulum.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0002",
+      "type": "paragraph",
+      "text": "Pendidikan non-\nformal dan masa pra-\nsejarah tetap memakai tanda hubung.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0003",
+      "type": "paragraph",
+      "text": "Siswa membaca buku-\nbukunya setiap hari, sementara sayur-\nmayur dijual di pasar.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0004",
+      "type": "paragraph",
+      "text": "Anak-\nanak bermain di halaman sekolah.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0005",
+      "type": "paragraph",
+      "text": "Layanan e-\nmail dan uji-\nt digunakan dalam penelitian.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0006",
+      "type": "paragraph",
+      "text": "Faktor lingkungan ikut me-\nmengaruhi hasil belajar siswa.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0007",
+      "type": "paragraph",
+      "text": "Data dianalisis secara berkesi-",
+      "page": 1,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.6,
+        "x1": 0.48,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0008",
+      "type": "paragraph",
+      "text": "nambungan oleh tim peneliti.",
+      "page": 1,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.1,
+        "x1": 0.94,
+        "y1": 0.4
+      }
+    },
+    {
+      "id": "b0009",
+      "type": "paragraph",
+      "text": "Mereka mengunjungi rumah-",
+      "page": 1,
+      "bbox": {
+        "x0": 0.52,
+        "y0": 0.6,
+        "x1": 0.94,
+        "y1": 0.91
+      }
+    },
+    {
+      "id": "b0010",
+      "type": "paragraph",
+      "text": "rumah warga di desa.",
+      "page": 2,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.1,
+        "x1": 0.48,
+        "y1": 0.4
+      }
+    }
+  ],
+  "warnings": []
+}

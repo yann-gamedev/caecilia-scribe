@@ -1,0 +1,198 @@
+{
+  "source_name": "headings.pdf",
+  "source_sha256": "d591995b0c3f275ea1c14a2a89ff6d26e6bec947c53e9331290b492eaa1c0886",
+  "page_count": 4,
+  "title": "Analisis Wacana Berita Daring",
+  "blocks": [
+    {
+      "id": "b0001",
+      "type": "title",
+      "text": "Analisis Wacana Berita Daring",
+      "page": 1
+    },
+    {
+      "id": "b0002",
+      "type": "paragraph",
+      "text": "Sari Dewanti, Universitas Pesisir",
+      "page": 1
+    },
+    {
+      "id": "b0003",
+      "type": "heading",
+      "text": "ABSTRAK",
+      "page": 1,
+      "level": 1
+    },
+    {
+      "id": "b0004",
+      "type": "paragraph",
+      "text": "Penelitian ini menganalisis wacana berita daring.",
+      "page": 1
+    },
+    {
+      "id": "b0005",
+      "type": "heading",
+      "text": "ABSTRACT",
+      "page": 1,
+      "level": 1
+    },
+    {
+      "id": "b0006",
+      "type": "paragraph",
+      "text": "This study analyzes online news discourse.",
+      "page": 1
+    },
+    {
+      "id": "b0007",
+      "type": "heading",
+      "text": "1. PENDAHULUAN",
+      "page": 1,
+      "level": 1
+    },
+    {
+      "id": "b0008",
+      "type": "paragraph",
+      "text": "Berita daring tumbuh pesat.",
+      "page": 1
+    },
+    {
+      "id": "b0009",
+      "type": "heading",
+      "text": "2. TINJAUAN PUSTAKA",
+      "page": 1,
+      "level": 1
+    },
+    {
+      "id": "b0010",
+      "type": "heading",
+      "text": "2.1 Kerangka Teori",
+      "page": 1,
+      "level": 1
+    },
+    {
+      "id": "b0011",
+      "type": "heading",
+      "text": "2.1.1 Analisis Wacana Kritis",
+      "page": 2,
+      "level": 1
+    },
+    {
+      "id": "b0012",
+      "type": "paragraph",
+      "text": "Analisis wacana kritis memandang bahasa sebagai praktik sosial.",
+      "page": 2
+    },
+    {
+      "id": "b0013",
+      "type": "heading",
+      "text": "Subbagian Tanpa Nomor",
+      "page": 2,
+      "level": 6
+    },
+    {
+      "id": "b0014",
+      "type": "paragraph",
+      "text": "Heading ini tidak bernomor dan levelnya melompat.",
+      "page": 2
+    },
+    {
+      "id": "b0015",
+      "type": "title",
+      "text": "Judul Kedua yang Salah Terdeteksi",
+      "page": 2
+    },
+    {
+      "id": "b0016",
+      "type": "heading",
+      "text": "3 METODE PENELITIAN",
+      "page": 2,
+      "level": 1
+    },
+    {
+      "id": "b0017",
+      "type": "heading",
+      "text": "3.1. Data",
+      "page": 2,
+      "level": 1
+    },
+    {
+      "id": "b0018",
+      "type": "paragraph",
+      "text": "Data berupa 120 artikel berita.",
+      "page": 2
+    },
+    {
+      "id": "b0019",
+      "type": "heading",
+      "text": "II. LANDASAN ANALISIS",
+      "page": 3,
+      "level": 1
+    },
+    {
+      "id": "b0020",
+      "type": "heading",
+      "text": "A. Sumber Data",
+      "page": 3,
+      "level": 1
+    },
+    {
+      "id": "b0021",
+      "type": "paragraph",
+      "text": "Sumber data adalah portal berita nasional.",
+      "page": 3
+    },
+    {
+      "id": "b0022",
+      "type": "heading",
+      "text": "B. Teknik Analisis",
+      "page": 3,
+      "level": 1
+    },
+    {
+      "id": "b0023",
+      "type": "paragraph",
+      "text": "Analisis dilakukan secara tematik.",
+      "page": 3
+    },
+    {
+      "id": "b0024",
+      "type": "heading",
+      "text": "HASIL DAN PEMBAHASAN",
+      "page": 3,
+      "level": 1
+    },
+    {
+      "id": "b0025",
+      "type": "paragraph",
+      "text": "Ditemukan tiga pola pembingkaian.",
+      "page": 3
+    },
+    {
+      "id": "b0026",
+      "type": "heading",
+      "text": "Kesimpulan dan Saran",
+      "page": 4,
+      "level": 1
+    },
+    {
+      "id": "b0027",
+      "type": "paragraph",
+      "text": "Pembingkaian berita dipengaruhi oleh kepentingan redaksi.",
+      "page": 4
+    },
+    {
+      "id": "b0028",
+      "type": "heading",
+      "text": "5. Referensi",
+      "page": 4,
+      "level": 1
+    },
+    {
+      "id": "b0029",
+      "type": "paragraph",
+      "text": "Fairclough, N. (2023). Analisis wacana. Penerbit Kritis.",
+      "page": 4
+    }
+  ],
+  "warnings": []
+}
