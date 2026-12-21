@@ -74,3 +74,16 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Rentang angka yang terpotong (`45-\n58`) juga sampai ke aturan `hyphenation`.
   - SPEC §6.1 menghapus "blok yang kosong setelah dinormalisasi", padahal blok `table` dan `figure` memang ber-`text` kosong. Ini perlu diputuskan di Fase 4.
 - Disetujui: pemilik (2026-12-21)
+
+## D-009 — Penyesuaian aturan pascaproses terhadap SPEC §6 (2026-12-21)
+- Konteks: tiga aturan SPEC §6 akan merusak hasil bila diterapkan apa adanya (ditemukan pada PDF sintetis dan fixture). Pemilik memilih opsi yang direkomendasikan untuk ketiganya.
+- Keputusan:
+  - **§6.1 `unicode_norm`:** blok kosong setelah normalisasi hanya dihapus bila tipenya berbasis teks. `table` dan `figure` tidak pernah dihapus karena teksnya memang kosong.
+  - **§6.3 `hyphenation`, angka dan huruf tunggal:** tanda hubung dipertahankan bila potongan kiri berakhir angka, potongan kanan diawali angka, atau salah satu potongan hanya satu karakter (`45-58`, `uji-t`, `sinar-X`). Potongan hanya digabung tanpa tanda hubung bila kedua sisinya huruf.
+  - **§6.3 `hyphenation`, kata ulang:** selain `kiri == kanan` dan `kanan = kiri + akhiran`, tanda hubung juga dipertahankan bila ada kata dasar ≥ 3 huruf yang menjadi akhir potongan kiri sekaligus awal potongan kanan (`kemerah-merahan`, `bermain-main`, `berlari-lari`). Bila kata dasarnya < 3 huruf (`me-` + `mengaruhi`), potongan digabung (`memengaruhi`). Ditambah daftar pengecualian kecil untuk kata ulang berubah bunyi (`sayur-mayur`, `bolak-balik`, `tolong-menolong`, dst.).
+- Disetujui: pemilik (2026-12-21)
+
+## D-010 — `pytest-cov` untuk mengukur cakupan test (2026-12-21)
+- Konteks: kriteria selesai Fase 4 meminta cakupan `postprocess/` ≥ 80%.
+- Keputusan: `pytest-cov` 7.1.0 (MIT; menarik `coverage` 7.18.0 berlisensi Apache-2.0 dan `pluggy` berlisensi MIT) ditambahkan ke extra `dev` saja. Cara menjalankan: `uv run pytest -m "not slow" --cov=caecilia_scribe.postprocess --cov-report=term-missing`.
+- Disetujui: pemilik (2026-12-21)
