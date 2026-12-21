@@ -103,3 +103,12 @@ def test_list_item_keeps_enumeration_marker() -> None:
 
 def test_list_item_drops_bullet_marker() -> None:
     assert list_item_text(" larik ", "·", enumerated=False) == "larik"
+
+
+def test_join_lines_closes_up_after_a_line_end_dash() -> None:
+    assert (
+        join_lines(["Jurnal Literasi, 3(2), 45\u2013", "58."])
+        == "Jurnal Literasi, 3(2), 45\u201358."
+    )
+    assert join_lines(["sebuah jeda\u2014", "lalu lanjut"]) == "sebuah jeda\u2014lalu lanjut"
+    assert join_lines(["ruang \u2013", "lalu"]) == "ruang \u2013 lalu"  # spaced dash stays spaced

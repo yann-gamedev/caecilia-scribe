@@ -15,6 +15,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from docling.datamodel.backend_options import PdfBackendOptions
 from docling.datamodel.base_models import ConversionStatus, InputFormat
 from docling.datamodel.document import ConversionResult
 from docling.datamodel.pipeline_options import PdfPipelineOptions, TableStructureOptions
@@ -127,8 +128,12 @@ def _get_converter(kind: str) -> DocumentConverter:
         if converter is None:
             option = PdfFormatOption(pipeline_options=_pipeline_options())
             if kind == "scribe":
+                # Keep dashes and minus signs as the PDF encodes them (docling-parse would
+                # flatten every variant to "-"); unicode_norm does the normalization we want.
                 option = PdfFormatOption(
-                    pipeline_cls=_ScribePdfPipeline, pipeline_options=_pipeline_options()
+                    pipeline_cls=_ScribePdfPipeline,
+                    pipeline_options=_pipeline_options(),
+                    backend_options=PdfBackendOptions(do_char_normalization=False),
                 )
             converter = DocumentConverter(format_options={InputFormat.PDF: option})
             _CONVERTERS[kind] = converter

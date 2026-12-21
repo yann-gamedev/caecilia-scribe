@@ -12,6 +12,7 @@ from collections.abc import Iterable
 from caecilia_scribe.models import BBox, Block
 
 SOFT_HYPHEN = "\u00ad"
+DASHES = "\u2013\u2014"  # en dash, em dash
 
 # SPEC §5.3: fewer characters than this per page on average suggests a scanned PDF.
 SCAN_CHARS_PER_PAGE = 50
@@ -29,6 +30,8 @@ def join_lines(lines: list[str]) -> str:
     - A line ending in a hyphen attached to a word ("buku-" / "buku", "pengem-" / "bangan") is
       kept as ``"-\\n"``. Whether the hyphen belongs to the word (Indonesian reduplication) is
       decided later by the ``hyphenation`` postprocess rule (SPEC §6.3), not by the parser.
+    - A line ending in an en or em dash attached to the text ("45–" / "58.") is closed up
+      without a space; a dash with a space before it stays spaced.
     - Every other line break becomes a single space.
     """
     if not lines:
@@ -39,6 +42,8 @@ def join_lines(lines: list[str]) -> str:
             parts.append(current[:-1])
         elif _ends_with_attached_hyphen(current) and following.strip():
             parts.append(current + "\n")
+        elif _ends_with_attached_dash(current):
+            parts.append(current)
         else:
             parts.append(current + " ")
     parts.append(lines[-1])
@@ -47,6 +52,10 @@ def join_lines(lines: list[str]) -> str:
 
 def _ends_with_attached_hyphen(line: str) -> bool:
     return len(line) > 1 and line.endswith("-") and line[-2].isalnum()
+
+
+def _ends_with_attached_dash(line: str) -> bool:
+    return len(line) > 1 and line[-1] in DASHES and not line[-2].isspace()
 
 
 def normalize_bbox(

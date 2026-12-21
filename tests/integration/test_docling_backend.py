@@ -88,6 +88,11 @@ def test_line_end_hyphens_survive_for_postprocess(parsed: dict[str, Document]) -
     assert "\u00ad" not in text  # soft hyphens are closed up by the backend
 
 
+def test_dashes_are_kept_as_encoded(parsed: dict[str, Document]) -> None:
+    text = "\n".join(b.text for b in parsed["syn-003"].blocks)
+    assert "77\u201390" in text  # en dash in a page range is not flattened to "-"
+
+
 def test_tables_are_mapped(parsed: dict[str, Document]) -> None:
     tables = [b for b in parsed["syn-001"].blocks if b.type == "table"]
     assert len(tables) == 1
