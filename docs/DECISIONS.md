@@ -291,4 +291,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - `(belum ada)` ditambahkan bila folder itu belum ada.
 
     Pengetahuan soal Docling ini ada di `parsers/docling_info.py`, yang tidak meng-import Docling. Dengan begitu `info` tetap cepat, dan aturan "hanya `parsers/` yang mengenal Docling" tetap terjaga. Sebuah test di proses terpisah memastikan `info` tidak meng-import Docling.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
