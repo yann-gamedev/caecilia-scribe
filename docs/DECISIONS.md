@@ -132,3 +132,18 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - **Header tabel bertingkat:** semua baris header di bagian atas tabel diratakan menjadi satu baris header GFM. Teks yang bertumpuk digabung per kolom (`Tahun 2025 Negeri`), dan tabel ditandai `meta.complex = true`.
   - **`markdown-it-py` 4.4.0 (MIT):** ditambahkan ke extra `dev` saja, untuk test yang mem-parse ulang Markdown hasil konversi. Paket ini sudah terpasang sebagai dependency tak langsung Docling.
 - Disetujui: pemilik (2026-12-21)
+
+## D-014 — Detail implementasi renderer (2026-12-21)
+- Konteks: hal-hal yang tidak dijawab SPEC §7 saat renderer diimplementasikan.
+- Keputusan:
+  - **Renderer murni:** `render_markdown(doc, opts, version=…)` tidak mengubah IR. Penanda `meta.complex` dipasang di `convert()` lewat `mark_complex_tables()`. Parameter `version` membuat snapshot test tidak bergantung pada versi paket.
+  - **Judul:** aturan `headings` mengisi `Document.title` dengan teks blok `title` yang dipilihnya, termasuk judul yang ditetapkan lewat D-012. Bila tidak ada judul, front matter berisi `title: ""`.
+  - **YAML:** semua string di front matter ditulis sebagai string JSON. String JSON sah sebagai skalar YAML ber-kutip-ganda, jadi tanda kutip, backslash, dan karakter kontrol ter-escape dengan benar.
+  - **Escape:** di dalam paragraf, hanya awal baris yang mengubah struktur yang di-escape: `#` heading, `>` kutipan, dan baris berisi `---`/`===` (garis atau heading setext). Teks lain ditulis apa adanya supaya tetap mudah dibaca AI.
+  - **Butir daftar:** baris baru di dalam butir diganti spasi. Butir bernomor (`meta.enumerated` atau diawali `1.`/`a.`) ditulis apa adanya, sedangkan butir lain diberi `- `.
+  - **Gambar:** `n` pada `figure-<page>-<n>` adalah urutan gambar di halaman itu, mulai dari 1.
+  - **Caption:** caption yang terhubung (`meta.caption_of`) selalu ditulis di bawah tabel/gambarnya, walaupun Docling menaruhnya di atas. Caption yatim ditulis di tempatnya. Tanda `*` di dalam caption di-escape.
+  - **Catatan kaki:** label diambil dari nomor catatan kaki. Bila nomor yang sama muncul lagi di halaman lain, labelnya menjadi `<n>-p<halaman>`. Penanda halaman `<!-- page: N -->` tidak ditulis untuk catatan kaki, karena catatan kaki dipindah ke akhir dokumen.
+  - **Header dan footer:** bila aturan `headers_footers` dimatikan, header/footer dirender sebagai paragraf biasa.
+  - **Kode:** pagar kode minimal tiga backtick, dan selalu lebih panjang dari deretan backtick terpanjang di dalam kode.
+- Disetujui: menunggu
