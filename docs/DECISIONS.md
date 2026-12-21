@@ -235,3 +235,17 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 - Keputusan: `extend-exclude = [".claude", ".agents"]` ditambahkan ke `[tool.ruff]` di `pyproject.toml`. Kode di folder itu bukan kode proyek. Perintah lint dan format di AGENTS.md tetap sama.
 - Catatan: kedua folder belum di-commit dan belum ada di `.gitignore`. Itu keputusan terpisah.
 - Disetujui: pemilik (2026-12-21)
+
+## D-022 — Chunker di `convert()` (2026-12-21)
+- Konteks: tugas 6.9–6.10. SPEC §8.2a dan §9.1 tidak menjawab hal-hal berikut.
+- Keputusan:
+  - **`meta.role` hanya bila `chunks=True`:** role dihitung dan ditulis ke blok IR saat chunk dibuat. Tanpa `chunks=True`, IR tidak berubah, sehingga `convert()` dengan semua aturan dimatikan tetap mengembalikan IR backend apa adanya. MCP server (Fase 10) dapat memanggil `assign_roles()` sendiri bila membutuhkannya.
+  - **Peringatan fallback token:** bila tiktoken gagal memuat encoding, `convert(chunks=True)` menambah peringatan berbahasa Indonesia ke `document.warnings` dan `result.warnings`. Contoh: "Encoding tiktoken 'cl100k_base' tidak bisa dimuat; jumlah token chunk hanya perkiraan (panjang teks / 4)." Tanpa `chunks=True` tidak ada peringatan, karena token tidak dihitung.
+  - **`to_chunks_json()`** sudah ada sejak Fase 1. Test kini memastikan urutan kunci, isi, dan indentasinya sesuai SPEC §8.3, serta hasilnya lolos validasi `ChunksFile`.
+  - **Metadata (6.9)** tidak butuh perubahan kode. Test baru memastikan:
+    - `chunk_id` berurutan dari 0, juga setelah `exclude_references`;
+    - `pages` unik, terurut, dan mencakup `page_end`;
+    - `types` dan `block_ids` unik dan mengikuti urutan baca;
+    - setiap blok IR muncul di salah satu chunk.
+- Hasil: kesepuluh PDF sintetis dikonversi dengan `chunks=True`. JSON-nya lolos validasi `ChunksFile`, dan konversi kedua menghasilkan byte yang identik.
+- Disetujui: menunggu

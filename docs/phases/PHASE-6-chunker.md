@@ -19,8 +19,9 @@
 - [x] 6.8 Langkah 6–8: chunk `_front`, hitung token dari teks final, `exclude_references`.
   - Dikerjakan (D-020): penggabungan berantai sesuai SPEC; `exclude_references` dibuang setelah penggabungan lalu `chunk_id` dinomori ulang; paragraf panjang dipecah per kalimat sebelum chunk berjalan ditutup.
   - Temuan: 11 chunk berisi baris heading saja di PDF sintetis, karena heading induk tidak bisa bergabung dengan sub-bagiannya. Pemilik menyetujui perubahan SPEC §8.2 langkah 5 (D-020): chunk kecil kini juga bergabung ke sub-bagiannya. Hasilnya, tidak ada lagi chunk berisi heading saja.
-- [ ] 6.9 Isi field metadata: `chunk_id` berurutan dari 0, `pages` unik dan terurut, `types`, `block_ids`.
-- [ ] 6.10 Sambungkan ke `convert()` dan `to_chunks_json()` sesuai SPEC §8.3.
+- [x] 6.9 Isi field metadata: `chunk_id` berurutan dari 0, `pages` unik dan terurut, `types`, `block_ids`.
+- [x] 6.10 Sambungkan ke `convert()` dan `to_chunks_json()` sesuai SPEC §8.3.
+  - Dikerjakan (D-022): `meta.role` ditulis ke IR hanya bila `chunks=True`; peringatan ditambahkan bila token hanya perkiraan. Kesepuluh PDF sintetis menghasilkan JSON yang valid dan deterministik.
 - [ ] 6.11 Test wajib:
   - tabel tidak pernah terpotong
   - `section_path` benar untuk heading bertingkat
