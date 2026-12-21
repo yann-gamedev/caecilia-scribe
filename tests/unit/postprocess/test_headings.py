@@ -106,9 +106,12 @@ def test_jump_is_lowered() -> None:
 
 def test_unnumbered_heading_follows_backend_level() -> None:
     doc = make_doc(
-        heading("Pengantar", level=1), heading("Latar", level=2), heading("Fokus", level=None)
+        {"type": "title", "text": "Judul"},
+        heading("Pengantar", level=1),
+        heading("Latar", level=2),
+        heading("Fokus", level=None),
     )
-    assert levels(apply(doc, OPTS)) == {"Pengantar": 2, "Latar": 3, "Fokus": 2}
+    assert levels(apply(doc, OPTS)) == {"Judul": 1, "Pengantar": 2, "Latar": 3, "Fokus": 2}
 
 
 def test_roman_numerals_and_letter_sequence() -> None:
@@ -161,3 +164,70 @@ def test_title_elsewhere_when_page_one_has_none() -> None:
 def test_unchanged_heading_has_no_meta() -> None:
     out = apply(make_doc(heading("1. PENDAHULUAN", level=2)), OPTS)
     assert "rules" not in out.blocks[0].meta
+
+
+# --- D-012: missing title, appendix subsections ---------------------------------------
+
+
+def test_first_plain_heading_on_page_one_becomes_title_when_none_exists() -> None:
+    doc = make_doc(
+        heading("Modul 1: Pengantar Struktur Data"),
+        para("Penulis"),
+        heading("1. Tujuan"),
+        heading("Catatan Tanpa Nomor"),
+    )
+    out = apply(doc, OPTS)
+    assert [(b.type, b.level) for b in out.blocks if b.type != "paragraph"] == [
+        ("title", 1),
+        ("heading", 2),
+        ("heading", 2),
+    ]
+    assert "headings" in out.blocks[0].meta["rules"]
+
+
+@pytest.mark.parametrize(
+    "first", ["ABSTRAK", "1. PENDAHULUAN", "I. PENDAHULUAN", "A. Latar", "Kesimpulan"]
+)
+def test_structural_first_heading_is_not_promoted(first: str) -> None:
+    out = apply(make_doc(heading(first), heading("Bagian Lain")), OPTS)
+    assert out.blocks[0].type == "heading"
+
+
+def test_heading_after_first_section_heading_is_not_promoted() -> None:
+    doc = make_doc(heading("ABSTRAK"), heading("Judul yang Terlambat"))
+    assert [b.type for b in apply(doc, OPTS).blocks] == ["heading", "heading"]
+
+
+def test_heading_not_on_page_one_is_not_promoted() -> None:
+    doc = make_doc(para("Sampul", page=1), heading("Judul di Halaman Dua", page=2))
+    assert apply(doc, OPTS).blocks[1].type == "heading"
+
+
+def test_existing_title_prevents_promotion() -> None:
+    doc = make_doc({"type": "title", "text": "Judul"}, heading("Subjudul Tanpa Nomor"))
+    out = apply(doc, OPTS)
+    assert [(b.type, b.level) for b in out.blocks] == [("title", 1), ("heading", 2)]
+
+
+def test_appendix_subsections_sit_below_appendix_heading() -> None:
+    doc = make_doc(
+        heading("1. PENDAHULUAN"),
+        heading("DAFTAR PUSTAKA"),
+        heading("LAMPIRAN"),
+        heading("Lampiran A. Contoh Halaman Judul"),
+        heading("Lampiran B. Lembar Konsultasi"),
+        heading("Appendix 2 Survey"),
+    )
+    assert levels(apply(doc, OPTS)) == {
+        "1. PENDAHULUAN": 2,
+        "DAFTAR PUSTAKA": 2,
+        "LAMPIRAN": 2,
+        "Lampiran A. Contoh Halaman Judul": 3,
+        "Lampiran B. Lembar Konsultasi": 3,
+        "Appendix 2 Survey": 3,
+    }
+
+
+def test_appendix_subsection_without_parent_keeps_normal_level() -> None:
+    doc = make_doc(heading("1. PENDAHULUAN"), heading("Lampiran A. Kuesioner"))
+    assert levels(apply(doc, OPTS))["Lampiran A. Kuesioner"] == 2
