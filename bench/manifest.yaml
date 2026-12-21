@@ -1,2 +1,62 @@
 # Benchmark manifest. Format: docs/SPEC.md §10.1
-[]
+#
+# Feature tags used for synthetic documents:
+#   layout      : single_column, two_column, running_header, page_numbers
+#   headings    : numbered_headings, deep_numbering, keyword_headings, roman_headings,
+#                 letter_headings
+#   text        : hyphenation, reduplication, cross_page_paragraph, cross_column_paragraph
+#   blocks      : table, merged_cells, long_table, list, numbered_list, footnote, figure,
+#                 formula, code
+#   journal     : bilingual_abstract, references, acknowledgment, appendix
+
+- id: syn-001
+  kind: synthetic
+  features: [single_column, page_numbers, numbered_headings, deep_numbering, list,
+             numbered_list, table]
+
+- id: syn-002
+  kind: synthetic
+  features: [two_column, running_header, page_numbers, numbered_headings, keyword_headings,
+             hyphenation, reduplication, cross_column_paragraph, cross_page_paragraph, table,
+             bilingual_abstract, references]
+
+- id: syn-003
+  kind: synthetic
+  features: [two_column, running_header, page_numbers, keyword_headings, hyphenation,
+             reduplication, cross_column_paragraph, references]
+
+- id: syn-004
+  kind: synthetic
+  features: [two_column, running_header, page_numbers, roman_headings, letter_headings,
+             keyword_headings, hyphenation, footnote, formula, table, references]
+
+- id: syn-005
+  kind: synthetic
+  features: [single_column, running_header, page_numbers, numbered_headings, table,
+             long_table]
+
+- id: syn-006
+  kind: synthetic
+  features: [single_column, page_numbers, numbered_headings, table, merged_cells]
+
+- id: syn-007
+  kind: synthetic
+  features: [single_column, page_numbers, numbered_headings, formula, code, figure,
+             numbered_list]
+
+- id: syn-008
+  kind: synthetic
+  features: [two_column, running_header, page_numbers, numbered_headings, keyword_headings,
+             hyphenation, reduplication, cross_column_paragraph, cross_page_paragraph, table,
+             bilingual_abstract, acknowledgment, references]
+
+- id: syn-009
+  kind: synthetic
+  features: [single_column, page_numbers, numbered_headings, keyword_headings, list,
+             numbered_list, footnote, table, acknowledgment, references, appendix]
+
+- id: syn-010
+  kind: synthetic
+  features: [two_column, running_header, page_numbers, numbered_headings, deep_numbering,
+             keyword_headings, hyphenation, reduplication, table, bilingual_abstract,
+             references]
