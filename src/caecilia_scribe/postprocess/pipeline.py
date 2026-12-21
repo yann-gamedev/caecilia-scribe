@@ -39,7 +39,11 @@ def validate_rule_ids(rule_ids: Iterable[str]) -> None:
 
 
 def run_pipeline(doc: Document, opts: ConvertOptions) -> Document:
-    """Apply every enabled rule in order. The input document is never modified."""
+    """Apply every enabled rule in order.
+
+    Rules may modify the document they receive; they get a deep copy, so the caller's
+    document is never modified.
+    """
     validate_rule_ids(opts.disabled_rules)
     disabled = set(opts.disabled_rules)
     result = doc.model_copy(deep=True)
