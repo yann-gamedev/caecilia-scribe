@@ -305,4 +305,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - di log yang dialihkan, `Ğ` dan `日本` menjadi `?`.
 
   Test otomatis menjalankan CLI di proses terpisah dengan `PYTHONIOENCODING=cp1252`, sehingga skenario ini juga teruji di macOS/Linux.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-21)
