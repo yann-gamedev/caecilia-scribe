@@ -6,7 +6,8 @@
 2. `paragraph` blocks in the top zone (bbox.y1 < 0.08) or bottom zone (bbox.y0 > 0.92) are
    removed when their normalized text (lowercase, each run of digits -> "#", spaces collapsed)
    appears on at least half of the pages and on at least 3 pages, or when they look like a
-   page number ("3", "Halaman 3", "- 3 -", "3 | Jurnal ...").
+   page number ("3", "Halaman 3", "- 3 -", "3 | Jurnal ..."), or hold no letter or digit at
+   all (leftovers such as the "·" Docling splits off a "- 3 -" footer, D-011).
 3. A warning is added when more than 30% of all blocks were removed.
 """
 
@@ -53,6 +54,10 @@ def is_page_number(text: str) -> bool:
     return any(p.fullmatch(candidate) for p in _PAGE_NUMBER_PATTERNS)
 
 
+def _is_furniture_text(text: str) -> bool:
+    return is_page_number(text) or not any(ch.isalnum() for ch in text)
+
+
 def _in_zone(block: Block) -> bool:
     box = block.bbox
     return box is not None and (box.y1 < TOP_ZONE or box.y0 > BOTTOM_ZONE)
@@ -70,7 +75,7 @@ def apply(doc: Document, opts: ConvertOptions) -> Document:
 
     removed = {b.id for b in doc.blocks if b.type in FURNITURE_TYPES}
     for block in zone_blocks:
-        if normalize_key(block.text) in repeated or is_page_number(block.text):
+        if normalize_key(block.text) in repeated or _is_furniture_text(block.text):
             removed.add(block.id)
 
     doc.blocks = [b for b in doc.blocks if b.id not in removed]

@@ -110,3 +110,9 @@ def test_blocks_without_bbox_are_kept() -> None:
 
 def test_normalize_key() -> None:
     assert normalize_key("Jurnal  Linguistik | Vol. 4 | 12") == "jurnal linguistik | vol. # | #"
+
+
+@pytest.mark.parametrize("text", ["·", "-", "—", "* * *"])
+def test_punctuation_only_leftovers_in_zone_are_removed(text: str) -> None:
+    doc = make_doc(para(text, bbox=BOTTOM), para("Isi.", bbox=MIDDLE), para(text, bbox=MIDDLE))
+    assert texts(apply(doc, OPTS)) == ["Isi.", text]  # only the copy in the zone goes
