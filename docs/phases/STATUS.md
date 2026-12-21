@@ -8,7 +8,7 @@
 | 3 — Docling backend | ✅ Selesai | Di-merge ke `main`; D-007, D-008 disetujui |
 | 4 — Pascaproses | ✅ Selesai | Di-merge ke `main`; D-009–D-012 disetujui |
 | 5 — Renderer | ✅ Selesai | Di-merge ke `main`; D-013–D-015 disetujui |
-| 6 — Chunker | ⏳ Aktif | |
+| 6 — Chunker | 👀 Menunggu review pemilik | Semua tugas tercentang; D-016–D-022 disetujui |
 | 7 — CLI & API | ⬜ Belum | |
 | 8 — Benchmark | ⬜ Belum | |
 | 9 — Rilis v0.1 | ⬜ Belum | |

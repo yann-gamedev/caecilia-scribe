@@ -22,7 +22,7 @@
 - [x] 6.9 Isi field metadata: `chunk_id` berurutan dari 0, `pages` unik dan terurut, `types`, `block_ids`.
 - [x] 6.10 Sambungkan ke `convert()` dan `to_chunks_json()` sesuai SPEC §8.3.
   - Dikerjakan (D-022): `meta.role` ditulis ke IR hanya bila `chunks=True`; peringatan ditambahkan bila token hanya perkiraan. Kesepuluh PDF sintetis menghasilkan JSON yang valid dan deterministik.
-- [ ] 6.11 Test wajib:
+- [x] 6.11 Test wajib:
   - tabel tidak pernah terpotong
   - `section_path` benar untuk heading bertingkat
   - token ≤ `max_tokens` kecuali `oversized`
@@ -31,9 +31,14 @@
   - `exclude_references` menghapus chunk referensi dari JSON, tapi Markdown tetap lengkap
   - output deterministik
   - JSON lolos validasi terhadap model `ChunksFile`
+  - Dikerjakan: setiap butir punya test unit tersendiri (`tests/unit/chunking/`). Selain itu, `tests/chunkcheck.py` memeriksa semua sifat wajib pada satu hasil `convert()`. Pemeriksaan itu dijalankan pada:
+    - kedelapan fixture IR, masing-masing dengan 4 set opsi (`test_required.py`);
+    - ketiga fixture PDF lewat Docling (`tests/integration/test_chunks_pdf.py`, `slow`).
+
+    Pemeriksanya sudah diuji dengan hasil yang sengaja dirusak (tanda `oversized` dihapus, tabel muncul di dua chunk), dan keduanya tertangkap.
 
 ## Selesai bila
 
-- [ ] Semua test wajib lulus
-- [ ] Contoh `chunks.json` dari satu PDF sintetis dilampirkan ke laporan untuk direview pemilik
-- [ ] Cakupan `chunking/` ≥ 80%
+- [x] Semua test wajib lulus (458 test, termasuk `slow`)
+- [x] Contoh `chunks.json` dari satu PDF sintetis dilampirkan ke laporan untuk direview pemilik (syn-003)
+- [x] Cakupan `chunking/` ≥ 80% (100%)
