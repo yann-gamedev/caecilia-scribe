@@ -46,3 +46,13 @@ def get_backend(name: str) -> ParserBackend:
             f"Backend parser tidak dikenal: {name!r}. Backend yang tersedia: {known}."
         ) from None
     return factory()
+
+
+def _docling_factory() -> ParserBackend:
+    # Imported here so that Docling (and its models) load only when this backend is used.
+    from caecilia_scribe.parsers.docling_backend import DoclingBackend
+
+    return DoclingBackend()
+
+
+register_backend("docling", _docling_factory)
