@@ -11,6 +11,7 @@ from caecilia_scribe import ConvertOptions, ConvertResult, convert
 from caecilia_scribe.models import Document
 from caecilia_scribe.parsers import base
 from caecilia_scribe.postprocess.pipeline import run_pipeline
+from caecilia_scribe.render.tables import mark_complex_tables
 from tests.fakes import FakeBackend
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,7 +57,10 @@ def test_ir_fixture_runs_through_convert(
     pdf.write_bytes(b"%PDF-1.7\n")
     result = convert(pdf, ConvertOptions(backend="fake"))
     assert isinstance(result, ConvertResult)
-    assert result.document == run_pipeline(backend.document, ConvertOptions())
+    expected = run_pipeline(backend.document, ConvertOptions())
+    mark_complex_tables(expected)
+    assert result.document == expected
+    assert result.markdown.endswith("\n")
     assert result.document.page_count == backend.document.page_count
 
 
