@@ -8,6 +8,7 @@ import pytest
 from caecilia_scribe import ConvertOptions, ConvertResult, convert
 from caecilia_scribe.errors import InvalidInputError
 from caecilia_scribe.parsers import base
+from caecilia_scribe.postprocess.pipeline import RULE_IDS, run_pipeline
 from tests.fakes import FakeBackend
 
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "ir" / "simple.json"
@@ -32,7 +33,7 @@ def test_convert_with_fake_backend_returns_result(
 ) -> None:
     result = convert(pdf_file, ConvertOptions(backend="fake"))
     assert isinstance(result, ConvertResult)
-    assert result.document == fake_backend.document
+    assert result.document == run_pipeline(fake_backend.document, ConvertOptions())
     assert result.chunks is None
     assert result.warnings == result.document.warnings
     assert fake_backend.calls == [pdf_file]
@@ -89,3 +90,27 @@ def test_convert_rejects_too_many_pages(fake_backend: FakeBackend, pdf_file: Pat
 def test_convert_rejects_unknown_backend(pdf_file: Path) -> None:
     with pytest.raises(InvalidInputError):
         convert(pdf_file, ConvertOptions(backend="does-not-exist"))
+
+
+def test_convert_runs_postprocess(monkeypatch: pytest.MonkeyPatch, pdf_file: Path) -> None:
+    backend = FakeBackend(FIXTURE.parent / "headers_footers.json")
+    monkeypatch.setattr(base, "_BACKENDS", {**base._BACKENDS, "fake": lambda: backend})
+    result = convert(pdf_file, ConvertOptions(backend="fake"))
+    assert {b.type for b in result.document.blocks} == {"paragraph"}
+    assert any("headers_footers" in w for w in result.warnings)
+    assert result.warnings == result.document.warnings
+
+
+def test_convert_with_all_rules_disabled_keeps_backend_ir(
+    fake_backend: FakeBackend, pdf_file: Path
+) -> None:
+    options = ConvertOptions(backend="fake", disabled_rules=list(RULE_IDS))
+    assert convert(pdf_file, options).document == fake_backend.document
+
+
+def test_convert_rejects_unknown_rule_before_parsing(
+    fake_backend: FakeBackend, pdf_file: Path
+) -> None:
+    with pytest.raises(InvalidInputError, match="bukan_aturan"):
+        convert(pdf_file, ConvertOptions(backend="fake", disabled_rules=["bukan_aturan"]))
+    assert fake_backend.calls == []

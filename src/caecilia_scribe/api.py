@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Public `convert()` entry point (SPEC §9.1).
 
-Phase 1 skeleton: validates input, runs the backend, and passes the IR through the later stages
-unchanged. Postprocess, rendering and chunking are filled in by later phases.
+Validates input, runs the parser backend and the postprocess rules. Rendering and chunking are
+filled in by later phases.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from pathlib import Path
 from caecilia_scribe.errors import InvalidInputError
 from caecilia_scribe.models import Chunk, ConvertOptions, ConvertResult, Document
 from caecilia_scribe.parsers.base import get_backend
+from caecilia_scribe.postprocess.pipeline import run_pipeline, validate_rule_ids
 
 PDF_MAGIC = b"%PDF"
 
@@ -43,12 +44,14 @@ def convert(path: str | Path, options: ConvertOptions | None = None) -> ConvertR
     options = options or ConvertOptions()
     path = Path(path)
     _validate_input(path)
+    validate_rule_ids(options.disabled_rules)
 
     backend = get_backend(options.backend)
     doc = backend.parse(path, options)
     _check_page_limit(doc, options)
+    doc = run_pipeline(doc, options)
 
-    # Pass-through placeholders until phases 4-6 implement these stages.
+    # Pass-through placeholders until phases 5-6 implement these stages.
     markdown = ""
     chunks: list[Chunk] | None = [] if options.chunks else None
 
