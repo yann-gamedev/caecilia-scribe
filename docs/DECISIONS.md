@@ -436,3 +436,33 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - Perkiraan `heading_f1` `real-002` terhadap hasil Gemini yang belum dikoreksi naik dari 0,595 ke 0,629.
     - Test lengkap: 607 lulus.
 - Disetujui: pemilik (2026-12-22)
+
+## D-034 — Fase 8 ditutup dengan data nyata terbatas (2026-12-22)
+- Konteks: kriteria selesai Fase 8 meminta ≥ 10 dokumen nyata dengan GT yang sudah dikoreksi. Baru ada 4 PDF nyata dan belum ada GT-nya, karena 8.5, 8.6, dan 8.8 adalah tugas pemilik dan ChatGPT sedang terganggu. Pemilik meminta Fase 8 diselesaikan dengan keterbatasan ini dan memilih dua hal: draf GT disusun oleh agent, dan sisa tugas pemilik menjadi pekerjaan susulan bebas yang tidak menghalangi rilis v0.1.
+- Keputusan (disetujui pemilik saat ditanya):
+  - **Draf GT oleh agent.** Untuk `real-001`–`real-004`, `bench/gt/real-<id>.md` disusun dengan cara berikut:
+    - titik awalnya hasil Gemini, karena hanya Gemini yang punya hasil untuk keempat dokumen dan mengikuti format `PROMPT.md`;
+    - setiap paragraf dicocokkan otomatis ke lapisan teks PDF, dan baris PDF yang tidak ada di draf dicari;
+    - bagian yang tidak punya lapisan teks (tabel dan rumus berbentuk gambar, caption di dalam gambar) dicocokkan ke gambar halaman yang dirender;
+    - semua penggantian dicatat per dokumen di `bench/gt/real-<id>.notes.md`, ikut di-gitignore lewat `bench/gt/real-*`. Jumlah koreksinya: `real-001` 1, `real-002` 22, `real-003` 11, `real-004` 5.
+  - **Prinsip koreksi.** GT setia pada tampilan PDF (D-032):
+    - kesalahan asli PDF dibiarkan, misalnya referensi [1] yang rusak di `real-003` dan rumus Gain dengan salah ketik di `real-001`;
+    - label run-in seperti `ABSTRACT -` di `real-002` ditulis sebagai paragraf, bukan heading;
+    - teks yang tidak tercetak, seperti lapisan teks tersembunyi di halaman 8 `real-002`, tidak dimasukkan;
+    - header, footer, dan masthead dicatat di front matter untuk `noise_rate`.
+  - **Penanda draf.** Draf diberi `status: draft` di front matter. `report.py` tetap menilainya dan mencantumkan daftar dokumen draf di bagian atas `REPORT.md`. Pemilik menghapus baris itu setelah memeriksa.
+  - **Bias yang diketahui.** Karena berangkat dari hasil Gemini, skor Gemini terhadap draf ini terlalu tinggi (`text_sim` 0,996). Perbandingan Scribe dengan `docling_raw` tidak terpengaruh, karena keduanya tidak dipakai menyusun GT.
+  - **Kriteria selesai disesuaikan.** "≥ 10 dokumen sintetis + ≥ 10 dokumen nyata yang sudah dikoreksi" menjadi "≥ 10 dokumen sintetis + semua dokumen nyata yang tersedia (4), dengan GT draf". Tugas 🧑 8.5 (10–20 jurnal), 8.6 (hasil ChatGPT/Claude), dan 8.8 (pemeriksaan GT oleh pemilik) menjadi pekerjaan susulan bebas: bisa dilengkapi kapan saja dan tidak menghalangi Fase 9.
+  - **Hasil `REPORT.md` pertama (8.9), 14 dokumen:**
+
+    | Sistem | text_sim ↑ | heading_f1 ↑ | table_cell_acc ↑ | noise_rate ↓ | order_score ↑ |
+    |---|---|---|---|---|---|
+    | scribe | 0,961 | 0,919 | 0,782 | 0,002 | 0,992 |
+    | docling_raw | 0,873 | 0,535 | 0,741 | 0,002 | 0,960 |
+
+    Kriteria D-030 terpenuhi: `text_sim` dan `heading_f1` Scribe lebih baik, dan `noise_rate` tidak lebih buruk (data nyata: 0,008 berbanding 0,009).
+  - **8.10.** Rata-rata Scribe tidak kalah dari `docling_raw` pada metrik mana pun, jadi tidak ada perbaikan yang dikerjakan. Temuan untuk pemilik, belum dikerjakan:
+    - `real-002`: masthead jurnal (`Jurnal Advance Research Informatika`) dipilih sebagai judul dokumen oleh aturan judul D-012, dan judul artikel menjadi heading. Masthead juga masih keluar sebagai teks (noise 0,032; `docling_raw` 0,035). Usulan: aturan `headers_footers` mengenali masthead halaman 1. Perlu keputusan terpisah.
+    - `real-003`: `text_sim` Scribe 0,960, sedikit di bawah `docling_raw` 0,963. Selisihnya 0,003 dan belum dianalisis.
+    - `table_cell_acc` dokumen nyata rendah (0,282) karena tabel di `real-002` dan `real-003` berbentuk gambar. Ini batasan tanpa OCR (D-032).
+- Disetujui: pemilik (2026-12-22), kecuali usulan perbaikan masthead yang menunggu keputusan

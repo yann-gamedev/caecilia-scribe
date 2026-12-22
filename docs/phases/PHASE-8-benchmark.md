@@ -14,18 +14,23 @@
   - Catatan: detail di D-028. Diuji pada 10 dokumen sintetis di luar repo. `REPORT.md` pertama dibuat di 8.9.
 - [ ] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
   - Progres (2026-12-21): 4 PDF masuk sebagai `real-001`–`real-004` (D-031). Target 10–20 dokumen.
+  - Susulan bebas (D-034): tambahan jurnal bisa masuk kapan saja dan tidak menghalangi Fase 9.
 - [ ] 🧑 8.6 Konversi PDF nyata dengan Gemini, ChatGPT, dan Claude memakai **prompt yang sama** (tulis prompt-nya di `bench/PROMPT.md`), lalu simpan hasilnya di `bench/results/<sistem>/`.
   - Progres (2026-12-21): Gemini dan ChatGPT sudah ada untuk `real-001`, `real-003`, `real-004`. Belum ada: semua hasil Claude dan `real-002`. Hasil ChatGPT tidak mengikuti format `PROMPT.md` (D-031).
+  - Susulan bebas (D-034): hasil ChatGPT dan Claude dilengkapi setelah layanan normal.
 - [x] 8.7 `bench/diff_helper.py`: tampilkan bagian yang berbeda di antara ketiga output AI, untuk membantu koreksi manual.
   - Catatan: detail di D-029. Prompt untuk 8.6 ada di `bench/PROMPT.md` (disetujui).
 - [ ] 🧑 8.8 Koreksi manual bagian yang berbeda ke PDF asli, lalu simpan sebagai `bench/gt/real-<id>.md`.
   - Catatan: tabel yang di PDF berupa gambar (mis. `real-002`, `real-003`) tetap ditulis di GT sebagai tabel pipe (D-032).
-- [ ] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
-- [ ] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
+  - Progres (2026-12-22): agent menyusun draf GT `real-001`–`real-004` (`status: draft`, catatan di `bench/gt/real-<id>.notes.md`). Pemeriksaan pemilik menjadi susulan bebas (D-034).
+- [x] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
+  - Catatan: 14 dokumen (10 sintetis, 4 nyata dengan GT draf). `report.py` kini mencantumkan GT draf di bagian atas laporan. Hasil dan bias GT draf di D-034.
+- [x] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
   - Progres (2026-12-22): temuan run sementara, caption dua baris yang baris keduanya terbaca sebagai heading, sudah diperbaiki atas permintaan pemilik dengan aturan ke-8 `caption_merge` (D-033).
+  - Hasil 8.9: rata-rata Scribe tidak kalah dari `docling_raw` pada metrik mana pun. Temuan masthead `real-002` dicatat sebagai usulan di D-034 dan menunggu keputusan pemilik.
 
 ## Selesai bila
 
-- [ ] Benchmark berjalan pada ≥ 10 dokumen sintetis + ≥ 10 dokumen nyata yang sudah dikoreksi
-- [ ] Rata-rata `text_sim` dan `heading_f1` Scribe lebih baik dari `docling_raw`, dan `noise_rate` Scribe tidak lebih buruk (≤) (D-030)
-- [ ] Tidak ada PDF nyata atau ground truth nyata yang ter-commit (cek `git status` dan `.gitignore`)
+- [x] Benchmark berjalan pada ≥ 10 dokumen sintetis + semua dokumen nyata yang tersedia (4), dengan GT draf (disesuaikan dari "≥ 10 dokumen nyata yang sudah dikoreksi", D-034)
+- [x] Rata-rata `text_sim` dan `heading_f1` Scribe lebih baik dari `docling_raw`, dan `noise_rate` Scribe tidak lebih buruk (≤) (D-030)
+- [x] Tidak ada PDF nyata atau ground truth nyata yang ter-commit (cek `git status` dan `.gitignore`)

@@ -96,3 +96,7 @@ footer:
 
 `header` berisi teks header berjalan apa adanya. `footer` berisi pola regex yang harus cocok
 dengan **seluruh** baris footer.
+
+Draf GT yang belum diperiksa pemilik diberi `status: draft` di front matter. `report.py` tetap
+menilainya, tetapi mencantumkannya di bagian atas `REPORT.md` (D-034). Setelah memeriksa draf,
+hapus baris itu. Catatan koreksi draf ada di `bench/gt/real-<id>.notes.md` (ikut di-gitignore).
