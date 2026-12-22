@@ -412,3 +412,11 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - Pembaca benchmark sengaja tidak ditambah dukungan untuk format itu, karena prompt meminta tabel pipe. Akibatnya, tabel ChatGPT tidak terbaca sebagai tabel.
     - Pemilik akan memutuskan apakah ChatGPT dijalankan ulang.
 - Disetujui: pemilik (2026-12-21)
+
+## D-032 — Tabel berbentuk gambar tetap masuk GT (2026-12-22)
+- Konteks: run sementara pada 4 PDF nyata menunjukkan tabel di `real-002` (Tabel 1) dan `real-003` (tabel Minesweeper) hanya ada sebagai gambar, tanpa lapisan teks. Karena OCR mati di MVP (AGENTS §3.3), Scribe dan `docling_raw` tidak bisa membacanya. Gemini bisa, karena membaca gambar halaman. Akibatnya `table_cell_acc` kedua sistem lokal 0 pada dokumen itu.
+- Keputusan:
+  - GT nyata **setia pada PDF**. Tabel yang di PDF berupa gambar tetap ditulis di GT sebagai tabel pipe, sama seperti tabel biasa.
+  - Skor rendah Scribe pada tabel semacam itu diterima sebagai batasan MVP (tanpa OCR). Ini bukan bug yang dikerjakan di 8.10.
+  - `REPORT.md` cukup menyebut batasan ini saat membahas `table_cell_acc` dokumen nyata.
+- Disetujui: pemilik (2026-12-22)

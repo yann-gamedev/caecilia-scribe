@@ -10,11 +10,11 @@
 | 5 — Renderer | ✅ Selesai | Di-merge ke `main`; D-013–D-015 disetujui |
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
 | 7 — CLI & API | ✅ Selesai | Di-merge ke `main`; D-023–D-025 disetujui |
-| 8 — Benchmark | ⏳ Aktif | 8.1–8.4 dan 8.7 selesai (D-026–D-030 disetujui); tugas pemilik berjalan: 4 PDF nyata, hasil AI 6 dari 12 (D-031) |
+| 8 — Benchmark | ⏳ Aktif | 8.1–8.4 dan 8.7 selesai (D-026–D-030 disetujui); tugas pemilik berjalan: 4 PDF nyata, hasil AI 6 dari 12 (D-031); tabel gambar tetap masuk GT (D-032) |
 | 9 — Rilis v0.1 | ⬜ Belum | |
 | 10 — MCP server (v0.2) | ⬜ Belum | |
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
 **Fase aktif:** 8
-**Terakhir diperbarui:** 2026-12-21
+**Terakhir diperbarui:** 2026-12-22

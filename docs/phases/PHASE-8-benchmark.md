@@ -19,6 +19,7 @@
 - [x] 8.7 `bench/diff_helper.py`: tampilkan bagian yang berbeda di antara ketiga output AI, untuk membantu koreksi manual.
   - Catatan: detail di D-029. Prompt untuk 8.6 ada di `bench/PROMPT.md` (disetujui).
 - [ ] 🧑 8.8 Koreksi manual bagian yang berbeda ke PDF asli, lalu simpan sebagai `bench/gt/real-<id>.md`.
+  - Catatan: tabel yang di PDF berupa gambar (mis. `real-002`, `real-003`) tetap ditulis di GT sebagai tabel pipe (D-032).
 - [ ] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
 - [ ] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
 
