@@ -14,7 +14,8 @@
   - keterbatasan (belum ada OCR, rumus masih mentah, kata ulang berubah bunyi)
   - bagian **Lisensi & Kredit**: Apache 2.0, wajib menyertakan `NOTICE`
   - Catatan: contoh sebelum/sesudah dan `chunks.json` memakai PDF sintetis `syn-002` (bukan jurnal nyata, aman ditampilkan). Tabel benchmark diambil dari `bench/REPORT.md` (D-034/D-035). Keterbatasan ditambah dua dari temuan sebelumnya: blok kode kehilangan baris baru (D-007) dan penanda catatan kaki (D-015). Kredit Docling (MIT) dicek dari metadata paket.
-- [ ] 9.2 `CHANGELOG.md` dengan entri v0.1.0.
+- [x] 9.2 `CHANGELOG.md` dengan entri v0.1.0.
+  - Catatan: format Keep a Changelog, berbahasa Indonesia, merujuk nomor D-xxx. Tanggal entri 2026-12-22; sesuaikan bila publish ke PyPI (9.9) jatuh di hari lain.
 - [ ] 9.3 Pastikan `LICENSE` dan `NOTICE` masuk ke wheel dan sdist: `uv build`, lalu periksa isi arsipnya.
 - [ ] 9.4 Ubah versi ke `0.1.0`.
 - [ ] 9.5 Jalankan seluruh checklist SPEC §13, laporkan hasilnya per butir.
