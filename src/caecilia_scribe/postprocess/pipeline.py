@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Run the postprocess rules over the IR in SPEC §6 order.
 
-Two rules go beyond SPEC §6: `table_merge` (D-013) and `float_order` (D-015).
+Three rules go beyond SPEC §6: `caption_merge` (D-033), `table_merge` (D-013) and
+`float_order` (D-015).
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from collections.abc import Callable, Iterable
 from caecilia_scribe.errors import InvalidInputError
 from caecilia_scribe.models import ConvertOptions, Document
 from caecilia_scribe.postprocess import (
+    caption_merge,
     float_order,
     headers_footers,
     headings,
@@ -26,6 +28,7 @@ Rule = Callable[[Document, ConvertOptions], Document]
 RULES: list[tuple[str, Rule]] = [
     (unicode_norm.RULE_ID, unicode_norm.apply),
     (headers_footers.RULE_ID, headers_footers.apply),
+    (caption_merge.RULE_ID, caption_merge.apply),
     (table_merge.RULE_ID, table_merge.apply),
     (float_order.RULE_ID, float_order.apply),
     (hyphenation.RULE_ID, hyphenation.apply),

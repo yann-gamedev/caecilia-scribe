@@ -420,3 +420,19 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Skor rendah Scribe pada tabel semacam itu diterima sebagai batasan MVP (tanpa OCR). Ini bukan bug yang dikerjakan di 8.10.
   - `REPORT.md` cukup menyebut batasan ini saat membahas `table_cell_acc` dokumen nyata.
 - Disetujui: pemilik (2026-12-22)
+
+## D-033 — Aturan ke-8 `caption_merge` (2026-12-22)
+- Konteks: run sementara pada data nyata menunjukkan Docling kadang memecah caption dua baris. Baris pertama (label, mis. `Tabel 1.`) menjadi `caption`, baris kedua (keterangan) menjadi `section_header`. Scribe lalu menulisnya sebagai `*Tabel 1.*` diikuti heading `## Hasil perhitungan …`, sehingga outline dokumen rusak dan `heading_f1` turun. Di `real-002` ini terjadi dua kali (Gambar 3 dan Tabel 1). Pemilik meminta bug ini diperbaiki.
+- Keputusan:
+  - **Aturan pascaproses baru `caption_merge`.** Aturan ini berjalan setelah `headers_footers` dan sebelum `table_merge`, dan bisa dimatikan lewat `disabled_rules`. Ini menambah SPEC §6, yang menyebut lima aturan.
+  - Heading B disatukan ke caption A bila semua syarat ini terpenuhi:
+    - seluruh teks A hanya label: `Tabel`/`Table`/`Gambar`/`Figure`/`Fig.`/`Grafik`, lalu nomor Arab (boleh bertingkat, mis. `3.1`) atau Romawi, boleh diakhiri `.` atau `:`, tanpa membedakan huruf besar/kecil;
+    - B tepat setelah A dan ada di halaman yang sama;
+    - keduanya punya bbox, B dimulai paling jauh 0,02 tinggi halaman di bawah tepi bawah A, dan keduanya bertumpang-tindih secara horizontal.
+  - **Hasil.** A tetap memakai id dan tipenya. Teksnya menjadi `"<A> <B>"`, bbox-nya menjadi gabungan bbox A dan B, dan `meta.merged_from` mencatat kedua id. B dibuang.
+  - **Sengaja tidak dikerjakan.** Caption yang sudah berisi keterangan dibiarkan. Label yang diikuti paragraf (bukan heading) juga dibiarkan. Caption yang tidak terhubung ke tabel/gambar tetap tidak dihubungkan.
+  - **Hasil uji.**
+    - Semua dokumen sintetis dan `real-001`, `real-003`, `real-004` menghasilkan byte yang sama seperti sebelumnya. Hanya `real-002` yang berubah, tepat di dua caption itu.
+    - Perkiraan `heading_f1` `real-002` terhadap hasil Gemini yang belum dikoreksi naik dari 0,595 ke 0,629.
+    - Test lengkap: 607 lulus.
+- Disetujui: menunggu

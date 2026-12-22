@@ -14,6 +14,7 @@ def test_rule_order_matches_spec() -> None:
     assert RULE_IDS == (
         "unicode_norm",
         "headers_footers",
+        "caption_merge",
         "table_merge",
         "float_order",
         "hyphenation",
@@ -38,6 +39,7 @@ def test_runs_rules_in_order_and_skips_disabled(monkeypatch: pytest.MonkeyPatch)
     assert calls == [
         "unicode_norm",
         "headers_footers",
+        "caption_merge",
         "table_merge",
         "float_order",
         "paragraph_merge",

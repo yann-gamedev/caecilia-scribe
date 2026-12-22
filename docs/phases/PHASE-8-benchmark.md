@@ -22,6 +22,7 @@
   - Catatan: tabel yang di PDF berupa gambar (mis. `real-002`, `real-003`) tetap ditulis di GT sebagai tabel pipe (D-032).
 - [ ] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
 - [ ] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
+  - Progres (2026-12-22): temuan run sementara, caption dua baris yang baris keduanya terbaca sebagai heading, sudah diperbaiki atas permintaan pemilik dengan aturan ke-8 `caption_merge` (D-033).
 
 ## Selesai bila
 
