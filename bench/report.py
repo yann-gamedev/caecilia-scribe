@@ -10,7 +10,9 @@ SPEC §10.6, details in DECISIONS D-028. The report has:
 4. every score of every document, per system.
 
 Nothing is run: only ``results/<system>/<id>.md`` and ``gt/<id>.md`` are read. The report
-holds no timestamp, so the same inputs give the same bytes.
+holds no timestamp, so the same inputs give the same bytes. A GT whose front matter says
+``status: draft`` is scored like any other, but listed in the header as not yet checked by
+the owner (D-034).
 
 Usage::
 
@@ -36,6 +38,7 @@ from benchlib import (
     read_markdown,
     result_path,
 )
+from mdparse import split_front_matter
 from metrics import LOWER_IS_BETTER, METRICS, score_all
 
 WORST_COUNT = 5
@@ -74,6 +77,18 @@ def collect_scores(
             if result.is_file():
                 scores.append(Score(system, entry, score_all(read_markdown(result), gt)))
     return scores, without_gt
+
+
+def draft_ids(root: Path, entries: list[Entry]) -> list[str]:
+    """Ids, in manifest order, whose GT front matter says ``status: draft`` (D-034)."""
+    drafts = []
+    for entry in entries:
+        gt_file = gt_path(root, entry.id)
+        if gt_file.is_file():
+            front_matter, _ = split_front_matter(read_markdown(gt_file))
+            if front_matter.get("status") == "draft":
+                drafts.append(entry.id)
+    return drafts
 
 
 def mean(values: list[float | None]) -> float | None:
@@ -195,7 +210,11 @@ def _all_section(scores: list[Score], systems: list[str]) -> list[str]:
 
 
 def build_report(
-    entries: list[Entry], systems: list[str], scores: list[Score], without_gt: list[Entry]
+    entries: list[Entry],
+    systems: list[str],
+    scores: list[Score],
+    without_gt: list[Entry],
+    drafts: list[str] | None = None,
 ) -> str:
     """The Markdown of ``REPORT.md``."""
     scored = {s.entry.id: s.entry for s in scores}
@@ -212,6 +231,7 @@ def build_report(
         f"(sintetis {by_kind['synthetic']}, nyata {by_kind['real']})",
         f"- Dokumen tanpa ground truth (dilewati): {skipped}",
         f"- Sistem: {', '.join(systems)}",
+        *([f"- Ground truth draf, belum diperiksa pemilik: {', '.join(drafts)}"] if drafts else []),
         "",
         *_system_section(scores, systems, entries),
         "",
@@ -245,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
 
     out = args.out or args.root / "REPORT.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    report = build_report(entries, systems, scores, without_gt)
+    report = build_report(entries, systems, scores, without_gt, draft_ids(args.root, entries))
     out.write_text(report, encoding="utf-8", newline="\n")
     print(f"Laporan ditulis: {out.as_posix()} ({len(scores)} skor)")
     return 0

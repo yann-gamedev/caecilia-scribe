@@ -143,3 +143,13 @@ def test_errors_exit_2(root: Path, tmp_path: Path, capsys: pytest.CaptureFixture
     assert "belum ada hasil" in capsys.readouterr().err
     assert not (root / "REPORT.md").exists()
     assert bench_report.main(["--root", str(tmp_path / "kosong")]) == 2
+
+
+def test_draft_ground_truth_is_listed(root: Path) -> None:
+    assert "draf" not in make_report(root)
+    gt = root / "gt" / "real-c.md"
+    gt.write_text("---\nstatus: draft\n---\n" + GT["real-c"], encoding="utf-8")
+    entries = bench_report.load_manifest(root / "manifest.yaml")
+    assert bench_report.draft_ids(root, entries) == ["real-c"]
+    text = make_report(root)
+    assert "- Ground truth draf, belum diperiksa pemilik: real-c" in text
