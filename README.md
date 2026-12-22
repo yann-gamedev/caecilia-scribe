@@ -172,7 +172,7 @@ Benchmark membandingkan Caecilia Scribe dengan Markdown bawaan Docling (`docling
 - 10 PDF sintetis dengan ground truth pasti;
 - 4 jurnal nyata dengan ground truth draf, yang belum diperiksa pemilik.
 
-Laporan lengkap ada di [`bench/REPORT.md`](bench/REPORT.md).
+Laporan lengkap ada di [`bench/REPORT.md`](https://github.com/yann-gamedev/caecilia-scribe/blob/main/bench/REPORT.md).
 
 | Sistem | Dokumen | text_sim ↑ | heading_f1 ↑ | table_cell_acc ↑ | noise_rate ↓ | order_score ↑ |
 |---|---|---|---|---|---|---|
@@ -190,7 +190,7 @@ Dipisah menurut jenis dokumen:
 
 Skor `table_cell_acc` dokumen nyata rendah karena dua dari tiga dokumen bertabel menyimpan tabelnya sebagai gambar, dan OCR belum didukung.
 
-Cara menjalankan benchmark sendiri ada di [`bench/`](bench/). PDF jurnal nyata tidak disertakan karena hak cipta.
+Cara menjalankan benchmark sendiri ada di [`bench/`](https://github.com/yann-gamedev/caecilia-scribe/tree/main/bench). PDF jurnal nyata tidak disertakan karena hak cipta.
 
 ## Keterbatasan
 
@@ -202,8 +202,8 @@ Cara menjalankan benchmark sendiri ada di [`bench/`](bench/). PDF jurnal nyata t
 
 ## Lisensi & Kredit
 
-Caecilia Scribe dirilis di bawah [Apache License 2.0](LICENSE). Hak cipta © 2026 Christian Bagus Prasetya.
+Caecilia Scribe dirilis di bawah [Apache License 2.0](https://github.com/yann-gamedev/caecilia-scribe/blob/main/LICENSE). Hak cipta © 2026 Christian Bagus Prasetya.
 
-Setiap distribusi ulang, baik dalam bentuk asli maupun hasil modifikasi, **wajib menyertakan file [NOTICE](NOTICE)** sesuai ketentuan Apache 2.0.
+Setiap distribusi ulang, baik dalam bentuk asli maupun hasil modifikasi, **wajib menyertakan file [NOTICE](https://github.com/yann-gamedev/caecilia-scribe/blob/main/NOTICE)** sesuai ketentuan Apache 2.0.
 
 Caecilia Scribe dibangun di atas [Docling](https://github.com/docling-project/docling) (MIT) untuk membaca tata letak PDF. Proyek ini sengaja tidak memakai dependency berlisensi GPL/AGPL, supaya tetap bisa dipakai di proyek apa pun.

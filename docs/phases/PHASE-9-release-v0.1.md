@@ -16,7 +16,8 @@
   - Catatan: contoh sebelum/sesudah dan `chunks.json` memakai PDF sintetis `syn-002` (bukan jurnal nyata, aman ditampilkan). Tabel benchmark diambil dari `bench/REPORT.md` (D-034/D-035). Keterbatasan ditambah dua dari temuan sebelumnya: blok kode kehilangan baris baru (D-007) dan penanda catatan kaki (D-015). Kredit Docling (MIT) dicek dari metadata paket.
 - [x] 9.2 `CHANGELOG.md` dengan entri v0.1.0.
   - Catatan: format Keep a Changelog, berbahasa Indonesia, merujuk nomor D-xxx. Tanggal entri 2026-12-22; sesuaikan bila publish ke PyPI (9.9) jatuh di hari lain.
-- [ ] 9.3 Pastikan `LICENSE` dan `NOTICE` masuk ke wheel dan sdist: `uv build`, lalu periksa isi arsipnya.
+- [x] 9.3 Pastikan `LICENSE` dan `NOTICE` masuk ke wheel dan sdist: `uv build`, lalu periksa isi arsipnya.
+  - Catatan: wheel menyimpan keduanya di `dist-info/licenses/` dan METADATA mencantumkan `License-Expression: Apache-2.0` serta dua `License-File`. sdist berisi `LICENSE`, `NOTICE`, `PKG-INFO`, `README.md`, `pyproject.toml`, dan `src/`. Tidak ada PDF, `bench/`, `tests/`, atau `__pycache__`. Link relatif di README diganti URL GitHub absolut, karena README juga tampil di halaman PyPI.
 - [ ] 9.4 Ubah versi ke `0.1.0`.
 - [ ] 9.5 Jalankan seluruh checklist SPEC §13, laporkan hasilnya per butir.
 - [ ] 🧑 9.6 Buat akun pypi.org dan test.pypi.org, aktifkan 2FA, buat API token.
