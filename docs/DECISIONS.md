@@ -435,4 +435,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - Semua dokumen sintetis dan `real-001`, `real-003`, `real-004` menghasilkan byte yang sama seperti sebelumnya. Hanya `real-002` yang berubah, tepat di dua caption itu.
     - Perkiraan `heading_f1` `real-002` terhadap hasil Gemini yang belum dikoreksi naik dari 0,595 ke 0,629.
     - Test lengkap: 607 lulus.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-22)
