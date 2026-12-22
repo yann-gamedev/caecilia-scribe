@@ -11,7 +11,7 @@
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
 | 7 — CLI & API | ✅ Selesai | Di-merge ke `main`; D-023–D-025 disetujui |
 | 8 — Benchmark | ✅ Selesai | Di-merge ke `main`; D-026–D-035 disetujui. Susulan bebas: 🧑 8.5, 8.6, 8.8 |
-| 9 — Rilis v0.1 | ⏳ Aktif | |
+| 9 — Rilis v0.1 | ⏳ Aktif | 9.1 selesai |
 | 10 — MCP server (v0.2) | ⬜ Belum | |
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
