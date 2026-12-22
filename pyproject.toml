@@ -1,6 +1,6 @@
 [project]
 name = "caecilia-scribe"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "PDF to AI-ready Markdown converter: clean structure, no noise, RAG-ready chunks."
 readme = "README.md"
 requires-python = ">=3.10"
