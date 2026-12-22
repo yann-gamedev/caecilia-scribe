@@ -480,4 +480,4 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Skor `real-002` Scribe (GT draf): `heading_f1` 0,667 → 0,750, `noise_rate` 0,032 → 0,000, `text_sim` 0,709 → 0,717.
   - Rata-rata 14 dokumen: `heading_f1` 0,919 → 0,925, dan `noise_rate` 0,002 → 0,000, kini lebih baik dari `docling_raw` (0,002).
   - Test lengkap: 612 lulus.
-- Disetujui: menunggu
+- Disetujui: pemilik (2026-12-22)
