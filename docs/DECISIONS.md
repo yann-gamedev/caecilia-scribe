@@ -306,3 +306,109 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
 
   Test otomatis menjalankan CLI di proses terpisah dengan `PYTHONIOENCODING=cp1252`, sehingga skenario ini juga teruji di macOS/Linux.
 - Disetujui: pemilik (2026-12-21)
+
+## D-026 — Detail metrik benchmark (2026-12-21)
+- Konteks: SPEC §10.5 menyebut lima metrik dan cara singkatnya, tetapi belum menjawab cara membaca Markdown dari berbagai sistem, cara memasangkan tabel, sumber header/footer GT untuk `noise_rate`, dan nilai saat metrik tidak berlaku. GT sintetis memakai Markdown ala Pandoc (front matter YAML, grid table dengan sel gabungan, caption `: Tabel …`, `$$…$$`, `[^1]`).
+- Keputusan:
+  - **Pembaca Markdown sendiri** (`bench/mdparse.py`), tanpa dependency baru. Dibaca per baris: front matter YAML, heading ATX, tabel pipe dan grid table Pandoc, blok kode berpagar, paragraf. Isi sel gabungan diulang di setiap posisi yang ditutupinya, sama seperti renderer Scribe. Markdown inline dibuang: tebal/miring, tautan, gambar (alt teks dipertahankan), penanda catatan kaki, HTML/komentar, backtick, tanda `$`. Penanda daftar, kutipan, caption `: ` dan definisi `[^n]: ` di awal baris juga dibuang. Teks dinormalisasi NFC dan spasinya dirapatkan. Soft hyphen dan karakter aneh lain **tidak** dibersihkan, supaya kesalahan sistem tetap terhitung.
+  - **`text_sim`**: `rapidfuzz` `Levenshtein.normalized_similarity` (dibagi panjang teks terpanjang) atas teks polos seluruh dokumen. `rapidfuzz` (MIT) dan `pyyaml` (MIT) sudah tercantum di extra `bench` sejak Fase 0.
+  - **`heading_f1`**: multiset pasangan (level, teks tanpa Markdown inline, huruf kecil). Dua dokumen tanpa heading = 1,0.
+  - **`table_cell_acc`**: tabel GT dipasangkan satu-satu dengan tabel output secara greedy berdasarkan `fuzz.ratio` teks tabel yang diratakan, minimal 50. Sel dibandingkan per kolom setelah baris-baris kedua tabel disejajarkan berurutan (seperti penyejajaran urutan: tiap baris dipakai sekali, tidak bersilang, celah tanpa biaya) supaya sel yang cocok paling banyak. Dengan begitu satu baris yang hilang atau header dua baris yang diratakan (D-013) hanya mengurangi sel di baris itu, tidak menggeser seluruh tabel. Pada syn-006, perbandingan per posisi murni memberi 0,636 dan penyejajaran memberi 0,836. Hasilnya rata-rata proporsi per tabel yang berpasangan. `None` bila GT tidak punya tabel; 0,0 bila GT punya tabel tetapi tidak ada yang berpasangan. Hanya tabel pipe dan grid yang dikenali; tabel HTML dianggap tidak ada.
+  - **`noise_rate`**: header/footer dibaca dari front matter GT. Header: `journal` dan `header` (teks atau daftar teks). Footer: `footer` (regex atau daftar regex) ditambah footer bawaan template sintetis (`single-column` → nomor halaman, `two-column-journal` → `Halaman N`, `long-table` → `- N -`). Baris dihitung noise bila sama dengan, diawali, diakhiri, atau mirip ≥ 90 (`fuzz.ratio`, tanpa beda huruf besar/kecil) dengan header; atau bila seluruh barisnya cocok dengan regex footer. Baris di dalam tabel dan blok kode tidak dihitung. `None` bila front matter GT tidak menyebut header maupun footer. Untuk GT nyata (8.8), pemilik cukup menambahkan `header:` dan `footer:` di front matter.
+  - **`order_score`**: paragraf GT, berurutan, dipasangkan dengan paragraf output yang belum terpakai dengan `fuzz.ratio` tertinggi (≥ 80; seri → yang lebih awal). Nilainya Kendall tau-a urutan pasangan itu. `None` bila pasangan kurang dari dua.
+  - Nilai `None` ditampilkan "—" di laporan dan tidak ikut dirata-rata.
+  - Modul benchmark saling meng-import sebagai modul sejajar (`import metrics`), karena skrip dijalankan dengan `uv run python bench/<skrip>.py`. Untuk test, folder `bench` ditambahkan ke `pythonpath` pytest.
+- Disetujui: pemilik (2026-12-21)
+
+## D-027 — Runner benchmark dan sistem eksternal (2026-12-21)
+- Konteks: SPEC §10.6 hanya menyebut `bench/run.py --systems scribe,docling_raw` dan bahwa sistem eksternal "cukup dibaca dari `results/`". Lokasi PDF per `kind`, perilaku saat PDF tidak ada, dan format file AI belum diatur.
+- Keputusan:
+  - Bagian bersama ada di `bench/benchlib.py`: pemuat dan pemeriksa `manifest.yaml` (id unik, `kind` = `synthetic`/`real`, `features` berupa daftar), lokasi file, dan daftar sistem. PDF sintetis dibaca dari `datasets/synthetic/pdf/<id>.pdf`, PDF nyata dari `datasets/real/<id>.pdf`.
+  - `run.py` punya opsi `--systems` (bawaan `scribe,docling_raw`), `--ids`, dan `--root` (folder benchmark lain, untuk test). `scribe` = `convert()` dengan opsi bawaan, jadi hasilnya sama byte-per-byte dengan CLI. `docling_raw` = `export_raw_markdown()` yang sudah ada sejak Fase 3. Hasil selalu ditimpa dan ditulis UTF-8 dengan akhir baris `\n`.
+  - Dokumen yang PDF-nya tidak ada (PDF nyata tidak ada di git) dilewati dengan pesan `LEWATI`, bukan dianggap gagal. Kegagalan satu dokumen dicatat `GAGAL` dan dokumen lain tetap dikerjakan. Kode keluar: 0 berhasil, 1 ada yang gagal, 2 argumen atau manifest salah.
+  - Sistem eksternal (`gemini`, `chatgpt`, `claude`) tidak pernah dijalankan. `run.py --systems gemini,…` hanya menghitung dokumen yang sudah punya hasil dan menyebut yang belum.
+  - File hasil dibaca dengan toleran (`read_markdown`): BOM UTF-8 dan akhir baris Windows diterima. Bila seluruh file hanya satu blok berpagar berlabel `markdown`/`md` atau tanpa label (kebiasaan asisten AI), pagarnya dibuang. Blok berlabel bahasa lain tidak disentuh.
+  - `bench/results/` tetap di `.gitignore`, jadi hasil runner tidak ikut ter-commit.
+- Disetujui: pemilik (2026-12-21)
+
+## D-028 — Isi dan bentuk `bench/REPORT.md` (2026-12-21)
+- Konteks: SPEC §10.6 meminta tabel skor sistem × metrik, rata-rata per `features`, dan 5 dokumen terburuk. Dasar pengurutan "terburuk", sistem yang dilaporkan, dan perlakuan dokumen tanpa GT atau tanpa hasil belum diatur.
+- Keputusan:
+  - `report.py` tidak menjalankan apa pun. Ia hanya membaca `results/<sistem>/<id>.md` dan `gt/<id>.md`. Sistem bawaan adalah semua sistem yang dikenal dan punya folder hasil, dengan urutan tetap `scribe, docling_raw, gemini, chatgpt, claude`. Opsi: `--systems`, `--root`, `--out`.
+  - Isi laporan:
+    1. ringkasan (jumlah dokumen sintetis dan nyata, dokumen tanpa GT yang dilewati, sistem);
+    2. tabel sistem × metrik berisi rata-rata dan jumlah dokumen per sistem, ditambah daftar dokumen yang belum punya hasil per sistem;
+    3. rata-rata per fitur, satu tabel per metrik (baris = jenis *sintetis*/*nyata* lalu fitur menurut abjad, kolom = sistem);
+    4. 5 dokumen terburuk per sistem, diurutkan dari `text_sim` terendah karena metrik ini mencakup seluruh isi dokumen (seri → id);
+    5. lampiran berisi semua skor per dokumen.
+  - Angka ditulis 3 desimal. Nilai `None` ditulis "—" dan tidak ikut dirata-rata. Panah ↑/↓ menunjukkan arah yang lebih baik.
+  - Laporan tidak memuat tanggal atau waktu, jadi input yang sama menghasilkan byte yang sama.
+  - Bila tidak ada satu pun skor, laporan tidak ditulis dan skrip keluar dengan kode 2.
+  - `REPORT.md` pertama dibuat dan di-commit di tugas 8.9. Pada 8.4 laporan hanya diuji di luar repo. Hasil uji pada 10 dokumen sintetis:
+
+    | Sistem | text_sim | heading_f1 | table_cell_acc | noise_rate | order_score |
+    |---|---|---|---|---|---|
+    | scribe | 0,987 | 0,992 | 0,969 | 0,000 | 1,000 |
+    | docling_raw | 0,870 | 0,610 | 0,916 | 0,000 | 0,961 |
+
+    `noise_rate` keduanya 0, karena ekspor bawaan Docling juga membuang header dan footer halaman.
+- Disetujui: pemilik (2026-12-21)
+
+## D-029 — `diff_helper.py` dan draf prompt AI (2026-12-21)
+- Konteks: tugas 8.7 meminta alat yang menampilkan bagian yang berbeda di antara ketiga output AI. Tugas 8.6 meminta prompt yang sama untuk ketiga AI, ditulis di `bench/PROMPT.md`. Pemilik meminta drafnya sekarang.
+- Keputusan:
+  - **Satuan perbandingan:**
+    - setiap output dipotong menjadi heading (dengan tanda `#`, jadi beda level ikut terlihat), paragraf, blok kode, dan **baris** tabel;
+    - pemotongan memakai pembaca Markdown benchmark (`mdparse`), jadi teksnya sudah dinormalisasi sama seperti di metrik.
+  - **Penyejajaran:**
+    - sistem pertama yang punya file menjadi acuan;
+    - satuan sistem lain disejajarkan berurutan ke satuan acuan dengan pemrograman dinamis yang memaksimalkan total `fuzz.ratio` pasangan;
+    - dua satuan hanya dipasangkan bila skornya ≥ 60. Batas ini sengaja lebih longgar dari batas 80 pada metrik, supaya versi yang sedikit berbeda tetap tampil berdampingan.
+  - **Isi laporan (hanya yang perlu dicek):**
+    - bagian acuan yang ditulis berbeda atau tidak ada di sistem lain: versi acuan ditampilkan utuh, versi sistem lain ditampilkan sebagai diff kata (`[-…-]` dan `{+…+}`);
+    - bagian yang hanya ada di sistem lain, beserta letaknya;
+    - setiap bagian diberi nomor dan heading terdekat di atasnya, supaya mudah dicari di PDF;
+    - bagian yang ditulis sama oleh semua sistem tidak ditampilkan.
+  - **Perintah:** `uv run python bench/diff_helper.py [id …] [--systems …] [--out-dir …]`.
+    - Bawaannya semua dokumen `real` dan sistem `gemini,chatgpt,claude`.
+    - Dokumen dengan hasil kurang dari dua sistem dilewati.
+    - Hasil ditulis ke `results/_diff/<id>.md`, yang ikut di-`.gitignore` karena berisi teks jurnal.
+    - Alat ini tidak pernah menulis ke `gt/`.
+  - **Uji coba:** dijalankan pada output `scribe` dan `docling_raw` untuk syn-002 dan syn-005. Selesai dalam < 1 detik, dan perbedaannya (soft hyphen, level heading) terbaca jelas.
+  - **Draf `bench/PROMPT.md`:**
+    - prompt berbahasa Indonesia, dengan satu percakapan baru per dokumen;
+    - aturan prompt disamakan dengan cara metrik membaca Markdown: `#` untuk judul, `##`/`###`/`####` untuk heading, tabel pipe dengan isi sel gabungan diulang, caption sebagai paragraf, gambar hanya caption, rumus LaTeX `$$`, catatan kaki `[^n]`;
+    - header, footer, dan nomor halaman dibuang, dan kata yang dipenggal disambung;
+    - ada tabel "Catatan run" untuk mencatat model dan tanggal;
+    - ada contoh front matter `header:`/`footer:` untuk GT nyata.
+- Disetujui: pemilik (2026-12-21)
+
+## D-030 — Kriteria `noise_rate` di "Selesai bila" Fase 8 (2026-12-21)
+- Konteks: kriteria selesai Fase 8 meminta rata-rata `noise_rate` Scribe **lebih baik** dari `docling_raw`. Pada 10 dokumen sintetis keduanya 0,000, karena ekspor bawaan Docling juga membuang header dan footer halaman. Bila hasil di data nyata juga seri, kriteria "lebih baik" tidak bisa dipenuhi walaupun Scribe tidak lebih buruk.
+- Keputusan: untuk `noise_rate`, kriteria dianggap terpenuhi bila Scribe **tidak lebih buruk** dari `docling_raw` (≤). `text_sim` dan `heading_f1` tetap harus lebih baik.
+- Disetujui: pemilik (2026-12-21)
+
+## D-031 — Data nyata awal dan perbaikan pembaca tabel (2026-12-21)
+- Konteks: pemilik memasukkan 4 PDF nyata, beserta hasil Gemini dan ChatGPT untuk 3 di antaranya. Nama filenya belum sesuai id manifest. Pemeriksaan juga menemukan bug di `mdparse`.
+- Keputusan (disetujui pemilik saat pemeriksaan):
+  - **Id dokumen.** PDF dan hasil AI diganti namanya menjadi id tetap. Keempatnya dicatat di `manifest.yaml`:
+
+    | Id | Dokumen |
+    |---|---|
+    | `real-001` | Karimah Tauhid 3(2) 2024 |
+    | `real-002` | Jar's 1(2) 2023, C4.5 |
+    | `real-003` | Makalah IF2120 ITB, Minesweeper |
+    | `real-004` | *Attention Is All You Need*, arXiv v7 |
+  - **Lisensi.** Tidak satu pun PDF mencantumkan lisensi CC. `real-004` hanya mengizinkan reproduksi tabel dan gambarnya. Karena itu keempatnya dicatat `license: "private"`, dan PDF serta GT-nya tidak boleh di-commit. `source_url` artikel yang belum diketahui ditulis `null` dengan TODO untuk pemilik.
+  - **Fitur.** Fitur diisi dari pemeriksaan halaman PDF. Ditambahkan tiga tag baru ke daftar di `manifest.yaml`:
+    - `running_footer`: footer berulang yang bukan nomor halaman;
+    - `watermark`: misalnya cap arXiv di tepi halaman;
+    - `english`: dokumen berbahasa Inggris. Dokumen berbahasa Indonesia tidak diberi tag bahasa.
+  - **Perbaikan `mdparse`.** Baris yang diawali `|` baru dibaca sebagai tabel pipe bila baris kedua adalah pemisah `|---|`, sesuai GFM.
+    - Sebelumnya, keterangan rumus `|S| : Jumlah kasus dalam S` di hasil Gemini `real-001` terbaca sebagai tabel.
+    - Grid table Pandoc tidak terpengaruh.
+    - Ini melengkapi aturan pembacaan Markdown di D-026.
+  - **Catatan untuk pemilik.** Hasil ChatGPT tidak mengikuti format `PROMPT.md`: baris dipotong-potong, tabel ditulis dalam format "simple table" Pandoc, dan rumus memakai `\(…\)`.
+    - Pembaca benchmark sengaja tidak ditambah dukungan untuk format itu, karena prompt meminta tabel pipe. Akibatnya, tabel ChatGPT tidak terbaca sebagai tabel.
+    - Pemilik akan memutuskan apakah ChatGPT dijalankan ulang.
+- Disetujui: pemilik (2026-12-21)
