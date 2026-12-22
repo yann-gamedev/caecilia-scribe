@@ -135,3 +135,60 @@ def test_labelled_furniture_does_not_count_towards_the_warning() -> None:
     out = apply(doc, OPTS)
     assert texts(out) == ["Isi halaman 1.", "Isi halaman 2."]
     assert out.warnings == []
+
+
+# --- Masthead on page 1 (D-035) ------------------------------------------------
+
+
+def masthead_page(**title_kw: object) -> list[dict]:
+    """Layout of real-002 page 1: journal name between two logos, article title below."""
+    title = {
+        "type": "heading",
+        "text": "PENERAPAN DATA MINING",
+        "level": 1,
+        "bbox": box(0.076, 0.227, 0.923, 0.294),
+        **title_kw,
+    }
+    return [
+        {"type": "figure", "bbox": box(0.069, 0.081, 0.212, 0.183)},
+        para("Jar's 1(2) (Juni 2023) 1-7 P-ISSN : 2985-3079", bbox=box(0.321, 0.069, 0.697, 0.081)),
+        {
+            "type": "heading",
+            "text": "Jurnal Advance Research Informatika",
+            "level": 1,
+            "bbox": box(0.258, 0.12, 0.759, 0.137),
+        },
+        para("Informatika dan Sistem Informasi", bbox=box(0.335, 0.144, 0.682, 0.16)),
+        para(
+            "https://www.ejournalwiraraja.com/index.php/JARS", bbox=box(0.301, 0.187, 0.716, 0.199)
+        ),
+        title,
+        para("IDDRUS, DEWI WULAN SARI", bbox=box(0.344, 0.311, 0.655, 0.326)),
+        {"type": "figure", "bbox": box(0.818, 0.082, 0.91, 0.184)},
+        para("Isi halaman dua.", page=2, bbox=MIDDLE),
+    ]
+
+
+def test_masthead_beside_logos_on_page_1_is_removed() -> None:
+    out = apply(make_doc(*masthead_page()), OPTS)
+    assert texts(out) == ["PENERAPAN DATA MINING", "IDDRUS, DEWI WULAN SARI", "Isi halaman dua."]
+    assert "figure" not in {b.type for b in out.blocks}
+    assert out.warnings == []
+
+
+def test_masthead_is_kept_when_no_heading_lies_below_the_logos() -> None:
+    doc = make_doc(*masthead_page(type="paragraph", level=None))
+    assert len(apply(doc, OPTS).blocks) == len(doc.blocks)
+
+
+def test_large_figure_at_top_is_not_a_logo() -> None:
+    specs = masthead_page()
+    specs[0] = {"type": "figure", "bbox": box(0.069, 0.081, 0.6, 0.183)}
+    specs[7] = {"type": "figure", "bbox": box(0.1, 0.5, 0.4, 0.6)}
+    assert len(apply(make_doc(*specs), OPTS).blocks) == len(specs)
+
+
+def test_logo_band_is_only_checked_on_page_1() -> None:
+    specs = [{**s, "page": 2} for s in masthead_page()[:-1]]
+    specs.insert(0, para("Halaman satu.", page=1, bbox=MIDDLE))
+    assert len(apply(make_doc(*specs), OPTS).blocks) == len(specs)

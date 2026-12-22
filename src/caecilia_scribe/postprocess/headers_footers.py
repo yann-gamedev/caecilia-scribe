@@ -11,6 +11,15 @@
 3. A warning is added when the zone heuristic of step 2 removed more than 30% of all blocks.
    Blocks the parser already labelled as furniture do not count (D-012), so short documents
    with real headers and footers do not raise a false alarm.
+
+Addition approved by the owner (D-035): the journal masthead on page 1 is removed. Logos are
+small figures (at most `LOGO_MAX_WIDTH` x `LOGO_MAX_HEIGHT`) whose bottom edge lies in the top
+`MASTHEAD_ZONE` of page 1. Every page-1 block lying entirely within their vertical band,
+widened by `BAND_TOLERANCE`, is masthead and is removed together with the logos (real-002:
+journal name, subtitle and URL between two logos, which Docling labels as a heading and so
+became the document title). Nothing is removed unless a `heading` or `title` starts below the
+band, so a title that sits beside a logo is never lost. These blocks do not count towards the
+warning of step 3.
 """
 
 from __future__ import annotations
@@ -29,6 +38,10 @@ BOTTOM_ZONE = 0.92
 MIN_PAGES = 3
 MIN_PAGE_RATIO = 0.5
 WARN_RATIO = 0.30
+MASTHEAD_ZONE = 0.30
+LOGO_MAX_WIDTH = 0.25
+LOGO_MAX_HEIGHT = 0.15
+BAND_TOLERANCE = 0.02
 
 _DIGITS = re.compile(r"\d+")
 _SPACES = re.compile(r"\s+")
@@ -65,6 +78,33 @@ def _in_zone(block: Block) -> bool:
     return box is not None and (box.y1 < TOP_ZONE or box.y0 > BOTTOM_ZONE)
 
 
+def _is_logo(block: Block) -> bool:
+    box = block.bbox
+    return (
+        block.type == "figure"
+        and block.page == 1
+        and box is not None
+        and box.y1 <= MASTHEAD_ZONE
+        and box.x1 - box.x0 <= LOGO_MAX_WIDTH
+        and box.y1 - box.y0 <= LOGO_MAX_HEIGHT
+    )
+
+
+def masthead_ids(doc: Document) -> set[str]:
+    """Ids of the page-1 logos and the blocks within their vertical band (D-035)."""
+    logos = [b for b in doc.blocks if _is_logo(b)]
+    if not logos:
+        return set()
+    top = min(b.bbox.y0 for b in logos if b.bbox) - BAND_TOLERANCE
+    bottom = max(b.bbox.y1 for b in logos if b.bbox) + BAND_TOLERANCE
+    page1 = [b for b in doc.blocks if b.page == 1 and b.bbox is not None]
+    if not any(
+        b.type in ("heading", "title") and b.bbox is not None and b.bbox.y0 > bottom for b in page1
+    ):
+        return set()
+    return {b.id for b in page1 if b.bbox is not None and b.bbox.y0 >= top and b.bbox.y1 <= bottom}
+
+
 def apply(doc: Document, opts: ConvertOptions) -> Document:
     total = len(doc.blocks)
     zone_blocks = [b for b in doc.blocks if b.type == "paragraph" and _in_zone(b)]
@@ -78,7 +118,12 @@ def apply(doc: Document, opts: ConvertOptions) -> Document:
     heuristic = {
         b.id for b in zone_blocks if normalize_key(b.text) in repeated or _is_furniture_text(b.text)
     }
-    doc.blocks = [b for b in doc.blocks if b.type not in FURNITURE_TYPES and b.id not in heuristic]
+    masthead = masthead_ids(doc)
+    doc.blocks = [
+        b
+        for b in doc.blocks
+        if b.type not in FURNITURE_TYPES and b.id not in heuristic and b.id not in masthead
+    ]
     if total and len(heuristic) / total > WARN_RATIO:
         doc.warnings.append(
             f"Aturan headers_footers membuang {len(heuristic)} dari {total} blok (lebih dari "

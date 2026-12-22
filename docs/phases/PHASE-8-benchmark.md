@@ -27,7 +27,8 @@
   - Catatan: 14 dokumen (10 sintetis, 4 nyata dengan GT draf). `report.py` kini mencantumkan GT draf di bagian atas laporan. Hasil dan bias GT draf di D-034.
 - [x] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
   - Progres (2026-12-22): temuan run sementara, caption dua baris yang baris keduanya terbaca sebagai heading, sudah diperbaiki atas permintaan pemilik dengan aturan ke-8 `caption_merge` (D-033).
-  - Hasil 8.9: rata-rata Scribe tidak kalah dari `docling_raw` pada metrik mana pun. Temuan masthead `real-002` dicatat sebagai usulan di D-034 dan menunggu keputusan pemilik.
+  - Hasil 8.9: rata-rata Scribe tidak kalah dari `docling_raw` pada metrik mana pun. Temuan masthead `real-002` dicatat sebagai usulan di D-034.
+  - Susulan (2026-12-22): masthead halaman 1 dibuang oleh `headers_footers` atas permintaan pemilik (D-035). `REPORT.md` diperbarui.
 
 ## Selesai bila
 

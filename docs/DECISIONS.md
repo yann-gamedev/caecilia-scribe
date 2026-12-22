@@ -465,4 +465,19 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
     - `real-002`: masthead jurnal (`Jurnal Advance Research Informatika`) dipilih sebagai judul dokumen oleh aturan judul D-012, dan judul artikel menjadi heading. Masthead juga masih keluar sebagai teks (noise 0,032; `docling_raw` 0,035). Usulan: aturan `headers_footers` mengenali masthead halaman 1. Perlu keputusan terpisah.
     - `real-003`: `text_sim` Scribe 0,960, sedikit di bawah `docling_raw` 0,963. Selisihnya 0,003 dan belum dianalisis.
     - `table_cell_acc` dokumen nyata rendah (0,282) karena tabel di `real-002` dan `real-003` berbentuk gambar. Ini batasan tanpa OCR (D-032).
-- Disetujui: pemilik (2026-12-22), kecuali usulan perbaikan masthead yang menunggu keputusan
+- Disetujui: pemilik (2026-12-22). Usulan perbaikan masthead dikerjakan atas permintaan pemilik sebagai D-035.
+
+## D-035 — Masthead jurnal di halaman 1 dibuang oleh `headers_footers` (2026-12-22)
+- Konteks: temuan 8.10 di D-034. Di `real-002`, nama jurnal di masthead halaman 1 (`Jurnal Advance Research Informatika`) diberi label heading oleh Docling. Akibatnya aturan judul D-012 memilihnya sebagai judul dokumen, dan judul artikel turun menjadi heading level 2. Subjudul jurnal, URL, baris `Jar's 1(2) …`, dan dua logo juga ikut keluar sebagai isi. Pemilik meminta perbaikan ini dikerjakan sekarang.
+- Keputusan: aturan `headers_footers` mendapat langkah tambahan. Ini menambah SPEC §6.2, seperti tambahan D-011 dan D-012.
+  - **Logo:** `figure` di halaman 1 dengan tepi bawah di 30% teratas halaman, lebar ≤ 0,25, dan tinggi ≤ 0,15.
+  - **Masthead:** setiap blok halaman 1 yang seluruhnya berada di pita vertikal logo, dilebarkan 0,02 ke atas dan ke bawah. Blok ini dibuang bersama logonya.
+  - **Pengaman:** langkah ini tidak berjalan bila tidak ada `heading` atau `title` yang dimulai di bawah pita. Dengan begitu, judul yang berada di samping logo tidak ikut terbuang.
+  - **Peringatan:** blok masthead tidak dihitung dalam peringatan "> 30% blok dibuang".
+- Hasil uji:
+  - Hanya output `real-002` yang berubah. Semua dokumen sintetis dan `real-001`, `real-003`, `real-004` menghasilkan byte yang sama.
+  - Judul `real-002` kini judul artikel, dan masthead serta logo hilang dari output.
+  - Skor `real-002` Scribe (GT draf): `heading_f1` 0,667 → 0,750, `noise_rate` 0,032 → 0,000, `text_sim` 0,709 → 0,717.
+  - Rata-rata 14 dokumen: `heading_f1` 0,919 → 0,925, dan `noise_rate` 0,002 → 0,000, kini lebih baik dari `docling_raw` (0,002).
+  - Test lengkap: 612 lulus.
+- Disetujui: menunggu
