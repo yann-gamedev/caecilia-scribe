@@ -41,6 +41,8 @@
 - [ ] 9.8 Uji instalasi dari TestPyPI di virtualenv baru (Windows): `caecilia-scribe convert` pada satu PDF sintetis.
 - [ ] 🧑 9.9 Publish ke PyPI: `uv publish`.
 - [ ] 🧑 9.10 Tag `v0.1.0` dan buat GitHub Release berisi ringkasan + cuplikan benchmark.
+- [x] 9.11 Tambahan atas permintaan pemilik: halaman proyek statis di `site/` (D-040).
+  - Catatan: diperiksa di lebar 1280 dan 375 piksel. Diterbitkan lewat GitHub Pages atas persetujuan pemilik (2026-12-25).
 
 ## Selesai bila
 

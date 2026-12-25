@@ -547,3 +547,13 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Setiap action dikunci ke SHA commit, dan token workflow hanya bisa membaca isi repo.
 - Hasil: run pertama lulus di semua kombinasi.
 - Disetujui: pemilik (2026-12-25)
+
+## D-040 — Halaman proyek di `site/` (2026-12-25)
+- Konteks: pemilik ingin web yang enak dilihat. PRD menaruh web app di ROADMAP, jadi yang dibuat sekarang hanya halaman statis. Tidak ada unggah PDF dan tidak ada server.
+- Keputusan:
+  - `site/` berisi HTML, CSS, dan sedikit JavaScript tanpa framework dan tanpa dependency baru. Font Plus Jakarta Sans dimuat dari Google Fonts, dengan font sistem sebagai cadangan.
+  - Demo memakai `syn-002`, dokumen sintetis milik proyek, supaya tidak ada masalah hak cipta. `site/build_demo.py` mengisi demo dari hasil konversi sungguhan. Jalankan ulang bila aturan atau renderer berubah.
+  - Skor benchmark di halaman disalin manual dari `bench/REPORT.md` dan harus ikut diperbarui bila laporan berubah. Halaman hanya membandingkan dengan Docling, karena hasil Gemini dan ChatGPT baru ada untuk 3 sampai 4 dokumen.
+  - `.github/workflows/pages.yml` menerbitkan `site/` ke GitHub Pages saat `main` berubah. Pages perlu diaktifkan sekali di pengaturan repo, dengan sumber GitHub Actions.
+  - Perintah instal memakai GitHub. Ganti menjadi `pip install caecilia-scribe` setelah terbit di PyPI (9.9).
+- Disetujui: pemilik (2026-12-25), termasuk penerbitannya
