@@ -10,11 +10,30 @@
 | 5 — Renderer | ✅ Selesai | Di-merge ke `main`; D-013–D-015 disetujui |
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
 | 7 — CLI & API | ✅ Selesai | Di-merge ke `main`; D-023–D-025 disetujui |
-| 8 — Benchmark | ✅ Selesai | Di-merge ke `main`; D-026–D-035 disetujui. Susulan bebas: 🧑 8.5, 8.6, 8.8 |
-| 9 — Rilis v0.1 | ⏳ Aktif | |
+| 8 — Benchmark | ✅ Selesai | Di-merge ke `main`; D-026–D-035 disetujui. 8.5 selesai (10 dokumen nyata, D-036). Susulan bebas: 🧑 8.6, 8.8 |
+| 9 — Rilis v0.1 | ⏳ Aktif | 9.1–9.5 selesai; berikutnya tugas 🧑 9.6–9.7 (akun dan TestPyPI) |
 | 10 — MCP server (v0.2) | ⬜ Belum | |
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
 **Fase aktif:** 9
-**Terakhir diperbarui:** 2026-12-22
+**Terakhir diperbarui:** 2026-12-24
+
+## Rencana menuju rilis v0.1.0
+
+Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh keputusan pemilik dulu.
+
+| # | Langkah | Siapa | Keterangan |
+|---|---|---|---|
+| 1 | Perbaiki header berjalan yang lolos | ✅ 🤖 | Selesai 2026-12-24 (D-038). |
+| 2 | Uji di Linux | ❓🤖 | Syarat SPEC §13 yang belum terpenuhi. Usulan: GitHub Actions berisi lint dan test di Windows dan Linux. Ini diambil dari ROADMAP Fase 9, jadi perlu izin. |
+| 3 | Sesuaikan butir benchmark SPEC §13 | ❓ | SPEC meminta ≥ 10 dokumen nyata yang sudah dikoreksi. PDF sudah 10, GT baru 4 dan masih draf. Pilihannya: lengkapi GT (8.8), atau ubah SPEC sesuai D-034. |
+| 4 | Merge `phase-9-release` ke `main`, lalu push | 🧑 setuju, 🤖 jalankan | Gambar README baru tampil setelah langkah ini. |
+| 5 | Buat akun PyPI dan TestPyPI, 2FA, token (9.6) | 🧑 | Nama `caecilia-scribe` belum dipakai di PyPI per 2026-12-24. |
+| 6 | Sesuaikan tanggal `CHANGELOG.md`, `uv build` ulang | 🤖 | Build lama tidak memuat README baru. |
+| 7 | Publish ke TestPyPI (9.7) | 🧑 | |
+| 8 | Uji instalasi dari TestPyPI di virtualenv baru (9.8) | 🤖 | |
+| 9 | Publish ke PyPI (9.9) | 🧑 | |
+| 10 | Tag `v0.1.0` dan GitHub Release (9.10) | 🧑 | Setelah ini, badge versi PyPI bisa ditambahkan ke README. |
+
+Setelah v0.1.0: Fase 10 (MCP server, v0.2).

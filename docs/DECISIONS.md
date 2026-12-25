@@ -481,3 +481,58 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Rata-rata 14 dokumen: `heading_f1` 0,919 → 0,925, dan `noise_rate` 0,002 → 0,000, kini lebih baik dari `docling_raw` (0,002).
   - Test lengkap: 612 lulus.
 - Disetujui: pemilik (2026-12-22)
+
+## D-036 — Dataset nyata menjadi 10 dokumen (2026-12-24)
+- Konteks: pemilik kesulitan mengumpulkan jurnal (8.5) dan meminta agent melengkapinya sampai 10 dokumen. Sebelumnya baru ada 4, semuanya `private`.
+- Keputusan:
+  - **Syarat pemilihan.** Artikel berbahasa Indonesia, punya lapisan teks, lisensi Creative Commons-nya tertulis di halaman artikel, bidang dan tata letaknya beragam. Kandidat dicari lewat OpenAlex dan DOAJ. Situs yang menolak akses otomatis (HTTP 403) dilewati.
+  - **Dokumen baru:**
+
+    | Id | Sumber | Lisensi | Yang diuji |
+    |---|---|---|---|
+    | `real-005` | Lex Renaissance 4(2) 2019 (hukum) | CC BY-SA 4.0 | catatan kaki di hampir setiap halaman, header ganjil/genap |
+    | `real-006` | Jurnal Matematika UNAND 8(1) 2019 (statistika) | CC BY-SA 4.0 | banyak rumus, tabel berupa gambar, pemenggalan kata |
+    | `real-007` | TEKNIK 45(3) 2024 (teknik sipil) | CC BY-SA 4.0 | dua kolom dengan tabel selebar halaman |
+    | `real-008` | Wistara 3(2) 2020 (sastra) | CC BY 4.0 | dua kolom, tanda hubung nyasar di tengah baris |
+    | `real-009` | MALCOM 5(2) 2025 (informatika) | CC BY-SA 4.0 | heading tiga tingkat, enam tabel, masthead |
+    | `real-010` | ALCHEMY 21(2) 2025 (kimia) | CC BY-NC 4.0 | abstrak dengan kolom samping, sel gabungan |
+  - **Lisensi `real-005`.** Halaman jurnalnya menulis "CC BY 4.0", tetapi tautannya ke CC BY-SA 4.0. Yang dicatat adalah yang lebih ketat.
+  - **PDF tetap tidak di-commit**, walaupun SPEC §10.4 membolehkannya untuk lisensi CC. Yang di-commit hanya `manifest.yaml`.
+  - **`source_url` `real-001`–`real-003`** diisi. Lisensinya tetap `private`, karena halaman lisensinya belum diperiksa.
+  - **Test manifest** kini meminta 10 dokumen nyata, dan setiap dokumen nyata wajib punya `source_url`.
+  - **Belum ada GT** untuk enam dokumen baru, jadi skor di `REPORT.md` tidak berubah dan kriteria "≥ 10 dokumen nyata yang sudah dikoreksi" di SPEC §13 belum terpenuhi.
+- Temuan pada run pertama (header yang lolos diperbaiki di D-038):
+  - `real-006`: header halaman genap (`10 Ainun Mardiah Siregar dkk.`) lolos di 4 dari 8 halaman; satu di antaranya menjadi heading, tiga menjadi butir daftar. Identitas jurnal di halaman 1 juga lolos.
+  - `real-007`: header `TEKNIK, 45 (3), 2024, 248` lolos satu kali dan menjadi heading.
+  - Penyebab: heuristik SPEC §6.2 hanya memeriksa blok `paragraph` yang berada di 8% teratas halaman. Di `real-006`, header berada di 17–18% tinggi halaman (artikelnya dicetak di tengah kertas yang lebih besar), jadi di luar zona. Di `real-007`, header berada di dalam zona (6–7%), tetapi blok yang lolos berlabel heading.
+  - Perbaikannya dikerjakan sebagai D-038.
+  - `real-005`, `real-008`, `real-009`, `real-010`: tidak ada header atau footer yang lolos pada pola yang dicari.
+- Disetujui: menunggu
+
+## D-037 — Tampilan README (2026-12-24)
+- Konteks: pemilik meminta README dipercantik sebelum rilis.
+- Keputusan:
+  - Dua gambar SVG buatan sendiri di `docs/assets/`: `banner.svg` dan `alur.svg`. Tidak ada font atau gambar pihak ketiga. Latarnya solid, jadi terbaca di mode terang dan gelap.
+  - Gambar dirujuk dengan URL absolut ke branch `main`, karena README juga tampil di PyPI.
+  - Badge hanya berisi fakta tetap (lisensi, versi Python, berjalan lokal). Badge versi PyPI ditambahkan setelah paket terbit.
+  - Isi teknis dan angka benchmark tidak diubah.
+- Disetujui: menunggu
+
+## D-038 — Header berjalan yang salah label dibuang oleh `headers_footers` (2026-12-24)
+- Konteks: temuan di D-036. Header berjalan di `real-006` (halaman genap) dan `real-007` (halaman 4) dilabeli Docling sebagai heading atau butir daftar, sehingga ikut keluar sebagai isi. Pemilik meminta aturannya diperbaiki.
+- Keputusan: aturan `headers_footers` mendapat langkah tambahan. Ini menambah SPEC §6.2, seperti D-011, D-012, dan D-035.
+  - **Baris furnitur:** ketinggian tempat Docling mengenali `page_header` atau `page_footer` di halaman mana pun. Letaknya bebas, tidak harus di 8% tepi halaman.
+  - Sebuah `paragraph`, `heading`, atau `list_item` dibuang bila semua syarat ini terpenuhi:
+    - tepi atas dan bawahnya berselisih ≤ 0,01 dari baris furnitur itu;
+    - tidak ada isi lain di atasnya (untuk header) atau di bawahnya (untuk footer) pada halaman yang sama;
+    - teks ternormalisasinya muncul di baris itu pada ≥ 1/3 halaman dan minimal 3 halaman. Salinan yang sudah berlabel `page_header`/`page_footer` ikut dihitung.
+  - **Batas 1/3, bukan 1/2**, karena halaman ganjil dan genap sering memakai header berbeda, sehingga masing-masing muncul di kurang dari separuh halaman.
+  - **Usulan awal di D-036 tidak dipakai.** Memperluas zona ke area cetak dan memeriksa semua heading berisiko membuang isi, misalnya modul yang setiap halamannya diawali heading `Latihan n`. Tanpa header berlabel di baris yang sama, tidak ada yang dibuang.
+  - **Peringatan:** blok ini ikut dihitung dalam peringatan "> 30% blok dibuang".
+- Batasan: identitas jurnal di halaman 1 `real-006` (`Jurnal Matematika UNAND Vol. VIII …`) masih keluar sebagai teks. Bagian itu hanya muncul sekali dan tidak punya logo, jadi tidak terjangkau langkah ini maupun D-035.
+- Hasil uji:
+  - Hanya output `real-006` dan `real-007` yang berubah. Aturan lama dan baru dibandingkan pada hasil parse yang sama; 18 dokumen lain menghasilkan byte yang sama.
+  - `real-006`: keempat header hilang, dan satu paragraf yang terbelah oleh header kini tersambung. `real-007`: heading palsu hilang.
+  - Skor `REPORT.md` tidak berubah, karena kedua dokumen itu belum punya GT.
+  - Test: 9 kasus baru, termasuk kasus yang tidak boleh terbuang. Test lengkap: 621 lulus.
+- Disetujui: pemilik meminta perbaikan ini (2026-12-24); rincian aturannya menunggu persetujuan

@@ -12,9 +12,10 @@
   - Catatan 8.2–8.3: manifest dan lokasi file di `bench/benchlib.py`; detail di D-027. Uji nyata: 10 PDF sintetis × 2 sistem dalam ±3 menit, hasil `docling_raw` identik dengan sebelumnya, hasil `scribe` identik dengan CLI.
 - [x] 8.4 `bench/report.py` → `bench/REPORT.md`: tabel skor sistem × metrik, rata-rata per `features`, 5 dokumen dengan skor terburuk.
   - Catatan: detail di D-028. Diuji pada 10 dokumen sintetis di luar repo. `REPORT.md` pertama dibuat di 8.9.
-- [ ] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
+- [x] 🧑 8.5 Pilih 10–20 PDF jurnal dari Drive dengan fitur beragam (dua kolom, tabel, rumus, abstrak dwibahasa). Letakkan di `bench/datasets/real/` dan catat di `manifest.yaml` beserta lisensinya.
   - Progres (2026-12-21): 4 PDF masuk sebagai `real-001`–`real-004` (D-031). Target 10–20 dokumen.
   - Susulan bebas (D-034): tambahan jurnal bisa masuk kapan saja dan tidak menghalangi Fase 9.
+  - Selesai (2026-12-24): atas permintaan pemilik, agent menambah 6 artikel berlisensi CC sebagai `real-005`–`real-010`, sehingga totalnya 10 (D-036). `source_url` `real-001`–`real-003` juga sudah diisi.
 - [ ] 🧑 8.6 Konversi PDF nyata dengan Gemini, ChatGPT, dan Claude memakai **prompt yang sama** (tulis prompt-nya di `bench/PROMPT.md`), lalu simpan hasilnya di `bench/results/<sistem>/`.
   - Progres (2026-12-21): Gemini dan ChatGPT sudah ada untuk `real-001`, `real-003`, `real-004`. Belum ada: semua hasil Claude dan `real-002`. Hasil ChatGPT tidak mengikuti format `PROMPT.md` (D-031).
   - Susulan bebas (D-034): hasil ChatGPT dan Claude dilengkapi setelah layanan normal.
@@ -23,12 +24,14 @@
 - [ ] 🧑 8.8 Koreksi manual bagian yang berbeda ke PDF asli, lalu simpan sebagai `bench/gt/real-<id>.md`.
   - Catatan: tabel yang di PDF berupa gambar (mis. `real-002`, `real-003`) tetap ditulis di GT sebagai tabel pipe (D-032).
   - Progres (2026-12-22): agent menyusun draf GT `real-001`–`real-004` (`status: draft`, catatan di `bench/gt/real-<id>.notes.md`). Pemeriksaan pemilik menjadi susulan bebas (D-034).
+  - Progres (2026-12-24): `real-005`–`real-010` belum punya GT, jadi `report.py` melewatinya.
 - [x] 8.9 Jalankan benchmark penuh dan buat `REPORT.md` pertama.
   - Catatan: 14 dokumen (10 sintetis, 4 nyata dengan GT draf). `report.py` kini mencantumkan GT draf di bagian atas laporan. Hasil dan bias GT draf di D-034.
 - [x] 8.10 Bila Scribe kalah dari `docling_raw` pada metrik tertentu: analisis penyebabnya, usulkan perbaikan, tunggu persetujuan pemilik, lalu kerjakan.
   - Progres (2026-12-22): temuan run sementara, caption dua baris yang baris keduanya terbaca sebagai heading, sudah diperbaiki atas permintaan pemilik dengan aturan ke-8 `caption_merge` (D-033).
   - Hasil 8.9: rata-rata Scribe tidak kalah dari `docling_raw` pada metrik mana pun. Temuan masthead `real-002` dicatat sebagai usulan di D-034.
   - Susulan (2026-12-22): masthead halaman 1 dibuang oleh `headers_footers` atas permintaan pemilik (D-035). `REPORT.md` diperbarui.
+  - Susulan (2026-12-24): header berjalan yang salah label di `real-006` dan `real-007` dibuang oleh `headers_footers` atas permintaan pemilik (D-038).
 
 ## Selesai bila
 

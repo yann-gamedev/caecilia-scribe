@@ -192,3 +192,84 @@ def test_logo_band_is_only_checked_on_page_1() -> None:
     specs = [{**s, "page": 2} for s in masthead_page()[:-1]]
     specs.insert(0, para("Halaman satu.", page=1, bbox=MIDDLE))
     assert len(apply(make_doc(*specs), OPTS).blocks) == len(specs)
+
+
+# --- Mislabelled running headers on a known header line (D-038) ----------------
+
+LINE = box(0.2, 0.170, 0.8, 0.178)  # below TOP_ZONE: the article is printed on larger paper
+BODY = box(0.2, 0.194, 0.8, 0.880)
+FOOT_LINE = box(0.2, 0.902, 0.8, 0.912)
+
+
+def header(text: str, page: int, type_: str = "page_header", bbox: object = LINE) -> dict:
+    level = 1 if type_ == "heading" else None
+    return {"type": type_, "text": text, "page": page, "bbox": bbox, "level": level}
+
+
+def alternating_pages(even_type: str = "list_item") -> list[dict]:
+    """Layout of real-006: Docling labels the odd running header only, the even one is lost."""
+    specs = [para("Isi 1.", page=1, bbox=BODY)]
+    for page in range(2, 9):
+        if page % 2:
+            specs.append(header(f"Determinan Kejadian Stunting {page + 8}", page))
+        else:
+            specs.append(header(f"{page + 8} Ainun Mardiah Siregar dkk.", page, even_type))
+        specs.append(para(f"Isi {page}.", page=page, bbox=BODY))
+    return specs
+
+
+@pytest.mark.parametrize("even_type", ["heading", "list_item", "paragraph"])
+def test_mislabelled_header_on_a_known_header_line_is_removed(even_type: str) -> None:
+    out = apply(make_doc(*alternating_pages(even_type)), OPTS)
+    assert texts(out) == [f"Isi {p}." for p in range(1, 9)]
+
+
+def test_labelled_copies_count_as_repetitions() -> None:
+    # real-007: seven headers are labelled, one is a heading.
+    specs = []
+    for page in range(1, 9):
+        type_ = "heading" if page == 4 else "page_header"
+        specs.append(header(f"TEKNIK, 45 (3), 2024, {244 + page}", page, type_))
+        specs.append(para(f"Isi {page}.", page=page, bbox=BODY))
+    assert texts(apply(make_doc(*specs), OPTS)) == [f"Isi {p}." for p in range(1, 9)]
+
+
+def test_mislabelled_footer_on_a_known_footer_line_is_removed() -> None:
+    specs = []
+    for page in range(1, 6):
+        specs.append(para(f"Isi {page}.", page=page, bbox=BODY))
+        type_ = "page_footer" if page == 1 else "heading"
+        specs.append(header(f"Jurnal Kimia {page}", page, type_, FOOT_LINE))
+    assert texts(apply(make_doc(*specs), OPTS)) == [f"Isi {p}." for p in range(1, 6)]
+
+
+def test_repeated_top_heading_is_kept_without_a_labelled_header_on_its_line() -> None:
+    # A workbook whose pages all start with "Latihan n" must not lose its headings.
+    specs = []
+    for page in range(1, 6):
+        specs.append(header(f"Latihan {page}", page, "heading"))
+        specs.append(para(f"Isi {page}.", page=page, bbox=BODY))
+    specs.append(header("Jurnal", 1, "page_header", TOP))
+    out = apply(make_doc(*specs), OPTS)
+    assert [t for t in texts(out) if t.startswith("Latihan")] == [
+        f"Latihan {p}" for p in range(1, 6)
+    ]
+
+
+def test_heading_on_the_header_line_is_kept_when_not_repeated() -> None:
+    specs = alternating_pages()
+    specs[1] = header("2. Tinjauan Pustaka", 2, "heading")
+    assert "2. Tinjauan Pustaka" in texts(apply(make_doc(*specs), OPTS))
+
+
+def test_block_on_the_header_line_is_kept_when_body_lies_above_it() -> None:
+    specs = alternating_pages()
+    above = [para(f"Awal {p}.", page=p, bbox=box(0.2, 0.1, 0.8, 0.16)) for p in (2, 4, 6, 8)]
+    out = texts(apply(make_doc(*specs, *above), OPTS))
+    assert sum(t.endswith("Ainun Mardiah Siregar dkk.") for t in out) == 4
+
+
+def test_mislabelled_header_on_two_pages_only_is_kept() -> None:
+    specs = alternating_pages()[:9]  # pages 1-5: the even header appears twice
+    out = texts(apply(make_doc(*specs), OPTS))
+    assert sum(t.endswith("Ainun Mardiah Siregar dkk.") for t in out) == 2

@@ -5,7 +5,7 @@ Metrik: SPEC §10.5, detail perhitungan di `docs/DECISIONS.md` D-026.
 ↑ makin besar makin baik, ↓ makin kecil makin baik, — tidak berlaku atau tidak ada data.
 
 - Dokumen dinilai: 14 (sintetis 10, nyata 4)
-- Dokumen tanpa ground truth (dilewati): —
+- Dokumen tanpa ground truth (dilewati): real-005, real-006, real-007, real-008, real-009, real-010
 - Sistem: scribe, docling_raw, gemini, chatgpt
 - Ground truth draf, belum diperiksa pemilik: real-001, real-002, real-003, real-004
 

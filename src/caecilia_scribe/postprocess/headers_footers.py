@@ -20,6 +20,17 @@ journal name, subtitle and URL between two logos, which Docling labels as a head
 became the document title). Nothing is removed unless a `heading` or `title` starts below the
 band, so a title that sits beside a logo is never lost. These blocks do not count towards the
 warning of step 3.
+
+Addition approved by the owner (D-038): running headers and footers that Docling mislabels on
+some pages are removed wherever they sit on the page. The evidence is a *furniture line*: the
+height at which the parser labelled a `page_header` (or `page_footer`) on any page. A
+`paragraph`, `heading` or `list_item` on such a line (both edges within `LINE_TOLERANCE`) is
+removed when nothing but furniture lies above it (below it, for a footer) and its normalized
+text sits on that line on at least a third of the pages and on at least 3 pages. Labelled
+copies count as repetitions. A third rather than a half, because odd and even pages often carry
+different headers (real-006). Without a labelled header on the same line nothing is removed, so
+a workbook whose pages all start with "Latihan n" keeps its headings. These blocks count
+towards the warning of step 3.
 """
 
 from __future__ import annotations
@@ -28,7 +39,7 @@ import math
 import re
 from collections import defaultdict
 
-from caecilia_scribe.models import Block, ConvertOptions, Document
+from caecilia_scribe.models import BBox, Block, ConvertOptions, Document
 from caecilia_scribe.postprocess._common import FURNITURE_TYPES
 
 RULE_ID = "headers_footers"
@@ -42,6 +53,9 @@ MASTHEAD_ZONE = 0.30
 LOGO_MAX_WIDTH = 0.25
 LOGO_MAX_HEIGHT = 0.15
 BAND_TOLERANCE = 0.02
+LINE_TOLERANCE = 0.01
+LINE_PAGE_RATIO = 1 / 3
+LINE_TYPES = frozenset({"paragraph", "heading", "list_item"})
 
 _DIGITS = re.compile(r"\d+")
 _SPACES = re.compile(r"\s+")
@@ -105,6 +119,51 @@ def masthead_ids(doc: Document) -> set[str]:
     return {b.id for b in page1 if b.bbox is not None and b.bbox.y0 >= top and b.bbox.y1 <= bottom}
 
 
+def _same_line(a: BBox, b: BBox) -> bool:
+    return abs(a.y0 - b.y0) <= LINE_TOLERANCE and abs(a.y1 - b.y1) <= LINE_TOLERANCE
+
+
+def _is_outermost(block: Block, content: list[Block], label: str) -> bool:
+    """No content block of the same page lies above ``block`` (below it, for a footer)."""
+    box = block.bbox
+    others = [b.bbox for b in content if b.page == block.page and b.id != block.id and b.bbox]
+    if box is None:
+        return False
+    if label == "page_header":
+        return all(other.y1 > box.y0 for other in others)
+    return all(other.y0 < box.y1 for other in others)
+
+
+def mislabelled_ids(doc: Document) -> set[str]:
+    """Ids of running headers/footers the parser labelled as content on some pages (D-038)."""
+    content = [b for b in doc.blocks if b.type not in FURNITURE_TYPES]
+    threshold = max(MIN_PAGES, math.ceil(LINE_PAGE_RATIO * doc.page_count))
+    found: set[str] = set()
+    for label in ("page_header", "page_footer"):
+        labelled = [b for b in doc.blocks if b.type == label and b.bbox is not None]
+        candidates = [
+            b
+            for b in content
+            if b.type in LINE_TYPES
+            and b.bbox is not None
+            and any(_same_line(b.bbox, known.bbox) for known in labelled if known.bbox)
+            and _is_outermost(b, content, label)
+        ]
+        for block in candidates:
+            key = normalize_key(block.text)
+            pages = {
+                b.page
+                for b in labelled + candidates
+                if block.bbox
+                and b.bbox
+                and _same_line(b.bbox, block.bbox)
+                and normalize_key(b.text) == key
+            }
+            if len(pages) >= threshold:
+                found.add(block.id)
+    return found
+
+
 def apply(doc: Document, opts: ConvertOptions) -> Document:
     total = len(doc.blocks)
     zone_blocks = [b for b in doc.blocks if b.type == "paragraph" and _in_zone(b)]
@@ -117,7 +176,7 @@ def apply(doc: Document, opts: ConvertOptions) -> Document:
 
     heuristic = {
         b.id for b in zone_blocks if normalize_key(b.text) in repeated or _is_furniture_text(b.text)
-    }
+    } | mislabelled_ids(doc)
     masthead = masthead_ids(doc)
     doc.blocks = [
         b
