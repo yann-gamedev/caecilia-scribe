@@ -4,7 +4,7 @@ Semua perubahan penting pada Caecilia Scribe dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), dan versi mengikuti [Semantic Versioning](https://semver.org/lang/id/). Rincian setiap keputusan ada di [`docs/DECISIONS.md`](docs/DECISIONS.md), dengan nomor D-xxx.
 
-## [0.1.0] — 2026-12-22
+## [0.1.0] — 2026-12-25
 
 Rilis pertama.
 
@@ -34,7 +34,7 @@ Rilis pertama.
 - **CLI** `caecilia-scribe`, dengan pesan berbahasa Indonesia (D-023–D-025):
   - `convert` untuk satu file atau satu folder, termasuk `--recursive`, `--chunks`, `--overwrite`, dan `--strict`;
   - `info` untuk versi dan lokasi model.
-- **Benchmark** di `bench/` (D-026–D-038):
+- **Benchmark** di `bench/` (D-026–D-038, D-041):
   - generator PDF sintetis;
   - lima metrik (`text_sim`, `heading_f1`, `table_cell_acc`, `noise_rate`, `order_score`);
   - runner untuk Scribe dan `docling_raw`, serta pembaca hasil AI eksternal;

@@ -30,7 +30,7 @@ Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh 
 | 3 | Sesuaikan butir benchmark SPEC §13 | ✅ | Selesai 2026-12-25 (D-041). Koreksi GT (8.8) dilanjutkan setelah rilis. |
 | 4 | Merge `phase-9-release` ke `main`, lalu push | ✅ | Selesai 2026-12-25. |
 | 5 | Buat akun PyPI dan TestPyPI, 2FA, token (9.6) | 🧑 | Nama `caecilia-scribe` belum dipakai di PyPI per 2026-12-24. |
-| 6 | Sesuaikan tanggal `CHANGELOG.md`, `uv build` ulang | 🤖 | Build lama tidak memuat README baru. |
+| 6 | Sesuaikan tanggal `CHANGELOG.md`, `uv build` ulang | ✅ 🤖 | Selesai 2026-12-25. Paket di `dist/` sudah diuji di virtualenv bersih. Sesuaikan tanggal lagi bila 9.9 jatuh di hari lain. |
 | 7 | Publish ke TestPyPI (9.7) | 🧑 | |
 | 8 | Uji instalasi dari TestPyPI di virtualenv baru (9.8) | 🤖 | |
 | 9 | Publish ke PyPI (9.9) | 🧑 | |

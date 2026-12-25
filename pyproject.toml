@@ -30,7 +30,9 @@ bench = ["rapidfuzz", "pyyaml"]
 dev = ["markdown-it-py", "pytest", "pytest-cov", "ruff"]
 
 [project.urls]
+Homepage = "https://yann-gamedev.github.io/caecilia-scribe/"
 Repository = "https://github.com/yann-gamedev/caecilia-scribe"
+Changelog = "https://github.com/yann-gamedev/caecilia-scribe/blob/main/CHANGELOG.md"
 
 [project.scripts]
 caecilia-scribe = "caecilia_scribe.cli:app"
