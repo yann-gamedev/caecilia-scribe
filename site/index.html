@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caecilia Scribe: PDF jurnal Indonesia ke Markdown</title>
+<meta name="description" content="Alat open source yang mengubah PDF jurnal dan modul kuliah berbahasa Indonesia menjadi Markdown rapi, siap dibaca AI.">
+<meta property="og:title" content="Caecilia Scribe">
+<meta property="og:description" content="PDF jurnal Indonesia menjadi Markdown rapi, siap dibaca AI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317233a'/%3E%3Cpath d='M7 11h18M7 21h11' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M5 16h22' stroke='%23ffe15a' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+
+<header class="top wrap">
+  <a class="brand" href="#isi">Caecilia Scribe</a>
+  <nav aria-label="Utama">
+    <a href="#pasang">Cara pakai</a>
+    <a href="#benchmark">Benchmark</a>
+    <a href="https://github.com/yann-gamedev/caecilia-scribe">GitHub</a>
+  </nav>
+</header>
+
+<main id="isi">
+  <section class="hero wrap">
+    <h1>PDF jurnal jadi Markdown yang bisa dibaca AI dengan benar.</h1>
+    <div class="lead">
+      <p>Caecilia Scribe membaca PDF jurnal dan modul kuliah berbahasa Indonesia, membuang yang bukan isi, lalu menulis ulang strukturnya. Gratis, open source, dan berjalan di komputer Anda sendiri.</p>
+      <p class="actions"><a class="button" href="#pasang">Pasang</a> <a href="https://github.com/yann-gamedev/caecilia-scribe">Lihat kodenya di GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="desk" aria-labelledby="demo-judul">
+    <div class="wrap">
+      <div class="desk-head">
+        <h2 id="demo-judul">Pilih bagian mana saja di halaman ini</h2>
+        <p id="note" role="status">Kata yang terpenggal di ujung baris sudah disambung.</p>
+      </div>
+      <div class="demo">
+        <figure class="sheet">
+          <div class="page">
+            <img src="syn-002.webp" width="1310" height="1853" alt="Halaman pertama artikel jurnal dua kolom, dengan header jurnal di atas dan nomor halaman di bawah.">
+<!-- demo:spots -->
+<button type="button" class="spot gone" data-id="b0001" aria-pressed="false" data-note="Teks ini berulang di setiap halaman, jadi dibuang." aria-label="Jurnal Pendidikan Bahasa Nusantara, Vol. 7, No. 2, Desember " style="left:8.57%;top:4.10%;width:37.51%;height:0.83%"></button>
+<button type="button" class="spot" data-id="b0002" aria-pressed="false" data-note="Dikenali sebagai judul artikel, ditulis dengan #." aria-label="Pengaruh Membaca Buku-Buku Cerita terhadap Kemampuan Menulis" style="left:8.57%;top:8.08%;width:80.21%;height:3.72%"></button>
+<button type="button" class="spot" data-id="b0003" aria-pressed="false" data-note="Paragraf disalin utuh." aria-label="Rina Kartikasari, Bagus Wicaksono" style="left:8.57%;top:12.98%;width:24.10%;height:1.00%"></button>
+<button type="button" class="spot" data-id="b0004" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Program Studi Pendidikan Guru Sekolah Dasar, Universitas Nus" style="left:8.57%;top:14.83%;width:39.84%;height:2.51%"></button>
+<button type="button" class="spot" data-id="b0005" aria-pressed="false" data-note="Heading, ditulis dengan ## sesuai tingkatnya." aria-label="ABSTRAK" style="left:8.57%;top:18.57%;width:8.76%;height:1.07%"></button>
+<button type="button" class="spot" data-id="b0006" aria-pressed="true" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Penelitian ini bertujuan untuk mengetahui pengaruh kegiatan " style="left:8.57%;top:20.33%;width:39.84%;height:17.69%"></button>
+<button type="button" class="spot" data-id="b0007" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Kata kunci: membaca, menulis narasi, sekolah dasar, literasi" style="left:8.57%;top:38.87%;width:39.84%;height:2.51%"></button>
+<button type="button" class="spot" data-id="b0008" aria-pressed="false" data-note="Heading, ditulis dengan ## sesuai tingkatnya." aria-label="ABSTRACT" style="left:8.57%;top:42.61%;width:9.85%;height:1.07%"></button>
+<button type="button" class="spot" data-id="b0009" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="This study aims to determine the effect of reading storybook" style="left:8.57%;top:44.37%;width:39.84%;height:14.66%"></button>
+<button type="button" class="spot" data-id="b0010" aria-pressed="false" data-note="Paragraf disalin utuh." aria-label="Keywords: reading, narrative writing, elementary school, lit" style="left:8.57%;top:59.88%;width:39.82%;height:2.51%"></button>
+<button type="button" class="spot" data-id="b0011" aria-pressed="false" data-note="Heading, ditulis dengan ## sesuai tingkatnya." aria-label="1. PENDAHULUAN" style="left:8.57%;top:63.62%;width:16.11%;height:1.07%"></button>
+<button type="button" class="spot" data-id="b0012" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Kemampuan menulis merupakan salah satu keterampilan berbahas" style="left:8.57%;top:65.38%;width:39.84%;height:14.66%"></button>
+<button type="button" class="spot" data-id="b0013" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Meskipun demikian, kegiatan membaca di banyak sekolah masih " style="left:8.57%;top:80.89%;width:39.84%;height:11.62%"></button>
+<button type="button" class="spot" data-id="b0014" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Berdasarkan uraian tersebut, penelitian ini dirancang untuk " style="left:51.90%;top:12.98%;width:39.84%;height:5.55%"></button>
+<button type="button" class="spot" data-id="b0015" aria-pressed="false" data-note="Heading, ditulis dengan ## sesuai tingkatnya." aria-label="2. METODE PENELITIAN" style="left:51.90%;top:19.75%;width:21.32%;height:1.07%"></button>
+<button type="button" class="spot" data-id="b0016" aria-pressed="false" data-note="Heading, ditulis dengan ### sesuai tingkatnya." aria-label="2.1 Desain dan Partisipan" style="left:51.90%;top:21.97%;width:20.25%;height:1.03%"></button>
+<button type="button" class="spot" data-id="b0017" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Penelitian ini menggunakan desain eksperimen semu dengan kel" style="left:51.90%;top:23.65%;width:39.84%;height:8.59%"></button>
+<button type="button" class="spot" data-id="b0018" aria-pressed="false" data-note="Heading, ditulis dengan ### sesuai tingkatnya." aria-label="2.2 Prosedur" style="left:51.90%;top:33.39%;width:9.91%;height:1.03%"></button>
+<button type="button" class="spot" data-id="b0019" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Kelompok eksperimen mengikuti kegiatan membaca buku cerita s" style="left:51.90%;top:35.07%;width:39.84%;height:10.10%"></button>
+<button type="button" class="spot" data-id="b0020" aria-pressed="false" data-note="Heading, ditulis dengan ### sesuai tingkatnya." aria-label="2.3 Instrumen dan Analisis Data" style="left:51.90%;top:46.33%;width:25.66%;height:1.03%"></button>
+<button type="button" class="spot" data-id="b0021" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Kemampuan menulis diukur menggunakan rubrik penilaian karang" style="left:51.90%;top:48.01%;width:39.84%;height:8.59%"></button>
+<button type="button" class="spot" data-id="b0022" aria-pressed="false" data-note="Heading, ditulis dengan ## sesuai tingkatnya." aria-label="3. HASIL DAN PEMBAHASAN" style="left:51.90%;top:57.81%;width:25.42%;height:1.07%"></button>
+<button type="button" class="spot" data-id="b0023" aria-pressed="false" data-note="Heading, ditulis dengan ### sesuai tingkatnya." aria-label="3.1 Hasil" style="left:51.90%;top:60.03%;width:6.91%;height:1.03%"></button>
+<button type="button" class="spot" data-id="b0024" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Rata-rata skor menulis kedua kelompok sebelum dan sesudah pe" style="left:51.90%;top:61.71%;width:39.84%;height:7.07%"></button>
+<button type="button" class="spot" data-id="b0025" aria-pressed="false" data-note="Tabel ditulis sebagai tabel Markdown." aria-label="Tabel" style="left:59.21%;top:71.05%;width:24.82%;height:5.07%"></button>
+<button type="button" class="spot" data-id="b0026" aria-pressed="false" data-note="Keterangan tabel tetap menempel pada tabelnya." aria-label="Tabel 1. Rata-rata skor menulis karangan narasi" style="left:55.29%;top:69.63%;width:32.76%;height:1.00%"></button>
+<button type="button" class="spot" data-id="b0027" aria-pressed="false" data-note="Kata yang terpenggal di ujung baris sudah disambung." aria-label="Hasil uji-t menunjukkan bahwa perbedaan skor postes antara k" style="left:51.90%;top:77.15%;width:39.84%;height:5.55%"></button>
+<button type="button" class="spot" data-id="b0028" aria-pressed="false" data-note="Heading, ditulis dengan ### sesuai tingkatnya." aria-label="3.2 Pembahasan" style="left:51.90%;top:83.86%;width:12.79%;height:1.03%"></button>
+<button type="button" class="spot" data-id="b0029" aria-pressed="false" data-note="Paragraf ini berlanjut di halaman 2. Kedua potongannya disambung." aria-label="Temuan ini sejalan dengan pandangan bahwa membaca memberikan" style="left:51.90%;top:85.54%;width:39.84%;height:7.07%"></button>
+<button type="button" class="spot gone" data-id="b0030" aria-pressed="false" data-note="Teks ini berulang di setiap halaman, jadi dibuang." aria-label="Halaman 1" style="left:46.85%;top:94.81%;width:6.30%;height:0.85%"></button>
+<!-- /demo:spots -->
+          </div>
+          <figcaption>Artikel contoh ini buatan kami, bukan jurnal sungguhan. Garis merah menandai teks yang dibuang.</figcaption>
+        </figure>
+        <div class="result" id="result" tabindex="0" role="region" aria-label="Hasil Markdown">
+<!-- demo:pieces -->
+<p class="piece" data-ids="b0002"># Pengaruh Membaca Buku-Buku Cerita terhadap Kemampuan Menulis Siswa Sekolah Dasar</p>
+<p class="piece" data-ids="b0003">Rina Kartikasari, Bagus Wicaksono</p>
+<p class="piece" data-ids="b0004">Program Studi Pendidikan Guru Sekolah Dasar, Universitas Nusantara Raya</p>
+<p class="piece" data-ids="b0005">## ABSTRAK</p>
+<p class="piece on" data-ids="b0006">Penelitian ini bertujuan untuk mengetahui pengaruh kegiatan membaca buku-buku cerita terhadap kemampuan menulis karangan narasi siswa kelas IV sekolah dasar. Penelitian menggunakan desain eksperimen semu dengan kelompok kontrol. Sampel penelitian terdiri atas 64 siswa dari dua sekolah dasar negeri. Data dikumpulkan melalui tes menulis karangan sebelum dan sesudah perlakuan, kemudian dianalisis dengan uji-t sampel independen. Hasil penelitian menunjukkan bahwa kelompok yang mengikuti program membaca terjadwal memperoleh skor menulis yang lebih tinggi secara signifikan dibandingkan kelompok kontrol.</p>
+<p class="piece" data-ids="b0007">Kata kunci: membaca, menulis narasi, sekolah dasar, literasi</p>
+<p class="piece" data-ids="b0008">## ABSTRACT</p>
+<p class="piece" data-ids="b0009">This study aims to determine the effect of reading storybooks on the narrative writing ability of fourth-grade elementary school students. The study used a quasi-experimental design with a control group. The sample consisted of 64 students from two public elementary schools. Data were collected through writing tests before and after the treatment and analyzed using an independent samples t-test. The results show that the group that joined the scheduled reading program obtained significantly higher writing scores than the control group.</p>
+<p class="piece" data-ids="b0010">Keywords: reading, narrative writing, elementary school, literacy</p>
+<p class="piece" data-ids="b0011">## 1. PENDAHULUAN</p>
+<p class="piece" data-ids="b0012">Kemampuan menulis merupakan salah satu keterampilan berbahasa yang paling sulit dikuasai oleh siswa sekolah dasar. Siswa tidak hanya dituntut untuk menuangkan gagasan, tetapi juga harus memperhatikan ejaan, pilihan kata, dan susunan kalimat yang runtut. Berbagai penelitian sebelumnya menunjukkan bahwa kebiasaan membaca berhubungan erat dengan kualitas tulisan yang dihasilkan oleh anak-anak pada usia sekolah dasar, karena bacaan menyediakan contoh-contoh struktur cerita dan kosakata yang dapat ditiru.</p>
+<p class="piece" data-ids="b0013">Meskipun demikian, kegiatan membaca di banyak sekolah masih dilaksanakan secara sporadis dan belum terjadwal dengan baik. Guru-guru sering kali kesulitan menyediakan bahan bacaan yang menarik, sementara perpustakaan sekolah belum dimanfaatkan secara optimal. Kondisi ini mendorong perlunya program membaca yang terstruktur dan berkesinambungan sebagai bagian dari pembelajaran bahasa Indonesia.</p>
+<p class="piece" data-ids="b0014">Berdasarkan uraian tersebut, penelitian ini dirancang untuk menjawab pertanyaan apakah program membaca buku cerita yang terjadwal berpengaruh terhadap kemampuan menulis karangan narasi siswa kelas IV.</p>
+<p class="piece" data-ids="b0015">## 2. METODE PENELITIAN</p>
+<p class="piece" data-ids="b0016">### 2.1 Desain dan Partisipan</p>
+<p class="piece" data-ids="b0017">Penelitian ini menggunakan desain eksperimen semu dengan kelompok kontrol nonekuivalen. Partisipan terdiri atas 64 siswa kelas IV yang dibagi ke dalam kelompok eksperimen dan kelompok kontrol, masing-masing 32 siswa. Pembagian kelompok dilakukan berdasarkan kelas yang sudah ada sehingga tidak dilakukan pengacakan individu.</p>
+<p class="piece" data-ids="b0018">### 2.2 Prosedur</p>
+<p class="piece" data-ids="b0019">Kelompok eksperimen mengikuti kegiatan membaca buku cerita selama 20 menit setiap hari sebelum pelajaran dimulai, selama delapan minggu berturut-turut. Setelah membaca, siswa diminta menceritakan kembali isi bacaan secara lisan kepada teman sebangkunya. Kelompok kontrol mengikuti pembelajaran seperti biasa tanpa kegiatan membaca terjadwal.</p>
+<p class="piece" data-ids="b0020">### 2.3 Instrumen dan Analisis Data</p>
+<p class="piece" data-ids="b0021">Kemampuan menulis diukur menggunakan rubrik penilaian karangan narasi yang mencakup isi, organisasi, kosakata, dan mekanika. Skor setiap aspek berkisar antara 1 sampai 4. Perbedaan skor antarkelompok dianalisis menggunakan uji-t sampel independen dengan taraf signifikansi 0,05.</p>
+<p class="piece" data-ids="b0022">## 3. HASIL DAN PEMBAHASAN</p>
+<p class="piece" data-ids="b0023">### 3.1 Hasil</p>
+<p class="piece" data-ids="b0024">Rata-rata skor menulis kedua kelompok sebelum dan sesudah perlakuan disajikan pada Tabel 1. Sebelum perlakuan, skor kedua kelompok relatif setara. Setelah perlakuan, kelompok eksperimen menunjukkan peningkatan yang lebih besar dibandingkan kelompok kontrol.</p>
+<p class="piece" data-ids="b0025 b0026">| Kelompok | Pretes | Postes | Selisih |
+| --- | --- | --- | --- |
+| Eksperimen | 9,4 | 13,1 | 3,7 |
+| Kontrol | 9,2 | 10,3 | 1,1 |
+
+*Tabel 1. Rata-rata skor menulis karangan narasi*</p>
+<p class="piece" data-ids="b0027">Hasil uji-t menunjukkan bahwa perbedaan skor postes antara kedua kelompok signifikan secara statistik. Peningkatan terbesar terjadi pada aspek isi dan kosakata, sedangkan aspek mekanika hanya meningkat sedikit.</p>
+<p class="piece" data-ids="b0028">### 3.2 Pembahasan</p>
+<p class="piece" data-ids="b0029">Temuan ini sejalan dengan pandangan bahwa membaca memberikan masukan bahasa yang kaya bagi siswa. Melalui buku-buku cerita, siswa mengenal pola-pola alur, tokoh, dan latar yang kemudian muncul kembali dalam karangan mereka. Kegiatan menceritakan kembali secara lisan juga membantu siswa mengorganisasikan gagasan sebelum menuliskannya.</p>
+<!-- /demo:pieces -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap fixes" aria-labelledby="betul">
+    <h2 id="betul">Yang dibetulkan</h2>
+    <dl>
+      <div>
+        <dt>Kata terpenggal</dt>
+        <dd><p class="proof"><del>Universi- tas</del> <ins>Universitas</ins></p>
+        <p>Kata yang terpotong di ujung baris disambung. Kata ulang seperti <q>buku-buku</q> dibiarkan, karena tanda hubungnya memang bagian dari kata.</p></dd>
+      </div>
+      <div>
+        <dt>Tingkat heading</dt>
+        <dd><p class="proof"><del>## 2.1 Desain</del> <ins>### 2.1 Desain</ins></p>
+        <p>Subbab berada di bawah babnya. Judul bagian khas jurnal Indonesia, seperti <q>Hasil dan Pembahasan</q>, ikut dikenali.</p></dd>
+      </div>
+      <div>
+        <dt>Header dan nomor halaman</dt>
+        <dd><p class="proof"><del>Jurnal Pendidikan, Vol. 7, No. 2</del></p>
+        <p>Teks yang berulang di tiap halaman dibuang, termasuk nama jurnal di samping logo halaman pertama.</p></dd>
+      </div>
+      <div>
+        <dt>Paragraf terputus</dt>
+        <dd><p>Paragraf yang terbelah oleh pergantian kolom atau halaman disatukan lagi.</p></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap split" aria-labelledby="rag">
+    <div>
+      <h2 id="rag">Sudah terpotong untuk RAG</h2>
+      <p>Tambahkan <code>--chunks</code>, dan dokumen juga keluar sebagai potongan JSON yang mengikuti batas bagian.</p>
+      <p>Tiap potongan tahu letaknya di dokumen, nomor halamannya, dan perannya. Jadi Anda bisa, misalnya, tidak mengindeks daftar pustaka.</p>
+    </div>
+<pre tabindex="0" aria-label="Contoh satu potongan JSON"><code>{
+  "chunk_id": 3,
+  "section_path": ["1. PENDAHULUAN"],
+  "role": "body",
+  "pages": [1],
+  "tokens": 316,
+  "text": "## 1. PENDAHULUAN\n\nKemampuan menulis …"
+}</code></pre>
+  </section>
+
+  <section class="wrap" id="benchmark" aria-labelledby="bench-judul">
+    <h2 id="bench-judul">Dibandingkan dengan Docling</h2>
+    <p class="measure">Scribe memakai <a href="https://github.com/docling-project/docling">Docling</a> untuk membaca tata letak, lalu merapikan hasilnya. Tabel ini menunjukkan rata-rata skor pada 14 dokumen, sebelum dan sesudah dirapikan.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Tabel skor benchmark">
+      <table>
+        <thead><tr><th scope="col">Yang diukur</th><th scope="col">Caecilia Scribe</th><th scope="col">Docling saja</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Kemiripan teks</th><td>0,961</td><td>0,873</td></tr>
+          <tr><th scope="row">Ketepatan heading</th><td>0,925</td><td>0,535</td></tr>
+          <tr><th scope="row">Ketepatan isi tabel</th><td>0,782</td><td>0,741</td></tr>
+          <tr><th scope="row">Urutan baca</th><td>0,992</td><td>0,960</td></tr>
+          <tr><th scope="row">Header dan footer yang lolos <small>(makin kecil makin baik)</small></th><td>0,000</td><td>0,002</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="measure small">Sepuluh dokumen adalah PDF sintetis dengan jawaban pasti. Empat lainnya dokumen nyata, dan kunci jawabannya masih draf. <a href="https://github.com/yann-gamedev/caecilia-scribe/blob/main/bench/REPORT.md">Baca laporan lengkapnya</a>.</p>
+  </section>
+
+  <section class="wrap split" id="pasang" aria-labelledby="pasang-judul">
+    <div>
+      <h2 id="pasang-judul">Cara pakai</h2>
+      <p>Butuh Python 3.10 atau lebih baru dan Git. Konversi pertama lebih lama, karena Docling mengunduh modelnya dulu (beberapa ratus MB).</p>
+      <p>Belum bisa membaca hasil scan. Tabel dan rumus yang berupa gambar juga terlewat, dan rumus lain disalin mentah, belum menjadi LaTeX.</p>
+    </div>
+    <div class="commands">
+      <p id="c1">Pasang dari GitHub</p>
+      <div class="cmd"><code>pip install git+https://github.com/yann-gamedev/caecilia-scribe</code><button type="button" aria-describedby="c1">Salin</button></div>
+      <p id="c2">Ubah satu PDF</p>
+      <div class="cmd"><code>caecilia-scribe convert jurnal.pdf</code><button type="button" aria-describedby="c2">Salin</button></div>
+      <p id="c3">Ubah satu folder, sekalian dengan potongan JSON</p>
+      <div class="cmd"><code>caecilia-scribe convert koleksi/ -o hasil/ --chunks</code><button type="button" aria-describedby="c3">Salin</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Dibuat oleh Christian Bagus Prasetya. Berlisensi <a href="https://github.com/yann-gamedev/caecilia-scribe/blob/main/LICENSE">Apache 2.0</a>; sertakan file <a href="https://github.com/yann-gamedev/caecilia-scribe/blob/main/NOTICE">NOTICE</a> bila membagikannya lagi.</p>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

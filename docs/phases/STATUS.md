@@ -36,4 +36,6 @@ Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh 
 | 9 | Publish ke PyPI (9.9) | 🧑 | |
 | 10 | Tag `v0.1.0` dan GitHub Release (9.10) | 🧑 | Setelah ini, badge versi PyPI bisa ditambahkan ke README. |
 
+Halaman proyek (`site/`, D-040) sudah dibuat dan diterbitkan lewat GitHub Pages di https://yann-gamedev.github.io/caecilia-scribe/. Setelah 9.9, ganti perintah instalnya ke PyPI.
+
 Setelah v0.1.0: Fase 10 (MCP server, v0.2).
