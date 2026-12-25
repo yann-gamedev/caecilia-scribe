@@ -536,3 +536,14 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - Skor `REPORT.md` tidak berubah, karena kedua dokumen itu belum punya GT.
   - Test: 9 kasus baru, termasuk kasus yang tidak boleh terbuang. Test lengkap: 621 lulus.
 - Disetujui: pemilik meminta perbaikan ini (2026-12-24); rincian aturannya menunggu persetujuan
+
+## D-039 — GitHub Actions untuk Windows dan Linux (2026-12-25)
+- Konteks: SPEC §13 meminta `convert` berjalan di Windows dan Linux, tetapi Linux belum pernah diuji. ROADMAP Fase 9 memuat CI; pemilik meminta bagian uji ini dikerjakan sekarang. Publish otomatis tetap di ROADMAP.
+- Keputusan:
+  - `.github/workflows/ci.yml` berjalan pada push ke `main` dan `phase-*`, pada pull request, dan secara manual.
+  - Job `lint`: `ruff check` dengan versi ruff dari `uv.lock`.
+  - Job `test`: Windows dan Linux, masing-masing Python 3.10 (versi terendah yang didukung) dan 3.13. Isinya semua test, termasuk test Docling, lalu CLI pada satu file dan satu folder.
+  - Dependency dipasang persis dari `uv.lock`. Model Docling di-cache, sedangkan paket Python tidak, karena torch dan CUDA di Linux terlalu besar untuk cache.
+  - Setiap action dikunci ke SHA commit, dan token workflow hanya bisa membaca isi repo.
+- Hasil: run pertama lulus di semua kombinasi.
+- Disetujui: pemilik (2026-12-25)

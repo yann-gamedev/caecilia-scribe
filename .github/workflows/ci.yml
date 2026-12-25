@@ -1,0 +1,65 @@
+# Lint and the full test suite on Windows and Linux (SPEC §13, DECISIONS D-039).
+name: CI
+
+on:
+  push:
+    branches: [main, "phase-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.29"
+          enable-cache: false
+      # Only ruff, at its locked version: linting needs neither the project nor Docling.
+      - run: uvx "ruff@$(uv export --locked --extra dev --no-hashes --no-emit-project | sed -n 's/^ruff==\([^ ;]*\).*/\1/p')" check .
+
+  test:
+    name: test (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+      HF_HOME: ${{ github.workspace }}/.hf-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.29"
+          enable-cache: false # the wheels (torch, CUDA on Linux) do not fit the cache quota
+      - run: uv sync --locked --all-extras
+      - name: Cache Docling models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .hf-cache
+          key: docling-models-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+      - name: Fast tests
+        run: uv run --no-sync pytest -m "not slow"
+      - name: Docling tests
+        run: uv run --no-sync pytest -m slow
+      - name: CLI on one file
+        run: uv run --no-sync caecilia-scribe convert tests/fixtures/syn-001.pdf -o out/single --chunks
+      - name: CLI on a folder
+        run: uv run --no-sync caecilia-scribe convert tests/fixtures -o out/folder --chunks
