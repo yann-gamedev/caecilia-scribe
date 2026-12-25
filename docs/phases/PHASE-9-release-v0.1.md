@@ -26,7 +26,7 @@
 
     | Butir SPEC §13 | Hasil | Bukti |
     |---|---|---|
-    | `convert` untuk file tunggal dan folder di Windows dan Linux | ⚠️ Windows saja | Windows 11: file tunggal (`syn-001.pdf --chunks`) dan folder (`tests/fixtures`, 3 berhasil) keluar dengan kode 0. Linux belum diuji, karena mesin ini tidak punya distro WSL maupun Docker, dan repo belum punya CI. |
+    | `convert` untuk file tunggal dan folder di Windows dan Linux | ✅ | Diuji di GitHub Actions pada 2026-12-25 (D-039): file tunggal dan folder berhasil di Windows dan Linux, dengan Python 3.10 dan 3.13. Sebelumnya hanya diuji di Windows 11. |
     | Aturan pascaproses + unit test lulus | ✅ | Kelima aturan SPEC ditambah tiga aturan tambahan (D-013, D-015, D-033), masing-masing punya file test. 612 test lulus. Kasus wajib SPEC §11 ada. Cakupan `postprocess/`, `render/`, dan `chunking/` 99% (target ≥ 80%). |
     | `--chunks` menghasilkan JSON sesuai §8.3 | ✅ | Kunci tingkat atas, `generator`, `source`, `document`, `options`, dan setiap chunk sama persis dengan §8.3. `chunk_id` berurutan dari 0, `pages` unik dan terurut, token ≤ `max_tokens` kecuali `oversized`, dan ditulis dengan `ensure_ascii=False` indentasi 2. |
     | PDF terenkripsi, rusak, dan hasil scan ditangani dengan pesan jelas | ✅ | Terenkripsi: "PDF terenkripsi atau dilindungi kata sandi …", kode 2. Rusak: "PDF rusak atau tidak bisa dibaca …", kode 2. Scan: peringatan "PDF tampaknya hasil scan; OCR belum didukung.", kode 0. |

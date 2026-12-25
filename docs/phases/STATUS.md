@@ -17,7 +17,7 @@
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
 **Fase aktif:** 9
-**Terakhir diperbarui:** 2026-12-24
+**Terakhir diperbarui:** 2026-12-25
 
 ## Rencana menuju rilis v0.1.0
 
@@ -26,9 +26,9 @@ Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh 
 | # | Langkah | Siapa | Keterangan |
 |---|---|---|---|
 | 1 | Perbaiki header berjalan yang lolos | ✅ 🤖 | Selesai 2026-12-24 (D-038). |
-| 2 | Uji di Linux | ❓🤖 | Syarat SPEC §13 yang belum terpenuhi. Usulan: GitHub Actions berisi lint dan test di Windows dan Linux. Ini diambil dari ROADMAP Fase 9, jadi perlu izin. |
+| 2 | Uji di Linux | ✅ 🤖 | Selesai 2026-12-25 lewat GitHub Actions (D-039). |
 | 3 | Sesuaikan butir benchmark SPEC §13 | ❓ | SPEC meminta ≥ 10 dokumen nyata yang sudah dikoreksi. PDF sudah 10, GT baru 4 dan masih draf. Pilihannya: lengkapi GT (8.8), atau ubah SPEC sesuai D-034. |
-| 4 | Merge `phase-9-release` ke `main`, lalu push | 🧑 setuju, 🤖 jalankan | Gambar README baru tampil setelah langkah ini. |
+| 4 | Merge `phase-9-release` ke `main`, lalu push | ✅ | Selesai 2026-12-25. |
 | 5 | Buat akun PyPI dan TestPyPI, 2FA, token (9.6) | 🧑 | Nama `caecilia-scribe` belum dipakai di PyPI per 2026-12-24. |
 | 6 | Sesuaikan tanggal `CHANGELOG.md`, `uv build` ulang | 🤖 | Build lama tidak memuat README baru. |
 | 7 | Publish ke TestPyPI (9.7) | 🧑 | |
