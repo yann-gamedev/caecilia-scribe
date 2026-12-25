@@ -557,3 +557,10 @@ Keputusan teknis yang tidak tertulis di SPEC. Format: lihat `AGENTS.md` §8.
   - `.github/workflows/pages.yml` menerbitkan `site/` ke GitHub Pages saat `main` berubah. Pages perlu diaktifkan sekali di pengaturan repo, dengan sumber GitHub Actions.
   - Perintah instal memakai GitHub. Ganti menjadi `pip install caecilia-scribe` setelah terbit di PyPI (9.9).
 - Disetujui: pemilik (2026-12-25), termasuk penerbitannya
+
+## D-041 — Syarat benchmark v0.1 di SPEC §13 disesuaikan (2026-12-25)
+- Konteks: SPEC §13 meminta ≥ 10 dokumen nyata yang sudah dikoreksi. PDF-nya sudah 10 (D-036), tetapi baru 4 yang punya ground truth dan semuanya masih draf. D-034 sudah melonggarkan kriteria Fase 8, tetapi SPEC belum ikut diubah.
+- Keputusan:
+  - Untuk v0.1 cukup ≥ 10 dokumen sintetis dan ≥ 4 dokumen nyata. Ground truth dokumen nyata boleh berstatus draf asalkan ditandai di `bench/REPORT.md`.
+  - Target 10 dokumen nyata yang sudah dikoreksi tidak dihapus. Pengerjaannya (8.8, termasuk GT `real-005`–`real-010`) dilanjutkan setelah rilis dan tidak menahan v0.1.0.
+- Disetujui: pemilik (2026-12-25)

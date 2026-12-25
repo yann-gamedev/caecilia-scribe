@@ -27,7 +27,7 @@ Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh 
 |---|---|---|---|
 | 1 | Perbaiki header berjalan yang lolos | ✅ 🤖 | Selesai 2026-12-24 (D-038). |
 | 2 | Uji di Linux | ✅ 🤖 | Selesai 2026-12-25 lewat GitHub Actions (D-039). |
-| 3 | Sesuaikan butir benchmark SPEC §13 | ❓ | SPEC meminta ≥ 10 dokumen nyata yang sudah dikoreksi. PDF sudah 10, GT baru 4 dan masih draf. Pilihannya: lengkapi GT (8.8), atau ubah SPEC sesuai D-034. |
+| 3 | Sesuaikan butir benchmark SPEC §13 | ✅ | Selesai 2026-12-25 (D-041). Koreksi GT (8.8) dilanjutkan setelah rilis. |
 | 4 | Merge `phase-9-release` ke `main`, lalu push | ✅ | Selesai 2026-12-25. |
 | 5 | Buat akun PyPI dan TestPyPI, 2FA, token (9.6) | 🧑 | Nama `caecilia-scribe` belum dipakai di PyPI per 2026-12-24. |
 | 6 | Sesuaikan tanggal `CHANGELOG.md`, `uv build` ulang | 🤖 | Build lama tidak memuat README baru. |

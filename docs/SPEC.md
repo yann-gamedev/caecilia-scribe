@@ -504,7 +504,7 @@ Tools:
 - [ ] Kelima aturan pascaproses + unit test lulus
 - [ ] `--chunks` menghasilkan JSON sesuai §8.3
 - [ ] PDF terenkripsi, rusak, dan hasil scan ditangani dengan pesan jelas
-- [ ] Benchmark berjalan pada ≥ 10 dokumen sintetis + ≥ 10 dokumen nyata yang sudah dikoreksi
+- [ ] Benchmark berjalan pada ≥ 10 dokumen sintetis + ≥ 4 dokumen nyata; ground truth dokumen nyata boleh berstatus draf asalkan ditandai di `bench/REPORT.md` (D-041)
 - [ ] Rata-rata `text_sim`, `heading_f1`, dan `noise_rate` Scribe lebih baik dari `docling_raw`
 - [ ] File `LICENSE` dan `NOTICE` ada di repo dan ikut masuk wheel/sdist
 - [ ] Tidak ada dependency AGPL/GPL (dicek dengan `pip-licenses` atau sejenisnya)
