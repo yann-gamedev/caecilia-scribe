@@ -14,6 +14,7 @@
   - keterbatasan (belum ada OCR, rumus masih mentah, kata ulang berubah bunyi)
   - bagian **Lisensi & Kredit**: Apache 2.0, wajib menyertakan `NOTICE`
   - Catatan: contoh sebelum/sesudah dan `chunks.json` memakai PDF sintetis `syn-002` (bukan jurnal nyata, aman ditampilkan). Tabel benchmark diambil dari `bench/REPORT.md` (D-034/D-035). Keterbatasan ditambah dua dari temuan sebelumnya: blok kode kehilangan baris baru (D-007) dan penanda catatan kaki (D-015). Kredit Docling (MIT) dicek dari metadata paket.
+  - Susulan (2026-12-24): tampilan README dipercantik atas permintaan pemilik: banner, diagram alur (`docs/assets/*.svg`), badge, navigasi, tabel fitur, dan contoh JSON yang bisa dilipat (D-037). Gambar memakai URL `main`, jadi baru tampil setelah branch ini di-merge dan di-push.
 - [x] 9.2 `CHANGELOG.md` dengan entri v0.1.0.
   - Catatan: format Keep a Changelog, berbahasa Indonesia, merujuk nomor D-xxx. Tanggal entri 2026-12-22; sesuaikan bila publish ke PyPI (9.9) jatuh di hari lain.
 - [x] 9.3 Pastikan `LICENSE` dan `NOTICE` masuk ke wheel dan sdist: `uv build`, lalu periksa isi arsipnya.

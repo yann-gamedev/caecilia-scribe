@@ -69,7 +69,7 @@
 - id: real-001
   kind: real
   # Karimah Tauhid 3(2) 2024, 1860-1874 — classifying bank customers with a decision tree
-  source_url: null  # TODO(owner): article URL
+  source_url: "https://doi.org/10.30997/karimahtauhid.v3i2.11952"
   license: "private"
   features: [single_column, running_header, page_numbers, keyword_headings, letter_headings,
              figure, formula, code, references]
@@ -77,7 +77,7 @@
 - id: real-002
   kind: real
   # Jar's (Jurnal Advance Research Informatika) 1(2) 2023, 1-7 — C4.5 to predict drop-outs
-  source_url: null  # TODO(owner): article URL
+  source_url: "https://www.ejournalwiraraja.com/index.php/JARS/article/view/2684"
   license: "private"
   features: [two_column, running_header, running_footer, page_numbers, roman_headings,
              numbered_headings, keyword_headings, bilingual_abstract, figure, table, list,
@@ -86,7 +86,7 @@
 - id: real-003
   kind: real
   # Makalah IF2120 Matematika Diskrit ITB 2019/2020 — decision trees in Minesweeper
-  source_url: null  # TODO(owner): article URL
+  source_url: "https://informatika.stei.itb.ac.id/~rinaldi.munir/Matdis/2019-2020/Makalah2019/13518125.pdf"
   license: "private"
   features: [two_column, running_footer, roman_headings, letter_headings, figure, table,
              list, numbered_list, acknowledgment, references]
@@ -99,3 +99,62 @@
   license: "private"
   features: [single_column, page_numbers, watermark, numbered_headings, deep_numbering,
              footnote, formula, table, figure, references, english]
+
+# real-005 to real-010: open-access articles with a Creative Commons licence, checked on the
+# article page on 2026-12-24 (D-036). Their PDFs are still not committed.
+
+- id: real-005
+  kind: real
+  # Lex Renaissance 4(2) 2019, 338-353 — prenuptial agreements in polygamous marriages (law).
+  # The journal page says "CC BY 4.0" but links to CC BY-SA 4.0; the stricter one is recorded.
+  source_url: "https://journal.uii.ac.id/Lex-Renaissance/article/view/15232"
+  license: "CC BY-SA 4.0"
+  features: [single_column, running_header, page_numbers, keyword_headings, numbered_headings,
+             letter_headings, cross_page_paragraph, bilingual_abstract, footnote, list,
+             references]
+
+- id: real-006
+  kind: real
+  # Jurnal Matematika UNAND 8(1) 2019, 9-16 — ordinal logistic regression of stunting
+  source_url: "https://jmua.fmipa.unand.ac.id/index.php/jmua/article/view/401"
+  license: "CC BY-SA 4.0"
+  features: [single_column, running_header, page_numbers, numbered_headings, deep_numbering,
+             hyphenation, cross_page_paragraph, formula, figure, table, merged_cells, list,
+             references]
+
+- id: real-007
+  kind: real
+  # TEKNIK 45(3) 2024, 245-252 — concrete compressive strength from hammer tests
+  source_url: "https://ejournal.undip.ac.id/index.php/teknik/article/view/59107"
+  license: "CC BY-SA 4.0"
+  features: [two_column, running_header, running_footer, page_numbers, numbered_headings,
+             keyword_headings, cross_column_paragraph, cross_page_paragraph,
+             bilingual_abstract, footnote, formula, figure, table, acknowledgment, references]
+
+- id: real-008
+  kind: real
+  # Wistara 3(2) 2020, 209-217 — literary psychology of a novel. The PDF itself prints stray
+  # hyphens in the middle of lines ("me-ngemukakan"), left over from an earlier layout.
+  source_url: "https://journal.unpas.ac.id/index.php/wistara/article/view/3742"
+  license: "CC BY 4.0"
+  features: [two_column, running_header, page_numbers, roman_headings, letter_headings,
+             keyword_headings, hyphenation, cross_column_paragraph, cross_page_paragraph,
+             table, list, numbered_list, references]
+
+- id: real-009
+  kind: real
+  # MALCOM 5(2) 2025, 531-540 — classification algorithms for phishing detection
+  source_url: "https://journal.irpi.or.id/index.php/malcom/article/view/1968"
+  license: "CC BY-SA 4.0"
+  features: [single_column, running_header, running_footer, page_numbers, numbered_headings,
+             deep_numbering, keyword_headings, cross_page_paragraph, bilingual_abstract,
+             formula, figure, table, numbered_list, references]
+
+- id: real-010
+  kind: real
+  # ALCHEMY 21(2) 2025, 277-283 — paper-based chemical sensor for flavonoids
+  source_url: "https://jurnal.uns.ac.id/alchemy/article/view/97150"
+  license: "CC BY-NC 4.0"
+  features: [single_column, running_header, running_footer, page_numbers, keyword_headings,
+             cross_page_paragraph, bilingual_abstract, footnote, figure, table, merged_cells,
+             acknowledgment, references]

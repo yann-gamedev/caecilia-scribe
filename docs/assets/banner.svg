@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="t d">
+  <title id="t">Caecilia Scribe</title>
+  <desc id="d">Halaman jurnal dua kolom dengan header berulang diubah menjadi Markdown yang rapi.</desc>
+  <rect width="1200" height="340" rx="14" fill="#F6F1E4"/>
+  <rect x="7" y="7" width="1186" height="326" rx="9" fill="none" stroke="#D9CFB8" stroke-width="1.5"/>
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="60" y="146" font-size="64" fill="#1F2A37"><tspan fill="#B5402A">C</tspan>aecilia Scribe</text>
+    <text x="62" y="194" font-size="25" fill="#46505C">Dari PDF jurnal Indonesia</text>
+    <text x="62" y="228" font-size="25" fill="#46505C">ke Markdown yang siap dibaca AI</text>
+  </g>
+  <!-- journal page -->
+  <g transform="translate(640 48)">
+    <rect width="184" height="244" rx="4" fill="#FFFFFF" stroke="#C9BFA8" stroke-width="1.5"/>
+    <rect x="16" y="14" width="152" height="6" fill="#CFC7B5"/>
+    <path d="M10 17H174" stroke="#B5402A" stroke-width="2"/>
+    <rect x="34" y="36" width="116" height="9" fill="#1F2A37"/>
+    <rect x="54" y="51" width="76" height="9" fill="#1F2A37"/>
+    <g fill="#A9AFB6">
+      <path d="M16 78h70v5H16zM16 90h70v5H16zM16 102h70v5H16zM16 114h62v5H16zM16 144h70v5H16zM16 156h70v5H16zM16 168h70v5H16zM16 180h70v5H16zM16 192h44v5H16z"/>
+      <path d="M98 78h70v5H98zM98 90h70v5H98zM98 102h52v5H98zM98 180h70v5H98zM98 192h70v5H98zM98 204h58v5H98z"/>
+    </g>
+    <path d="M16 129h40v7H16z" fill="#1F2A37"/>
+    <path d="M98 122h70v44H98zM98 136h70M98 151h70M121 122v44M145 122v44" fill="none" stroke="#7C848D" stroke-width="1.5"/>
+    <rect x="82" y="226" width="20" height="6" fill="#CFC7B5"/>
+    <path d="M76 229h32" stroke="#B5402A" stroke-width="2"/>
+  </g>
+  <path d="M842 170h40m-11-10 11 10-11 10" fill="none" stroke="#1F2A37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- markdown -->
+  <g transform="translate(900 48)">
+    <rect width="244" height="244" rx="4" fill="#1F2A37"/>
+    <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="15">
+      <g fill="#F0876F">
+        <text x="18" y="36"># Judul Artikel</text>
+        <text x="18" y="70">## ABSTRAK</text>
+        <text x="18" y="138">## 2. METODE</text>
+        <text x="18" y="164">### 2.1 Desain</text>
+      </g>
+      <g fill="#EDE6D6">
+        <text x="18" y="94">kegiatan membaca</text>
+        <text x="18" y="114">buku-buku cerita …</text>
+        <text x="18" y="194">| Pretes | Postes |</text>
+        <text x="18" y="212">|---|---|</text>
+        <text x="18" y="230">| 9,4 | 13,1 |</text>
+      </g>
+    </g>
+  </g>
+</svg>

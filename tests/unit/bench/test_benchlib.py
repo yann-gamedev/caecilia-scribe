@@ -28,9 +28,11 @@ def test_real_manifest_loads() -> None:
     entries = load_manifest(BENCH_DIR / "manifest.yaml")
     assert [e.id for e in entries][:2] == ["syn-001", "syn-002"]
     assert [e.kind for e in entries if e.id.startswith("syn-")] == ["synthetic"] * 10
-    assert [e.kind for e in entries if e.id.startswith("real-")] == ["real"] * 4
+    assert [e.kind for e in entries if e.id.startswith("real-")] == ["real"] * 10
     # real documents are never redistributable unless a CC licence was found (SPEC §10.4)
     assert all(e.license for e in entries if e.kind == "real")
+    # every real document can be traced back to where it was published (D-036)
+    assert all(e.source_url for e in entries if e.kind == "real")
     assert "two_column" in entries[1].features
 
 

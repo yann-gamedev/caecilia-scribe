@@ -13,7 +13,7 @@ Rilis pertama.
 - **Konversi PDF → Markdown** untuk PDF berbasis teks lewat Docling 2.159.1, dengan OCR mati (D-001, D-007, D-008).
 - **Pascaproses delapan aturan** di atas representasi internal (IR). Setiap aturan bisa dimatikan dengan `--disable-rule` atau `ConvertOptions.disabled_rules`:
   - `unicode_norm`: normalisasi Unicode, ligatur, dan spasi;
-  - `headers_footers`: membuang header, footer, nomor halaman, serta masthead jurnal di samping logo halaman 1 (D-011, D-012, D-035);
+  - `headers_footers`: membuang header, footer, nomor halaman, masthead jurnal di samping logo halaman 1, serta header berjalan yang salah label (D-011, D-012, D-035, D-038);
   - `caption_merge`: menyatukan caption yang baris keduanya terbaca sebagai heading (D-033);
   - `table_merge`: menyambung tabel yang terpotong halaman (D-013);
   - `float_order`: memindahkan tabel dan gambar ke posisi bacanya (D-015);
@@ -34,12 +34,13 @@ Rilis pertama.
 - **CLI** `caecilia-scribe`, dengan pesan berbahasa Indonesia (D-023–D-025):
   - `convert` untuk satu file atau satu folder, termasuk `--recursive`, `--chunks`, `--overwrite`, dan `--strict`;
   - `info` untuk versi dan lokasi model.
-- **Benchmark** di `bench/` (D-026–D-035):
+- **Benchmark** di `bench/` (D-026–D-038):
   - generator PDF sintetis;
   - lima metrik (`text_sim`, `heading_f1`, `table_cell_acc`, `noise_rate`, `order_score`);
   - runner untuk Scribe dan `docling_raw`, serta pembaca hasil AI eksternal;
   - alat bantu diff untuk koreksi ground truth;
-  - `bench/REPORT.md`.
+  - `bench/REPORT.md`;
+  - daftar 10 dokumen nyata beserta sumber dan lisensinya di `bench/manifest.yaml` (D-036).
 
 ### Keterbatasan yang diketahui
 

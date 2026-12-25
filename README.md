@@ -1,12 +1,36 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yann-gamedev/caecilia-scribe/main/docs/assets/banner.svg" alt="Caecilia Scribe: dari PDF jurnal Indonesia ke Markdown yang siap dibaca AI" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/yann-gamedev/caecilia-scribe/blob/main/LICENSE"><img src="https://img.shields.io/badge/lisensi-Apache_2.0-B5402A" alt="Lisensi Apache 2.0"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-1F2A37" alt="Python 3.10 atau lebih baru">
+  <img src="https://img.shields.io/badge/berjalan-lokal,_tanpa_API_key-46505C" alt="Berjalan lokal, tanpa API key">
+</p>
+
+<p align="center">
+  <a href="#instalasi">Instalasi</a> ·
+  <a href="#pemakaian">Pemakaian</a> ·
+  <a href="#contoh-sebelumsesudah">Contoh</a> ·
+  <a href="#benchmark">Benchmark</a> ·
+  <a href="#keterbatasan">Keterbatasan</a>
+</p>
+
 # Caecilia Scribe
 
-**Caecilia Scribe** adalah konverter PDF → Markdown open source yang hasilnya siap dibaca AI:
+**Caecilia Scribe** adalah konverter PDF → Markdown open source yang hasilnya siap dibaca AI. Fokus awalnya jurnal ilmiah dan modul kuliah berbahasa Indonesia.
 
-- struktur dokumen (judul, heading, paragraf, tabel) terjaga;
-- noise seperti header, footer, nomor halaman, dan masthead jurnal dibuang;
-- dokumen bisa dipotong menjadi *chunk* bermetadata untuk RAG.
+```bash
+pip install caecilia-scribe
+caecilia-scribe convert jurnal.pdf --chunks
+```
 
-Fokus awal: jurnal ilmiah dan modul kuliah berbahasa Indonesia.
+| Fitur | Artinya |
+|---|---|
+| **Struktur terjaga** | Judul, heading bertingkat, paragraf, tabel, dan catatan kaki tetap pada tempatnya. |
+| **Noise dibuang** | Header, footer, nomor halaman, dan masthead jurnal tidak ikut ke hasil. |
+| **Paham bahasa Indonesia** | `ke-giatan` disambung menjadi `kegiatan`, sedangkan `buku-buku` dibiarkan. |
+| **Siap untuk RAG** | Dokumen dipotong per bagian, lengkap dengan jalur heading, peran, halaman, dan jumlah token. |
 
 ## Kenapa proyek ini ada
 
@@ -18,6 +42,10 @@ Model bahasa membaca PDF jauh lebih baik bila PDF itu diubah dulu menjadi Markdo
 - semua heading jatuh ke level yang sama.
 
 Caecilia Scribe memakai [Docling](https://github.com/docling-project/docling) untuk membaca tata letak PDF, lalu merapikan hasilnya dengan aturan yang dibuat untuk jurnal Indonesia. Hasilnya Markdown yang bisa langsung dimasukkan ke LLM atau ke pipeline RAG.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yann-gamedev/caecilia-scribe/main/docs/assets/alur.svg" alt="Alur kerja: PDF dibaca Docling, dirapikan delapan aturan pascaproses, lalu ditulis sebagai Markdown dan chunks.json" width="100%">
+</p>
 
 ## Instalasi
 
@@ -128,7 +156,10 @@ Yang berubah:
 
 ### Contoh `chunks.json`
 
-Dengan `--chunks`, setiap dokumen juga menghasilkan JSON. Ringkasnya:
+Dengan `--chunks`, setiap dokumen juga menghasilkan JSON.
+
+<details>
+<summary>Lihat contoh ringkas <code>syn-002.chunks.json</code></summary>
 
 ```json
 {
@@ -153,6 +184,8 @@ Dengan `--chunks`, setiap dokumen juga menghasilkan JSON. Ringkasnya:
   ]
 }
 ```
+
+</details>
 
 Chunk dipotong mengikuti batas bagian dokumen. Setiap chunk membawa `section_path` (jalur heading) dan `role`, sehingga pipeline RAG bisa menyaring bagian pendukung. Nilai `role` yang mungkin:
 
@@ -190,7 +223,9 @@ Dipisah menurut jenis dokumen:
 
 Skor `table_cell_acc` dokumen nyata rendah karena dua dari tiga dokumen bertabel menyimpan tabelnya sebagai gambar, dan OCR belum didukung.
 
-Cara menjalankan benchmark sendiri ada di [`bench/`](https://github.com/yann-gamedev/caecilia-scribe/tree/main/bench). PDF jurnal nyata tidak disertakan karena hak cipta.
+Cara menjalankan benchmark sendiri ada di [`bench/`](https://github.com/yann-gamedev/caecilia-scribe/tree/main/bench). PDF jurnal nyata tidak disertakan. Sumber dan lisensi tiap dokumen tercatat di [`bench/manifest.yaml`](https://github.com/yann-gamedev/caecilia-scribe/blob/main/bench/manifest.yaml).
+
+Dataset nyata kini berisi 10 dokumen. Enam yang terbaru (`real-005`–`real-010`, semuanya berlisensi Creative Commons) belum punya ground truth, jadi belum masuk tabel di atas.
 
 ## Keterbatasan
 
