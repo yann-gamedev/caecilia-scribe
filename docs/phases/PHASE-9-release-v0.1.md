@@ -35,18 +35,19 @@
     | `LICENSE` dan `NOTICE` di repo dan masuk wheel/sdist | ✅ | Lihat 9.3. |
     | Tidak ada dependency AGPL/GPL | ✅ | Metadata lisensi 129 paket di lingkungan `uv sync --all-extras` diperiksa dengan `importlib.metadata`, tanpa menambah dependency: tidak ada GPL, AGPL, atau LGPL, dan tidak ada yang lisensinya tidak diketahui. `fitz` dan `pymupdf` tidak terpasang. |
     | README lengkap | ✅ | Lihat 9.1. |
-    | Terbit di PyPI | ⏳ | Menunggu tugas 🧑 9.6, 9.7, dan 9.9. |
+    | Terbit di PyPI | ✅ | Versi 0.1.0 terbit 2026-12-28: https://pypi.org/project/caecilia-scribe/ |
   - Build ulang (2026-12-25): tanggal changelog disesuaikan, dan tautan `Homepage` (halaman proyek) serta `Changelog` ditambahkan ke metadata. `twine check --strict` lulus untuk wheel dan sdist. Wheel dipasang di virtualenv bersih (Windows, Python 3.13) dengan dependency terbaru, bukan dari `uv.lock`; CLI mengonversi `syn-001` dan `syn-002`, dan hasil `syn-002` identik dengan hasil di lingkungan proyek.
-- [ ] 🧑 9.6 Buat akun pypi.org dan test.pypi.org, aktifkan 2FA, buat API token.
+- [x] 🧑 9.6 Buat akun pypi.org dan test.pypi.org, aktifkan 2FA, buat API token.
 - [x] 🧑 9.7 Publish ke TestPyPI: `uv publish --publish-url https://test.pypi.org/legacy/`.
 - [x] 9.8 Uji instalasi dari TestPyPI di virtualenv baru (Windows): `caecilia-scribe convert` pada satu PDF sintetis.
   - Hasil (2026-12-28): SHA-256 wheel dan sdist di TestPyPI sama dengan `dist/`. Wheel dipasang dari TestPyPI di virtualenv baru (Windows, Python 3.13), dengan dependency dari PyPI. `convert --chunks` pada `syn-002` berhasil dan hasilnya identik dengan hasil di lingkungan proyek.
-- [ ] 🧑 9.9 Publish ke PyPI: `uv publish`.
+- [x] 🧑 9.9 Publish ke PyPI: `uv publish`.
+  - Hasil (2026-12-28): SHA-256 wheel dan sdist di PyPI sama dengan `dist/`. `pip install caecilia-scribe` di virtualenv baru (Windows, Python 3.13) berhasil, dan `convert --chunks` pada `syn-002` identik dengan hasil di lingkungan proyek. Perintah instal di halaman proyek diganti ke PyPI, dan README mendapat badge versi.
 - [ ] 🧑 9.10 Tag `v0.1.0` dan buat GitHub Release berisi ringkasan + cuplikan benchmark.
 - [x] 9.11 Tambahan atas permintaan pemilik: halaman proyek statis di `site/` (D-040).
   - Catatan: diperiksa di lebar 1280 dan 375 piksel. Diterbitkan lewat GitHub Pages atas persetujuan pemilik (2026-12-25).
 
 ## Selesai bila
 
-- [ ] `pip install caecilia-scribe` di mesin bersih berhasil dan CLI berjalan
-- [ ] Semua butir SPEC §13 tercentang
+- [x] `pip install caecilia-scribe` di mesin bersih berhasil dan CLI berjalan
+- [x] Semua butir SPEC §13 tercentang

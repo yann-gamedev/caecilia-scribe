@@ -11,7 +11,7 @@
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
 | 7 — CLI & API | ✅ Selesai | Di-merge ke `main`; D-023–D-025 disetujui |
 | 8 — Benchmark | ✅ Selesai | Di-merge ke `main`; D-026–D-035 disetujui. 8.5 selesai (10 dokumen nyata, D-036). Susulan bebas: 🧑 8.6, 8.8 |
-| 9 — Rilis v0.1 | ⏳ Aktif | 9.1–9.5, 9.7, dan 9.8 selesai; berikutnya tugas 🧑 9.9 (publish ke PyPI) |
+| 9 — Rilis v0.1 | ⏳ Aktif | v0.1.0 terbit di PyPI; tersisa tugas 🧑 9.10 (tag dan GitHub Release) |
 | 10 — MCP server (v0.2) | ⬜ Belum | |
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
@@ -29,13 +29,13 @@ Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh 
 | 2 | Uji di Linux | ✅ 🤖 | Selesai 2026-12-25 lewat GitHub Actions (D-039). |
 | 3 | Sesuaikan butir benchmark SPEC §13 | ✅ | Selesai 2026-12-25 (D-041). Koreksi GT (8.8) dilanjutkan setelah rilis. |
 | 4 | Merge `phase-9-release` ke `main`, lalu push | ✅ | Selesai 2026-12-25. |
-| 5 | Buat akun PyPI dan TestPyPI, 2FA, token (9.6) | 🧑 | Nama `caecilia-scribe` belum dipakai di PyPI per 2026-12-24. |
+| 5 | Buat akun PyPI dan TestPyPI, 2FA, token (9.6) | ✅ 🧑 | Selesai 2026-12-28. |
 | 6 | Sesuaikan tanggal `CHANGELOG.md`, `uv build` ulang | ✅ 🤖 | Selesai 2026-12-25. Paket di `dist/` sudah diuji di virtualenv bersih. Sesuaikan tanggal lagi bila 9.9 jatuh di hari lain. |
 | 7 | Publish ke TestPyPI (9.7) | ✅ 🧑 | Selesai 2026-12-28. |
 | 8 | Uji instalasi dari TestPyPI di virtualenv baru (9.8) | ✅ 🤖 | Selesai 2026-12-28. |
-| 9 | Publish ke PyPI (9.9) | 🧑 | |
-| 10 | Tag `v0.1.0` dan GitHub Release (9.10) | 🧑 | Setelah ini, badge versi PyPI bisa ditambahkan ke README. |
+| 9 | Publish ke PyPI (9.9) | ✅ 🧑 | Selesai 2026-12-28. |
+| 10 | Tag `v0.1.0` dan GitHub Release (9.10) | 🧑 | Langkah terakhir rilis. |
 
-Halaman proyek (`site/`, D-040) sudah dibuat dan diterbitkan lewat GitHub Pages di https://yann-gamedev.github.io/caecilia-scribe/. Setelah 9.9, ganti perintah instalnya ke PyPI.
+Halaman proyek (`site/`, D-040) sudah dibuat dan diterbitkan lewat GitHub Pages di https://yann-gamedev.github.io/caecilia-scribe/.
 
 Setelah v0.1.0: Fase 10 (MCP server, v0.2).

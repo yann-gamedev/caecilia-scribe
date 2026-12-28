@@ -3,12 +3,14 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/caecilia-scribe/"><img src="https://img.shields.io/pypi/v/caecilia-scribe?color=1F2A37&label=PyPI" alt="Versi di PyPI"></a>
   <a href="https://github.com/yann-gamedev/caecilia-scribe/blob/main/LICENSE"><img src="https://img.shields.io/badge/lisensi-Apache_2.0-B5402A" alt="Lisensi Apache 2.0"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-1F2A37" alt="Python 3.10 atau lebih baru">
   <img src="https://img.shields.io/badge/berjalan-lokal,_tanpa_API_key-46505C" alt="Berjalan lokal, tanpa API key">
 </p>
 
 <p align="center">
+  <a href="https://yann-gamedev.github.io/caecilia-scribe/">Halaman proyek</a> ·
   <a href="#instalasi">Instalasi</a> ·
   <a href="#pemakaian">Pemakaian</a> ·
   <a href="#contoh-sebelumsesudah">Contoh</a> ·
