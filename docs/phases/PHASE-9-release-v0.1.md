@@ -43,7 +43,8 @@
   - Hasil (2026-12-28): SHA-256 wheel dan sdist di TestPyPI sama dengan `dist/`. Wheel dipasang dari TestPyPI di virtualenv baru (Windows, Python 3.13), dengan dependency dari PyPI. `convert --chunks` pada `syn-002` berhasil dan hasilnya identik dengan hasil di lingkungan proyek.
 - [x] 🧑 9.9 Publish ke PyPI: `uv publish`.
   - Hasil (2026-12-28): SHA-256 wheel dan sdist di PyPI sama dengan `dist/`. `pip install caecilia-scribe` di virtualenv baru (Windows, Python 3.13) berhasil, dan `convert --chunks` pada `syn-002` identik dengan hasil di lingkungan proyek. Perintah instal di halaman proyek diganti ke PyPI, dan README mendapat badge versi.
-- [ ] 🧑 9.10 Tag `v0.1.0` dan buat GitHub Release berisi ringkasan + cuplikan benchmark.
+- [x] 🧑 9.10 Tag `v0.1.0` dan buat GitHub Release berisi ringkasan + cuplikan benchmark.
+  - Hasil (2026-12-28): dikerjakan agent atas izin pemilik. Tag `v0.1.0` ada di commit `9718b22`, dan CI-nya hijau. Release memuat wheel dan sdist yang sama dengan di PyPI: https://github.com/yann-gamedev/caecilia-scribe/releases/tag/v0.1.0
 - [x] 9.11 Tambahan atas permintaan pemilik: halaman proyek statis di `site/` (D-040).
   - Catatan: diperiksa di lebar 1280 dan 375 piksel. Diterbitkan lewat GitHub Pages atas persetujuan pemilik (2026-12-25).
 

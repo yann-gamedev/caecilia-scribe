@@ -11,12 +11,12 @@
 | 6 — Chunker | ✅ Selesai | Di-merge ke `main`; D-016–D-022 disetujui |
 | 7 — CLI & API | ✅ Selesai | Di-merge ke `main`; D-023–D-025 disetujui |
 | 8 — Benchmark | ✅ Selesai | Di-merge ke `main`; D-026–D-035 disetujui. 8.5 selesai (10 dokumen nyata, D-036). Susulan bebas: 🧑 8.6, 8.8 |
-| 9 — Rilis v0.1 | ⏳ Aktif | v0.1.0 terbit di PyPI; tersisa tugas 🧑 9.10 (tag dan GitHub Release) |
+| 9 — Rilis v0.1 | ✅ Selesai | v0.1.0 terbit di PyPI dan GitHub Release pada 2026-12-28 |
 | 10 — MCP server (v0.2) | ⬜ Belum | |
 
 Legenda: ⬜ Belum · ⏳ Aktif · 👀 Menunggu review pemilik · ✅ Selesai
 
-**Fase aktif:** 9
+**Fase aktif:** belum ada; Fase 10 menunggu persetujuan pemilik
 **Terakhir diperbarui:** 2026-12-28
 
 ## Rencana menuju rilis v0.1.0
@@ -34,7 +34,7 @@ Urut dari atas. 🧑 = dikerjakan pemilik, 🤖 = dikerjakan agent, ❓ = butuh 
 | 7 | Publish ke TestPyPI (9.7) | ✅ 🧑 | Selesai 2026-12-28. |
 | 8 | Uji instalasi dari TestPyPI di virtualenv baru (9.8) | ✅ 🤖 | Selesai 2026-12-28. |
 | 9 | Publish ke PyPI (9.9) | ✅ 🧑 | Selesai 2026-12-28. |
-| 10 | Tag `v0.1.0` dan GitHub Release (9.10) | 🧑 | Langkah terakhir rilis. |
+| 10 | Tag `v0.1.0` dan GitHub Release (9.10) | ✅ | Selesai 2026-12-28. |
 
 Halaman proyek (`site/`, D-040) sudah dibuat dan diterbitkan lewat GitHub Pages di https://yann-gamedev.github.io/caecilia-scribe/.
 
