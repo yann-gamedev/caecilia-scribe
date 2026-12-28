@@ -38,8 +38,9 @@
     | Terbit di PyPI | ⏳ | Menunggu tugas 🧑 9.6, 9.7, dan 9.9. |
   - Build ulang (2026-12-25): tanggal changelog disesuaikan, dan tautan `Homepage` (halaman proyek) serta `Changelog` ditambahkan ke metadata. `twine check --strict` lulus untuk wheel dan sdist. Wheel dipasang di virtualenv bersih (Windows, Python 3.13) dengan dependency terbaru, bukan dari `uv.lock`; CLI mengonversi `syn-001` dan `syn-002`, dan hasil `syn-002` identik dengan hasil di lingkungan proyek.
 - [ ] 🧑 9.6 Buat akun pypi.org dan test.pypi.org, aktifkan 2FA, buat API token.
-- [ ] 🧑 9.7 Publish ke TestPyPI: `uv publish --publish-url https://test.pypi.org/legacy/`.
-- [ ] 9.8 Uji instalasi dari TestPyPI di virtualenv baru (Windows): `caecilia-scribe convert` pada satu PDF sintetis.
+- [x] 🧑 9.7 Publish ke TestPyPI: `uv publish --publish-url https://test.pypi.org/legacy/`.
+- [x] 9.8 Uji instalasi dari TestPyPI di virtualenv baru (Windows): `caecilia-scribe convert` pada satu PDF sintetis.
+  - Hasil (2026-12-28): SHA-256 wheel dan sdist di TestPyPI sama dengan `dist/`. Wheel dipasang dari TestPyPI di virtualenv baru (Windows, Python 3.13), dengan dependency dari PyPI. `convert --chunks` pada `syn-002` berhasil dan hasilnya identik dengan hasil di lingkungan proyek.
 - [ ] 🧑 9.9 Publish ke PyPI: `uv publish`.
 - [ ] 🧑 9.10 Tag `v0.1.0` dan buat GitHub Release berisi ringkasan + cuplikan benchmark.
 - [x] 9.11 Tambahan atas permintaan pemilik: halaman proyek statis di `site/` (D-040).

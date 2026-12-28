@@ -4,7 +4,7 @@ Semua perubahan penting pada Caecilia Scribe dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), dan versi mengikuti [Semantic Versioning](https://semver.org/lang/id/). Rincian setiap keputusan ada di [`docs/DECISIONS.md`](docs/DECISIONS.md), dengan nomor D-xxx.
 
-## [0.1.0] — 2026-12-25
+## [0.1.0] — 2026-12-28
 
 Rilis pertama.
 
